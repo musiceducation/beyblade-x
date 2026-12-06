@@ -376,6 +376,13 @@ async function restoreTournamentJson(file) {
 
 async function pollTournamentState() {
   if (!tournamentSync.enabled) return;
+  if (
+    (typeof isMatchMasterConnected === 'function' && isMatchMasterConnected()) ||
+    (typeof isLocalArenaHost === 'function' && !isLocalArenaHost())
+  ) {
+    tournamentSync.enabled = false;
+    return;
+  }
 
   const pollMs = document.hidden ? 4000 : SYNC_POLL_MS;
 
@@ -414,6 +421,16 @@ function updateSyncIndicator(status) {
 }
 
 async function initTournamentSync() {
+  if (
+    (typeof isMatchMasterConnected === 'function' && isMatchMasterConnected()) ||
+    (typeof isLocalArenaHost === 'function' && !isLocalArenaHost())
+  ) {
+    tournamentSync.enabled = false;
+    updateSyncIndicator(
+      typeof isMatchMasterConnected === 'function' && isMatchMasterConnected() ? 'synced' : 'local',
+    );
+    return;
+  }
   try {
     const res = await fetch('/tournament/state.json?since=-1', { cache: 'no-store' });
     if (!res.ok) throw new Error('no server');
@@ -1142,7 +1159,7 @@ function clearPendingBracketSlots(matches) {
 
 function advanceWinners() {
   const m = tournamentState.matches;
-  if (!m.prelim) return;
+  if (!m.prelim || m.mmSource) return;
 
   repairRoundByePairs('prelim', QUARTER_ENTRANTS, '初賽');
   let prelimResult = advanceReductionPhase('prelim', QUARTER_ENTRANTS, '初賽');
@@ -1450,6 +1467,20 @@ function adminUpdateMatch(matchId, label, p1Name, p2Name) {
 function adminSwapMatchSides(matchId) {
   const match = findMatch(matchId);
   if (!match || match.status === 'done' || !match.p1Id || !match.p2Id) return false;
+  if (tournamentState.matches?.mmSource) {
+    match.sidesSwapped = !match.sidesSwapped;
+    if (tournamentState.activeMatchId === matchId && typeof nameEls !== 'undefined' && typeof state !== 'undefined') {
+      [nameEls[0].value, nameEls[1].value] = [nameEls[1].value, nameEls[0].value];
+      [state.scores[0], state.scores[1]] = [state.scores[1], state.scores[0]];
+      if (typeof updateScoreDisplay === 'function') updateScoreDisplay();
+    }
+    persistSession();
+    renderTournamentUI({ scrollActive: false });
+    if (typeof roomSwapMatchSides === 'function') {
+      roomSwapMatchSides(matchId, match.sidesSwapped).catch(() => {});
+    }
+    return true;
+  }
   if (tournamentState.activeMatchId === matchId) {
     alert('此場正在計分，不能交換紅藍方');
     return false;
@@ -1460,6 +1491,34 @@ function adminSwapMatchSides(matchId) {
   persistSession();
   renderTournamentUI({ scrollActive: false });
   return true;
+}
+
+function swapScoreboardSides() {
+  if (typeof nameEls === 'undefined' || typeof state === 'undefined') return;
+  [nameEls[0].value, nameEls[1].value] = [nameEls[1].value, nameEls[0].value];
+  [state.scores[0], state.scores[1]] = [state.scores[1], state.scores[0]];
+  if (Array.isArray(state.finishHistory)) {
+    state.finishHistory.forEach((entry) => {
+      if (entry.player === 1) entry.player = 2;
+      else if (entry.player === 2) entry.player = 1;
+      if (Array.isArray(entry.scoresBefore)) {
+        entry.scoresBefore = [entry.scoresBefore[1], entry.scoresBefore[0]];
+      }
+    });
+  }
+  if (tournamentState.activeMatchId) {
+    const match = findMatch(tournamentState.activeMatchId);
+    if (match) {
+      match.sidesSwapped = !match.sidesSwapped;
+      persistSession();
+      renderTournamentUI({ scrollActive: false });
+      if (typeof roomSwapMatchSides === 'function') {
+        roomSwapMatchSides(match.id, match.sidesSwapped).catch(() => {});
+      }
+    }
+  }
+  if (typeof updateScoreDisplay === 'function') updateScoreDisplay();
+  if (typeof showToast === 'function') showToast('已交換紅藍方位置');
 }
 
 function adminRestoreAutomaticPairing(matchId) {
@@ -1503,15 +1562,19 @@ function adminSetMatchWinner(matchId, winnerSide, options = {}) {
   }
 
   if (match.status === 'done') {
-    adminRevertMatch(matchId, { skipPin: true, silent: true });
+    adminRevertMatch(matchId, { skipPin: true, silent: true, skipCloudRevert: true });
   }
 
   const target = typeof getMatchTarget === 'function' ? getMatchTarget() : 4;
   const scores = options.scores || (winnerSide === 1 ? [target, 0] : [0, target]);
+  const battles = options.battles ?? match.liveBattles ?? match.battles ?? 1;
   recordMatchWinner(matchId, winnerSide, {
     scores,
-    battles: options.battles ?? match.liveBattles ?? match.battles ?? 1,
+    battles,
   });
+  if (typeof roomRecordWinner === 'function') {
+    roomRecordWinner(matchId, winnerSide, scores, battles).catch(() => {});
+  }
 
   const wName = playerName(winnerSide === 1 ? match.p1Id : match.p2Id);
   addLog(`⚙ ${options.walkover ? '棄權' : '賽程'} — ${escapeHtml(match.label)} <strong>${escapeHtml(wName)}</strong> 勝`, 'system');
@@ -1537,14 +1600,18 @@ function adminRevertMatch(matchId, options = {}) {
   if (!options.skipPin && !adminRequirePin('撤銷完場結果')) return false;
   if (!options.skipPin && !confirm(`撤銷「${match.label}」結果？之後輪次也會重設。`)) return false;
 
-  const myPhase = PHASE_ORDER[match.phase] ?? 0;
-  if (myPhase <= PHASE_ORDER.revival) {
-    tournamentState.revivalWinnerId = null;
+  if (tournamentState.matches?.mmSource) {
+    adminResetMatchFields(match);
+  } else {
+    const myPhase = PHASE_ORDER[match.phase] ?? 0;
+    if (myPhase <= PHASE_ORDER.revival) {
+      tournamentState.revivalWinnerId = null;
+    }
+    getAllMatchesFlat().forEach((m) => {
+      if ((PHASE_ORDER[m.phase] ?? 0) > myPhase) adminClearMatchSlot(m);
+      else if (m.id === matchId) adminResetMatchFields(m);
+    });
   }
-  getAllMatchesFlat().forEach((m) => {
-    if ((PHASE_ORDER[m.phase] ?? 0) > myPhase) adminClearMatchSlot(m);
-    else if (m.id === matchId) adminResetMatchFields(m);
-  });
 
   if (!options.skipScoreboardReset && typeof state !== 'undefined' && state.matchOver && typeof resetMatchScoresOnly === 'function') {
     const onScoreboard = state.victoryMatchId === matchId
@@ -1555,6 +1622,9 @@ function adminRevertMatch(matchId, options = {}) {
   advanceWinners();
   persistSession();
   renderTournamentUI();
+  if (!options.skipCloudRevert && typeof roomRevertMatch === 'function') {
+    roomRevertMatch(matchId).catch(() => {});
+  }
   if (!options.silent) addLog(`↩ 已撤銷 ${escapeHtml(match.label)} 結果`, 'system');
   if (typeof releaseMatchLock === 'function') releaseMatchLock();
   return true;
@@ -1584,6 +1654,10 @@ function adminApplyBracketScores(matchId, scores) {
     match.scores = [...scores];
     persistSession();
     renderTournamentUI({ scrollActive: false });
+    if (typeof roomSyncBracketScores === 'function') {
+      const wSide = match.winnerId === match.p1Id ? 1 : match.winnerId === match.p2Id ? 2 : null;
+      roomSyncBracketScores(matchId, scores, true, wSide).catch(() => {});
+    }
     addLog(`⚙ ${escapeHtml(match.label)} 比分改為 <span class="log-score">${scores[0]} : ${scores[1]}</span>`, 'system');
     return true;
   }
@@ -1601,6 +1675,9 @@ function adminApplyBracketScores(matchId, scores) {
   }
   persistSession();
   renderTournamentUI({ scrollActive: false });
+  if (typeof roomSyncBracketScores === 'function') {
+    roomSyncBracketScores(matchId, scores, false, null).catch(() => {});
+  }
   return true;
 }
 
@@ -1717,12 +1794,13 @@ function updateTournamentLiveScores(scores, battles) {
   if (!tournamentState.activeMatchId) return;
   const match = findMatch(tournamentState.activeMatchId);
   if (!match || match.status === 'done') return;
-  match.liveScores = [...scores];
+  const normalized = normalizeScoresForMatch(match, scores);
+  match.liveScores = [...normalized];
   match.liveBattles = battles;
   renderTournamentUI({ scrollActive: false });
   scheduleLiveSync();
   if (typeof scheduleRoomLiveScores === 'function') {
-    scheduleRoomLiveScores(scores, battles);
+    scheduleRoomLiveScores(normalized, battles);
   }
 }
 
@@ -1877,8 +1955,9 @@ async function loadMatchToScoreboard(matchId) {
   if (typeof onReplayDiscard === 'function') onReplayDiscard();
 
   tournamentState.activeMatchId = matchId;
-  nameEls[0].value = playerName(match.p1Id);
-  nameEls[1].value = playerName(match.p2Id);
+  const swapped = Boolean(match.sidesSwapped);
+  nameEls[0].value = playerName(swapped ? match.p2Id : match.p1Id);
+  nameEls[1].value = playerName(swapped ? match.p1Id : match.p2Id);
 
   const phaseSelect = $('#phase-select');
   if (phaseSelect && PHASE_LABELS[match.phase]) {
@@ -1886,12 +1965,13 @@ async function loadMatchToScoreboard(matchId) {
   }
 
   if (match.status === 'done' && match.scores) {
-    loadMatchScores(match.scores, match.battles, true);
+    const displayScores = swapped ? [match.scores[1], match.scores[0]] : match.scores;
+    loadMatchScores(displayScores, match.battles, true);
   } else {
     resetMatchScoresOnly({ keepLaunch: useCameraStandby });
     const resume = match.liveScores && (wasActive || match.liveScores[0] > 0 || match.liveScores[1] > 0);
     if (resume) {
-      state.scores = [...match.liveScores];
+      state.scores = swapped ? [match.liveScores[1], match.liveScores[0]] : [...match.liveScores];
       state.currentBattle = match.liveBattles || 1;
       updateScoreDisplay();
     } else {
@@ -1925,13 +2005,52 @@ async function loadMatchToScoreboard(matchId) {
   }
 }
 
+function isScoreboardSwapped(match) {
+  if (!match) return false;
+  if (typeof nameEls !== 'undefined' && nameEls[0] && nameEls[1]) {
+    const n1 = nameEls[0].value.trim();
+    const n2 = nameEls[1].value.trim();
+    const p1Name = playerName(match.p1Id);
+    const p2Name = playerName(match.p2Id);
+    if (p1Name !== p2Name) {
+      if (n1 === p2Name && n2 === p1Name) return true;
+      if (n1 === p1Name && n2 === p2Name) return false;
+    }
+  }
+  return Boolean(match.sidesSwapped);
+}
+
+function normalizeScoresForMatch(match, scores) {
+  const s0 = Number(scores?.[0]) || 0;
+  const s1 = Number(scores?.[1]) || 0;
+  return isScoreboardSwapped(match) ? [s1, s0] : [s0, s1];
+}
+
 function resolveWinnerSide(match, winnerSide) {
-  const n1 = nameEls[0].value.trim();
-  const p1Name = playerName(match.p1Id);
-  const p2Name = playerName(match.p2Id);
-  if (n1 === p1Name) return 1;
-  if (n1 === p2Name) return 2;
-  return winnerSide;
+  const side = winnerSide === 2 ? 2 : 1;
+  return isScoreboardSwapped(match) ? (side === 1 ? 2 : 1) : side;
+}
+
+function buildFinishesPayloadForMatch(match) {
+  if (typeof state === 'undefined' || !Array.isArray(state.finishHistory) || !state.finishHistory.length) {
+    return null;
+  }
+  const swapped = isScoreboardSwapped(match);
+  const finishes = {
+    p1: { spin: 0, burst: 0, over: 0, xtreme: 0 },
+    p2: { spin: 0, burst: 0, over: 0, xtreme: 0 },
+  };
+  const finishLog = [];
+  state.finishHistory.forEach((entry) => {
+    const rawKind = String(entry?.type || '').toLowerCase();
+    const kind = rawKind === 'extreme' ? 'xtreme' : rawKind;
+    if (!['spin', 'burst', 'over', 'xtreme'].includes(kind)) return;
+    const rawSide = entry?.player === 2 ? 2 : 1;
+    const trueSide = swapped ? (rawSide === 1 ? 'p2' : 'p1') : (rawSide === 1 ? 'p1' : 'p2');
+    finishes[trueSide][kind] += 1;
+    finishLog.push({ side: trueSide, kind, won: Boolean(entry?.endedMatch) });
+  });
+  return finishLog.length ? { finishes, finishLog } : null;
 }
 
 function onTournamentMatchWin(winnerSide, result) {
@@ -1941,11 +2060,15 @@ function onTournamentMatchWin(winnerSide, result) {
 
   const matchId = tournamentState.activeMatchId;
   const side = resolveWinnerSide(match, winnerSide);
-  const ok = recordMatchWinner(matchId, side, result);
+  const rawScores = result?.scores || [0, 0];
+  const normalizedScores = normalizeScoresForMatch(match, rawScores);
+  const finishesPayload = buildFinishesPayloadForMatch(match);
+  const normalizedResult = result ? { ...result, scores: normalizedScores } : { scores: normalizedScores };
+  const ok = recordMatchWinner(matchId, side, normalizedResult);
   if (ok) {
     const wName = playerName(side === 1 ? match.p1Id : match.p2Id);
     const lName = playerName(side === 1 ? match.p2Id : match.p1Id);
-    const scores = result?.scores || match.scores || [0, 0];
+    const scores = normalizedScores;
     const battles = result?.battles ?? match.battles;
     const battleHint = battles ? ` · ${battles} 局` : '';
     addLog(
@@ -1963,7 +2086,7 @@ function onTournamentMatchWin(winnerSide, result) {
       addLog(`${escapeHtml(wName)} 晉級 · ${escapeHtml(lName)} 止步`, 'system');
     }
     if (typeof roomRecordWinner === 'function') {
-      roomRecordWinner(matchId, side, scores, battles).catch(() => {});
+      roomRecordWinner(matchId, side, scores, battles, finishesPayload).catch(() => {});
     }
     tournamentState.activeMatchId = null;
     persistSession();
@@ -2381,24 +2504,48 @@ function renderTournamentUI(options = {}) {
   }
 
   const m = tournamentState.matches;
-  const finals = m.final ? [m.final] : [];
-  const revivalCol = m.revival?.length
-    ? renderBracketColumn('revival', m.revival)
-    : renderRevivalPendingColumn();
-  const challengeCol = m.challenge
-    ? `<div class="bracket-column-wrap">${renderBracketColumn('challenge', m.challenge)}${renderChallengePicker()}</div>`
-    : '';
+  if (m.mmSource && Array.isArray(m.mmRoundsMeta) && m.mmRoundsMeta.length > 0) {
+    const byId = new Map((m.prelim || []).map((match) => [match.id, match]));
+    const colsHtml = m.mmRoundsMeta
+      .map((rMeta) => {
+        const list = (rMeta.matchIds || []).map((id) => byId.get(id)).filter(Boolean);
+        if (!list.length) return '';
+        const done = list.filter((item) => item.status === 'done').length;
+        return `<div class="bracket-column phase-prelim">
+          <div class="bracket-column-head">
+            <h3 class="bracket-column-title">${escapeHtml(rMeta.name || `第 ${rMeta.roundNum} 輪`)}</h3>
+            <span class="bracket-column-sub">MatchMaster</span>
+            <span class="bracket-column-progress">${done}/${list.length}</span>
+          </div>
+          <ul class="bracket-matches">${list.map(renderMatchCard).join('')}</ul>
+        </div>`;
+      })
+      .join('');
+    bracket.innerHTML =
+      renderBracketSummary() +
+      '<div class="bracket-board">' +
+      colsHtml +
+      '</div>';
+  } else {
+    const finals = m.final ? [m.final] : [];
+    const revivalCol = m.revival?.length
+      ? renderBracketColumn('revival', m.revival)
+      : renderRevivalPendingColumn();
+    const challengeCol = m.challenge
+      ? `<div class="bracket-column-wrap">${renderBracketColumn('challenge', m.challenge)}${renderChallengePicker()}</div>`
+      : '';
 
-  bracket.innerHTML =
-    renderBracketSummary() +
-    '<div class="bracket-board">' +
-    renderPrelimBoard() +
-    revivalCol +
-    renderBracketColumn('quarter', m.quarter) +
-    challengeCol +
-    renderSemiGateColumn() +
-    renderBracketColumn('final', finals) +
-    '</div>';
+    bracket.innerHTML =
+      renderBracketSummary() +
+      '<div class="bracket-board">' +
+      renderPrelimBoard() +
+      revivalCol +
+      renderBracketColumn('quarter', m.quarter) +
+      challengeCol +
+      renderSemiGateColumn() +
+      renderBracketColumn('final', finals) +
+      '</div>';
+  }
 
   bracket.querySelectorAll('.btn-bracket-enter').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -2532,6 +2679,7 @@ function initTournament() {
   initTournamentSync();
   if (typeof wireRoomBindUi === 'function') wireRoomBindUi();
   if (typeof initRoomSyncFromQuery === 'function') initRoomSyncFromQuery();
+  $('#btn-swap-scoreboard')?.addEventListener('click', swapScoreboardSides);
 
   sessionSelect?.addEventListener('change', () => {
     loadSession(sessionSelect.value);

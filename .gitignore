@@ -24,3 +24,11 @@ mobile/.expo/
 mobile/dist/
 mobile/.env
 .vercel
+.env*
+
+# Cloudflare Wrangler / build
+.wrangler/
+.dev.vars
+worker-configuration.d.ts
+cloud-player/dist/
+.pages-dist/

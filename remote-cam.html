@@ -350,7 +350,7 @@
       try {
         setStatus('正在開啟鏡頭…', 'wait');
         localStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } },
           audio: {
             echoCancellation: true,
             noiseSuppression: true,
@@ -359,7 +359,68 @@
         });
         preview.srcObject = localStream;
 
+        const RES_MAP = {
+          '720p': { width: 1280, height: 720 },
+          '1080p': { width: 1920, height: 1080 },
+          '4k': { width: 3840, height: 2160 },
+        };
+
+        async function applyRemoteControl(cmd) {
+          if (!localStream || !cmd) return;
+          const vTrack = localStream.getVideoTracks()[0];
+          if (!vTrack) return;
+          const preset = RES_MAP[cmd.resolution];
+          const rawFps = Number(cmd.fps);
+          const fps = [30, 60, 120].includes(rawFps) ? rawFps : null;
+          const zoom = Number(cmd.zoom);
+          const nextConstraints = {};
+          if (preset) {
+            nextConstraints.width = { ideal: preset.width };
+            nextConstraints.height = { ideal: preset.height };
+          }
+          if (fps) nextConstraints.frameRate = { ideal: fps };
+          try {
+            if (Object.keys(nextConstraints).length) {
+              await vTrack.applyConstraints(nextConstraints);
+            }
+          } catch (_) {
+            // Fallback: re-acquire stream & replace WebRTC track
+            try {
+              const nextStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: 'environment' }, ...nextConstraints },
+                audio: false,
+              });
+              const newTrack = nextStream.getVideoTracks()[0];
+              if (newTrack && pc) {
+                const sender = pc.getSenders().find((s) => s.track && s.track.kind === 'video');
+                if (sender) await sender.replaceTrack(newTrack);
+                vTrack.stop();
+                localStream.removeTrack(vTrack);
+                localStream.addTrack(newTrack);
+                preview.srcObject = localStream;
+              }
+            } catch (_) { /* keep existing track */ }
+          }
+          const activeTrack = localStream.getVideoTracks()[0];
+          if (activeTrack && Number.isFinite(zoom) && zoom >= 1) {
+            try {
+              const caps = typeof activeTrack.getCapabilities === 'function' ? activeTrack.getCapabilities() : null;
+              if (caps?.zoom) {
+                const clamped = Math.max(caps.zoom.min, Math.min(caps.zoom.max, zoom));
+                await activeTrack.applyConstraints({ advanced: [{ zoom: clamped }] });
+              }
+            } catch (_) { /* host also applies digital zoom */ }
+          }
+        }
+
         pc = new RTCPeerConnection(PEER_CONFIG);
+        const controlChannel = pc.createDataChannel('cam-control');
+        controlChannel.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg?.type === 'cam-control') applyRemoteControl(msg);
+          } catch (_) { /* ignore */ }
+        };
         localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
         watchCallState({ peerConnection: pc }, 0);
         await sendOffer(0);

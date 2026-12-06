@@ -26,7 +26,14 @@ function setStationName(name) {
   }
 }
 
+function shouldUseLanMatchLock() {
+  if (typeof isMatchMasterConnected === 'function' && isMatchMasterConnected()) return false;
+  if (typeof isLocalArenaHost === 'function' && !isLocalArenaHost()) return false;
+  return true;
+}
+
 async function fetchMatchLock() {
+  if (!shouldUseLanMatchLock()) return null;
   try {
     const res = await fetch('/match/lock.json', { cache: 'no-store' });
     if (!res.ok) return null;
@@ -40,6 +47,9 @@ async function fetchMatchLock() {
 }
 
 async function claimMatchLock(matchId, matchLabel, session) {
+  if (!shouldUseLanMatchLock()) {
+    return { ok: true, lock: null };
+  }
   const res = await fetch('/match/lock.json', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -62,6 +72,10 @@ async function claimMatchLock(matchId, matchLabel, session) {
 }
 
 async function releaseMatchLock() {
+  if (!shouldUseLanMatchLock()) {
+    matchLockState.remoteLock = null;
+    return;
+  }
   try {
     await fetch('/match/lock.json', {
       method: 'POST',
@@ -81,6 +95,7 @@ function isMatchLockedByOther(matchId) {
 }
 
 function initMatchLockPoll() {
+  if (!shouldUseLanMatchLock()) return;
   fetchMatchLock();
   setInterval(fetchMatchLock, 4000);
 }

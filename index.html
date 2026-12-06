@@ -10,13 +10,18 @@
       var host = location.hostname;
       var port = location.port;
       if (port === '8443') return;
-      if (host === 'localhost' || host === '127.0.0.1') {
+      var isLocal =
+        host === 'localhost' ||
+        host === '127.0.0.1' ||
+        /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host) ||
+        host.endsWith('.local');
+      if (isLocal) {
         if (port === '8080' || port === '8000' || port === '') {
           location.replace('https://' + host + ':8443' + location.pathname + location.search + location.hash);
         }
         return;
       }
-      location.replace('https://' + host + ':8443' + location.pathname + location.search + location.hash);
+      location.replace('https://' + host + location.pathname + location.search + location.hash);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,12 +56,20 @@
 
   <button id="btn-exit-launch" class="btn-exit-launch" type="button" hidden aria-label="返回賽程">✕ 賽程</button>
 
-  <button id="btn-cam-mirror" class="btn-cam-mirror" type="button" hidden aria-pressed="true" aria-label="左右鏡像" title="左右鏡像鏡頭畫面">⇄</button>
+  <button id="btn-cam-mirror" class="btn-cam-mirror" type="button" hidden aria-pressed="true" aria-label="左右鏡像 (M)" title="左右鏡像鏡頭畫面 (M)">⇄ <kbd class="key-hint">M</kbd></button>
 
-  <button id="btn-live-replay" class="btn-live-replay" type="button" hidden title="爭議時立即重播本局（含現場收音）">
-    <span class="btn-live-replay-round">第 <span id="live-replay-battle-num">1</span> 局</span>
-    <span class="btn-live-replay-label">重播</span>
-  </button>
+  <div id="live-action-dock" class="live-action-dock" aria-label="錄影介面快捷操作">
+    <button id="btn-live-swap" class="live-dock-btn" type="button" title="紅藍換位 (S)">⇄ 換位 <kbd class="key-hint">S</kbd></button>
+    <button id="btn-live-undo" class="live-dock-btn" type="button" title="撤銷上一個得分 (Z)">↩ 撤銷 <kbd class="key-hint">Z</kbd></button>
+    <button id="btn-live-record" class="live-dock-btn btn-manual-record" type="button" aria-pressed="false" title="手動開始或結束錄影並同步 (V)">⏺ 錄影 <kbd class="key-hint">V</kbd></button>
+    <button id="btn-live-replay" class="live-dock-btn btn-live-replay-dock" type="button" title="爭議時立即重播本局 (R)">↺ 重播 <kbd class="key-hint">R</kbd></button>
+    <div class="live-zoom-group" title="鏡頭縮放 (- / +)">
+      <button id="btn-live-zoom-out" class="live-zoom-btn" type="button" aria-label="縮小 (-)">−</button>
+      <span id="live-zoom-badge" class="live-zoom-badge">1.0×</span>
+      <button id="btn-live-zoom-in" class="live-zoom-btn" type="button" aria-label="放大 (+)">+</button>
+    </div>
+  </div>
+  <span id="live-replay-battle-num" hidden>1</span>
 
   <header class="arena-header">
     <div class="logo-block">
@@ -101,23 +114,30 @@
   <button type="button" id="arena-sync-banner" class="arena-sync-banner" hidden aria-live="polite"></button>
 
   <details id="platform-room-panel" class="platform-room-panel">
-    <summary>連接雲端比賽房（開房平台）</summary>
+    <summary>連接雲端比賽房（MatchMaster / BEYBATTLE）</summary>
     <form id="platform-room-form" class="platform-room-form">
+      <label>
+        平台模式
+        <select id="platform-room-provider">
+          <option value="matchmaster" selected>MatchMaster 賽事計分</option>
+          <option value="beybattle">BEYBATTLE 雲端房</option>
+        </select>
+      </label>
       <label>
         房號
         <input id="platform-room-code" type="text" maxlength="8" placeholder="例如 AB12CD" autocomplete="off" required>
       </label>
       <label>
         裁判密碼
-        <input id="platform-room-password" type="password" minlength="4" placeholder="開房時設定的密碼" required>
+        <input id="platform-room-password" type="password" placeholder="裁判密碼（MatchMaster 未設可留空）">
       </label>
       <label>
         平台網址
-        <input id="platform-room-api" type="url" placeholder="http://localhost:3000 或 Vercel 網址">
+        <input id="platform-room-api" type="url" placeholder="https://matchmaster-api.matchmaster-mm.workers.dev">
       </label>
       <div class="platform-room-actions">
         <button type="submit" class="btn btn-primary">連接</button>
-        <button type="button" id="btn-platform-room-pull" class="btn btn-ghost">下載賽程</button>
+        <button type="button" id="btn-platform-room-pull" class="btn btn-ghost">同步賽程</button>
         <button type="button" id="btn-platform-room-push" class="btn btn-ghost">上傳賽程</button>
         <button type="button" id="btn-platform-room-unbind" class="btn btn-ghost">斷開</button>
       </div>
@@ -152,25 +172,29 @@
           </div>
         </div>
         <div class="finish-buttons">
-          <button class="btn-finish spin" data-player="1" data-type="spin">
+          <button class="btn-finish spin" data-player="1" data-type="spin" title="紅方殘存 +1 (1)">
             <span class="finish-icon">🌀</span>
             <span class="finish-name">殘存</span>
             <strong>+1</strong>
+            <kbd class="key-hint">1</kbd>
           </button>
-          <button class="btn-finish burst" data-player="1" data-type="burst">
+          <button class="btn-finish burst" data-player="1" data-type="burst" title="紅方爆裂 +2 (2)">
             <span class="finish-icon">💥</span>
             <span class="finish-name">爆裂</span>
             <strong>+2</strong>
+            <kbd class="key-hint">2</kbd>
           </button>
-          <button class="btn-finish over" data-player="1" data-type="over">
+          <button class="btn-finish over" data-player="1" data-type="over" title="紅方擊飛 +2 (3)">
             <span class="finish-icon">⬆</span>
             <span class="finish-name">擊飛</span>
             <strong>+2</strong>
+            <kbd class="key-hint">3</kbd>
           </button>
-          <button class="btn-finish extreme" data-player="1" data-type="extreme">
+          <button class="btn-finish extreme" data-player="1" data-type="extreme" title="紅方極致 +3 (4)">
             <span class="finish-icon">⚡</span>
             <span class="finish-name">極致</span>
             <strong>+3</strong>
+            <kbd class="key-hint">4</kbd>
           </button>
         </div>
       </article>
@@ -191,12 +215,15 @@
         </details>
         <div class="timer-block">
           <span id="launch-timer" class="launch-timer" hidden>Ready</span>
-          <button id="btn-launch" class="btn btn-launch">Go Shoot 倒數</button>
+          <button id="btn-launch" class="btn btn-launch" title="進入鏡頭待機 / Go Shoot 倒數 (L)">Go Shoot 倒數 <kbd class="key-hint">L</kbd></button>
           <label class="toggle voice-toggle">
             <input type="checkbox" id="voice-countdown" checked> Shu 音效
           </label>
           <label class="toggle voice-toggle">
             <input type="checkbox" id="voice-finish" checked> Finish 語音
+          </label>
+          <label class="toggle voice-toggle" title="3-2-1 倒數結束後自動開始錄影">
+            <input type="checkbox" id="auto-record-on-launch" checked> 321 自動錄影
           </label>
         </div>
         <audio id="go-shoot-audio" preload="auto" src="321goshoot.m4a"></audio>
@@ -204,13 +231,15 @@
         <audio id="finish-audio-burst" preload="auto" src="finish-burst.mp3"></audio>
         <audio id="finish-audio-over" preload="auto" src="finish-over.mp3"></audio>
         <audio id="finish-audio-extreme" preload="auto" src="finish-extreme.mp3"></audio>
-        <audio id="arena-bgm" preload="auto"></audio>
+        <audio id="arena-bgm" preload="none"></audio>
         <label class="toggle voice-toggle">
           <input type="checkbox" id="arena-bgm-quick" checked> 背景音樂
         </label>
-        <button id="btn-next-battle" class="btn btn-ghost btn-sm">下一局</button>
-        <button id="btn-argue-replay" class="btn btn-ghost btn-sm" type="button" title="爭議時立即重播本局（含現場收音）">重播</button>
-        <button id="btn-undo-finish" class="btn btn-ghost btn-sm" type="button" disabled title="撤銷上一個得分（Z）">↩ 撤銷</button>
+        <button id="btn-manual-record" class="btn btn-ghost btn-sm btn-manual-record" type="button" aria-pressed="false" title="手動開始或結束錄影並同步 (V)">⏺ 開始錄影 <kbd class="key-hint">V</kbd></button>
+        <button id="btn-swap-scoreboard" class="btn btn-ghost btn-sm" type="button" title="紅藍換位並同步 MatchMaster (S)">⇄ 換位 <kbd class="key-hint">S</kbd></button>
+        <button id="btn-next-battle" class="btn btn-ghost btn-sm" title="進入下一局 (N)">下一局 <kbd class="key-hint">N</kbd></button>
+        <button id="btn-argue-replay" class="btn btn-ghost btn-sm" type="button" title="爭議時立即重播本局 (R)">重播 <kbd class="key-hint">R</kbd></button>
+        <button id="btn-undo-finish" class="btn btn-ghost btn-sm" type="button" disabled title="撤銷上一個得分 (Z / Backspace)">↩ 撤銷 <kbd class="key-hint">Z</kbd></button>
       </div>
 
       <article class="player-card player-blue" data-player="2">
@@ -226,25 +255,29 @@
           </div>
         </div>
         <div class="finish-buttons">
-          <button class="btn-finish spin" data-player="2" data-type="spin">
+          <button class="btn-finish spin" data-player="2" data-type="spin" title="藍方殘存 +1 (7)">
             <span class="finish-icon">🌀</span>
             <span class="finish-name">殘存</span>
             <strong>+1</strong>
+            <kbd class="key-hint">7</kbd>
           </button>
-          <button class="btn-finish burst" data-player="2" data-type="burst">
+          <button class="btn-finish burst" data-player="2" data-type="burst" title="藍方爆裂 +2 (8)">
             <span class="finish-icon">💥</span>
             <span class="finish-name">爆裂</span>
             <strong>+2</strong>
+            <kbd class="key-hint">8</kbd>
           </button>
-          <button class="btn-finish over" data-player="2" data-type="over">
+          <button class="btn-finish over" data-player="2" data-type="over" title="藍方擊飛 +2 (9)">
             <span class="finish-icon">⬆</span>
             <span class="finish-name">擊飛</span>
             <strong>+2</strong>
+            <kbd class="key-hint">9</kbd>
           </button>
-          <button class="btn-finish extreme" data-player="2" data-type="extreme">
+          <button class="btn-finish extreme" data-player="2" data-type="extreme" title="藍方極致 +3 (0)">
             <span class="finish-icon">⚡</span>
             <span class="finish-name">極致</span>
             <strong>+3</strong>
+            <kbd class="key-hint">0</kbd>
           </button>
         </div>
       </article>
@@ -259,6 +292,7 @@
           <span id="tournament-sync-status" class="tournament-sync-status" data-status="local" title="多部裝置同步">本機</span>
           <span id="cloud-sync-status" class="tournament-sync-status cloud-sync-status" data-status="idle" title="Supabase 雲端" hidden>雲端</span>
           <span id="draw-status" class="draw-badge">未抽籤</span>
+          <button id="btn-mm-sync-now" class="btn btn-sm btn-primary mm-only-btn" type="button">🔄 同步 MatchMaster</button>
           <button id="btn-draw" class="btn btn-sm btn-primary" type="button">🎲 抽籤配對</button>
           <button id="btn-share-schedule" class="btn btn-sm btn-ghost" type="button" title="複製賽程文字到剪貼簿">分享賽程</button>
           <details class="tournament-tools-menu">
@@ -320,7 +354,7 @@
                 <button id="btn-screen-share-copy" class="btn btn-sm btn-ghost" type="button" hidden>複製觀看連結</button>
               </div>
               <p id="screen-share-link" class="screen-share-link" hidden></p>
-              <p class="screen-share-hint">其他電腦開連結即可同步睇整個瀏覽器／螢幕畫面</p>
+              <p class="screen-share-hint">其他裝置開啟連結即可同步觀看整個瀏覽器／螢幕畫面</p>
             </div>
           </div>
         </div>
@@ -363,10 +397,34 @@
             </select>
             <button id="btn-cam-start" class="btn btn-sm btn-primary" data-label-local="連接鏡頭" data-label-remote="等待手機 QR…">連接鏡頭</button>
             <button id="btn-cam-stop" class="btn btn-sm btn-ghost" disabled>停止</button>
-            <label class="toggle" id="cam-mirror-wrap">
-              <input type="checkbox" id="cam-mirror" checked> 鏡像
+            <label class="toggle" id="cam-mirror-wrap" title="左右鏡像 (M)">
+              <input type="checkbox" id="cam-mirror" checked> 鏡像 <kbd class="key-hint">M</kbd>
             </label>
           </div>
+        </div>
+        <div class="cam-quality-bar" aria-label="鏡頭解析度、FPS 與縮放控制">
+          <label class="cam-quality-item">
+            <span>高清度</span>
+            <select id="cam-resolution" class="cam-select cam-select--compact" aria-label="鏡頭解析度">
+              <option value="720p">720p HD</option>
+              <option value="1080p" selected>1080p FHD</option>
+              <option value="4k">4K UHD</option>
+            </select>
+          </label>
+          <label class="cam-quality-item">
+            <span>FPS</span>
+            <select id="cam-fps" class="cam-select cam-select--compact" aria-label="鏡頭幀率">
+              <option value="30">30 fps</option>
+              <option value="60" selected>60 fps (比賽)</option>
+              <option value="120">120 fps</option>
+            </select>
+          </label>
+          <label class="cam-quality-item cam-zoom-control" title="鏡頭縮放 (- / +)">
+            <span>縮放</span>
+            <input id="cam-zoom-range" type="range" min="1" max="3" step="0.1" value="1">
+            <span id="cam-zoom-label">1.0×</span>
+            <button id="btn-cam-zoom-reset" class="btn btn-xs btn-ghost" type="button">重設</button>
+          </label>
         </div>
         <div id="cam-local-panel" class="cam-sub-panel">
           <select id="cam-device" class="cam-select" disabled>

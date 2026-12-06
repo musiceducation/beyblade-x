@@ -63,12 +63,16 @@ async function runEventChecklist() {
     hint: finishOk ? 'Spin / Burst / Over / Xtreme 已載入' : '請先點一次畫面預熱音效',
   });
 
-  try {
-    const r = await fetch('/cloud/status.json', { cache: 'no-store' });
-    const d = await r.json();
-    items.push({ label: '雲端同步', ok: d.ok, hint: d.ok ? (d.eventSlug || '已設定') : '請設定 arena-secrets.local.json' });
-  } catch {
-    items.push({ label: '雲端同步', ok: false, hint: '無法連線伺服器' });
+  if (typeof isMatchMasterConnected === 'function' && isMatchMasterConnected()) {
+    items.push({ label: 'MatchMaster 同步', ok: true, hint: `房號 ${window.roomSync?.code || ''}` });
+  } else if (typeof isLocalArenaHost !== 'function' || isLocalArenaHost()) {
+    try {
+      const r = await fetch('/cloud/status.json', { cache: 'no-store' });
+      const d = await r.json();
+      items.push({ label: '雲端同步', ok: d.ok, hint: d.ok ? (d.eventSlug || '已設定') : '請設定 arena-secrets.local.json' });
+    } catch {
+      items.push({ label: '雲端同步', ok: false, hint: '無法連線伺服器' });
+    }
   }
 
   const portalUrl = typeof getPlayerPortalUrl === 'function' ? getPlayerPortalUrl() : null;
@@ -189,10 +193,17 @@ const SHORTCUT_ROWS = [
   ['?', '顯示／關閉快捷鍵說明'],
   ['1 / 2 / 3 / 4', '紅方：殘存 / 爆裂 / 擊飛 / 極致'],
   ['7 / 8 / 9 / 0', '藍方：殘存 / 爆裂 / 擊飛 / 極致'],
-  ['Z', '撤銷上一個得分'],
+  ['S', '紅藍換位（同步 MatchMaster）'],
+  ['Z / Backspace / ⌘Z', '撤銷上一個得分'],
+  ['R', '爭議重播本局（含現場收音）'],
+  ['V', '手動開始／結束錄影並同步'],
+  ['Space', '開始倒數／直接錄影／準備下一局'],
   ['N', '下一局'],
-  ['L', 'Go Shoot 倒數'],
-  ['Space', '待機時開始倒數／準備下一局'],
+  ['L', '進入鏡頭待機／Go Shoot 倒數'],
+  ['M', '鏡頭左右鏡像切換'],
+  ['+ / -', '鏡頭畫面放大／縮小'],
+  ['B', '背景音樂開關'],
+  ['F', '切換全螢幕'],
   ['Esc', '返回賽程（同 ✕ 賽程，不退出全螢幕）'],
 ];
 

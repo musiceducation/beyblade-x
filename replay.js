@@ -136,6 +136,8 @@ function replayDebug(...args) {
 
 function replayNeedsLanUpload(replay) {
   if (!replay) return false;
+  if (typeof isMatchMasterConnected === 'function' && isMatchMasterConnected()) return false;
+  if (typeof isLocalArenaHost === 'function' && !isLocalArenaHost()) return false;
   if (replay.serverSynced === true) return false;
   if (replay.serverSynced === false) return true;
   return true;
@@ -147,6 +149,13 @@ function replayNeedsCloudUpload(replay) {
   if (replay.cloudSynced === true) return false;
   if (replay.cloudSynced === false) return true;
   return replay.serverSynced === true || replayHasVideo(replay);
+}
+
+function replayNeedsMatchMasterUpload(replay) {
+  if (!replay) return false;
+  if (typeof isMatchMasterConnected !== 'function' || !isMatchMasterConnected()) return false;
+  if (replay.mmSynced === true) return false;
+  return replayHasVideo(replay);
 }
 
 function mergeReplayFromServer(local, server) {
@@ -168,25 +177,30 @@ function updateReplaySyncStatus() {
   const el = $('#replay-sync-status');
   if (!el) return;
   el.hidden = false;
-  const pendingLan = replayState.replays.filter((r) => replayNeedsLanUpload(r)).length;
+  const mmOn = typeof isMatchMasterConnected === 'function' && isMatchMasterConnected();
+  const pendingLan = mmOn ? 0 : replayState.replays.filter((r) => replayNeedsLanUpload(r)).length;
   const pendingCloud = replayState.replays.filter((r) => replayNeedsCloudUpload(r)).length;
+  const pendingMm = replayState.replays.filter((r) => replayNeedsMatchMasterUpload(r)).length;
   const uploading = replayState.serverUploadPending;
   const retryBtn = $('#btn-replay-retry-upload');
-  const hasPending = pendingLan > 0 || pendingCloud > 0;
+  const hasPending = pendingLan > 0 || pendingCloud > 0 || pendingMm > 0;
   if (retryBtn) retryBtn.hidden = !hasPending && uploading === 0;
   if (uploading > 0) {
     el.textContent = `上傳中 ${uploading}`;
     el.dataset.status = 'syncing';
-  } else if (pendingLan > 0 || pendingCloud > 0) {
+  } else if (hasPending) {
     const parts = [];
+    if (pendingMm) parts.push(`MM ${pendingMm}`);
     if (pendingLan) parts.push(`LAN ${pendingLan}`);
     if (pendingCloud) parts.push(`雲 ${pendingCloud}`);
     el.textContent = `待上傳 ${parts.join(' · ')}`;
     el.dataset.status = 'pending';
   } else if (replayState.replays.length) {
-    el.textContent = typeof isSupabaseSyncEnabled === 'function' && isSupabaseSyncEnabled()
-      ? '已同步 (LAN+雲)'
-      : '已同步';
+    el.textContent = mmOn
+      ? '已同步 (MatchMaster)'
+      : typeof isSupabaseSyncEnabled === 'function' && isSupabaseSyncEnabled()
+        ? '已同步 (LAN+雲)'
+        : '已同步';
     el.dataset.status = 'synced';
   } else {
     el.textContent = '';
@@ -215,7 +229,54 @@ async function uploadReplayVideoBlob(replayId, blob) {
   return r.json();
 }
 
+async function syncReplayToMatchMaster(session, blob) {
+  if (
+    !blob ||
+    typeof isMatchMasterConnected !== 'function' ||
+    !isMatchMasterConnected() ||
+    typeof uploadReplayToMatchMaster !== 'function'
+  ) {
+    return;
+  }
+  if (session.mmSynced === true) return;
+  replayState.serverUploadPending += 1;
+  updateReplaySyncStatus();
+  try {
+    await uploadReplayToMatchMaster(session, blob);
+    session.mmSynced = true;
+    session.mmSyncError = null;
+    saveReplayList();
+    if (typeof showToast === 'function') {
+      showToast(`回放已自動上傳至 MatchMaster`);
+    }
+  } catch (err) {
+    session.mmSynced = false;
+    session.mmSyncError = String(err?.message || err);
+    saveReplayList();
+    console.warn('MatchMaster replay upload failed', err);
+  } finally {
+    replayState.serverUploadPending = Math.max(0, replayState.serverUploadPending - 1);
+    updateReplaySyncStatus();
+    renderReplayList();
+  }
+}
+
 async function uploadReplayToServer(session, blob, attempt = 0) {
+  // Always kick off MatchMaster R2 upload independently on the first attempt
+  if (attempt === 0 && blob && replayNeedsMatchMasterUpload(session)) {
+    syncReplayToMatchMaster(session, blob).catch(console.error);
+  }
+  // Skip local LAN server upload when running on static hosting or connected to MatchMaster
+  if (
+    (typeof isMatchMasterConnected === 'function' && isMatchMasterConnected()) ||
+    (typeof isLocalArenaHost === 'function' && !isLocalArenaHost())
+  ) {
+    session.serverSynced = true;
+    session.serverSyncError = null;
+    saveReplayList();
+    updateReplaySyncStatus();
+    return;
+  }
   const maxAttempts = 3;
   replayState.serverUploadPending += 1;
   updateReplaySyncStatus();
@@ -282,7 +343,7 @@ async function uploadReplayToServer(session, blob, attempt = 0) {
 
 async function retryPendingReplayUploads() {
   const pending = replayState.replays.filter(
-    (r) => replayNeedsLanUpload(r) || replayNeedsCloudUpload(r),
+    (r) => replayNeedsLanUpload(r) || replayNeedsCloudUpload(r) || replayNeedsMatchMasterUpload(r),
   );
   for (const replay of pending) {
     let blob = null;
@@ -290,6 +351,9 @@ async function retryPendingReplayUploads() {
       try {
         blob = await getReplayVideo(replay.videoId);
       } catch (_) { /* no local video */ }
+    }
+    if (blob && replayNeedsMatchMasterUpload(replay)) {
+      syncReplayToMatchMaster(replay, blob).catch(console.error);
     }
     if (replayNeedsLanUpload(replay)) {
       uploadReplayToServer(replay, blob).catch(console.error);
@@ -497,6 +561,7 @@ function stopReplayRecording(discard = false) {
   const rec = replayState.recorder;
   replayState.recorder = null;
   replayState.recordingSessionId = null;
+  if (typeof updateManualRecordButton === 'function') updateManualRecordButton();
   if (!rec) return Promise.resolve(null);
 
   return new Promise((resolve) => {
@@ -531,8 +596,92 @@ function setReplayRecordingPaused(paused) {
   if (typeof updateArenaSyncBanner === 'function') updateArenaSyncBanner();
 }
 
-function startReplayRecording(sessionId) {
-  if (replayState.recordingPaused) return;
+const AUTO_RECORD_LAUNCH_KEY = 'bex-auto-record-launch-v1';
+
+function isAutoRecordOnLaunchEnabled() {
+  const el = $('#auto-record-on-launch');
+  if (el) return el.checked;
+  return localStorage.getItem(AUTO_RECORD_LAUNCH_KEY) !== '0';
+}
+
+function setAutoRecordOnLaunch(enabled) {
+  localStorage.setItem(AUTO_RECORD_LAUNCH_KEY, enabled ? '1' : '0');
+  const el = $('#auto-record-on-launch');
+  if (el) el.checked = Boolean(enabled);
+}
+
+function isReplayActivelyRecording() {
+  return Boolean(replayState.recorder && replayState.recorder.state !== 'inactive');
+}
+
+function updateManualRecordButton() {
+  const active = isReplayActivelyRecording();
+  [
+    { el: $('#btn-manual-record'), idle: '⏺ 開始錄影 <kbd class="key-hint">V</kbd>', rec: '⏹ 結束錄影 <kbd class="key-hint">V</kbd>' },
+    { el: $('#btn-live-record'), idle: '⏺ 錄影 <kbd class="key-hint">V</kbd>', rec: '⏹ 結束 <kbd class="key-hint">V</kbd>' },
+  ].forEach(({ el, idle, rec }) => {
+    if (!el) return;
+    el.innerHTML = active ? rec : idle;
+    el.classList.toggle('is-recording', active);
+    el.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
+function startDirectManualRecording() {
+  if (isReplayActivelyRecording()) return;
+  const videoStream = getRecordableStream();
+  if (!videoStream || typeof MediaRecorder === 'undefined') {
+    if (typeof showToast === 'function') {
+      showToast('請先於「📷 鏡頭」分頁開啟攝影機後再開始錄影');
+    }
+    return;
+  }
+  const session = ensureReplaySession(state.currentBattle);
+  session.events.push({ type: 'manualRecordStart', battle: state.currentBattle, ts: Date.now() });
+  startReplayRecording(session.id, { force: true });
+  if (typeof showToast === 'function') showToast('開始錄影（再按 Space 或「⏹ 結束錄影」保存）');
+}
+
+async function toggleManualRecording() {
+  if (isReplayActivelyRecording()) {
+    const session = replayState.session;
+    if (session) {
+      replayState.session = null;
+      await queueReplayFinalize(() =>
+        finalizeReplaySession(session, [...state.scores], {
+          battleNum: session.battleNum || state.currentBattle,
+          discardVideo: false,
+        }),
+      );
+      if (typeof showToast === 'function') {
+        const suffix = typeof isMatchMasterConnected === 'function' && isMatchMasterConnected()
+          ? '（已同步 MatchMaster）'
+          : '';
+        showToast(`已結束錄影並保存${suffix}`);
+      }
+    } else {
+      await stopReplayRecording(true);
+    }
+    updateManualRecordButton();
+    return;
+  }
+
+  const videoStream = getRecordableStream();
+  if (!videoStream || typeof MediaRecorder === 'undefined') {
+    if (typeof showToast === 'function') {
+      showToast('請先於「📷 鏡頭」分頁開啟攝影機後再開始錄影');
+    }
+    return;
+  }
+
+  const session = ensureReplaySession(state.currentBattle);
+  session.events.push({ type: 'manualRecordStart', battle: state.currentBattle, ts: Date.now() });
+  startReplayRecording(session.id, { force: true });
+  if (typeof showToast === 'function') showToast('開始錄影（再按一次結束並保存）');
+}
+
+function startReplayRecording(sessionId, options = {}) {
+  if (replayState.recordingPaused && !options.force) return;
   if (replayState.recorder && replayState.recordingSessionId === sessionId) return;
 
   const startNew = async () => {
@@ -571,8 +720,10 @@ function startReplayRecording(sessionId) {
         audio: recordingHasAudio(stream),
       });
       updateArgueReplayButton();
+      updateManualRecordButton();
     } catch (err) {
       console.warn('Replay recording unavailable', err);
+      updateManualRecordButton();
     }
   };
 
@@ -584,7 +735,9 @@ function startReplayRecording(sessionId) {
 }
 
 function sessionHasActivity(session) {
-  return session.events.some((e) => e.type === 'finish' || e.type === 'launch');
+  return session.events.some(
+    (e) => e.type === 'finish' || e.type === 'launch' || e.type === 'manualRecordStart',
+  );
 }
 
 function sessionFinalScores(session) {
@@ -638,8 +791,11 @@ function ensureReplaySession(battleNum) {
 function recordReplayLaunch() {
   const session = ensureReplaySession(state.currentBattle);
   session.events.push({ type: 'launch', battle: state.currentBattle, ts: Date.now() });
-  startReplayRecording(session.id);
+  if (isAutoRecordOnLaunchEnabled()) {
+    startReplayRecording(session.id);
+  }
   updateArgueReplayButton();
+  updateManualRecordButton();
 }
 
 function recordReplayFinish(player, finishType, points, scores) {
@@ -685,6 +841,8 @@ async function shareReplayLink(replay) {
 }
 
 async function postReplayDelete(id) {
+  if (typeof isLocalArenaHost === 'function' && !isLocalArenaHost()) return;
+  if (typeof isMatchMasterConnected === 'function' && isMatchMasterConnected()) return;
   try {
     await fetch(`/replay/${encodeURIComponent(id)}/delete.json`, { method: 'POST' });
   } catch (err) {
@@ -719,6 +877,12 @@ async function deleteReplayById(id) {
 }
 
 async function syncReplayListFromServer() {
+  if (
+    (typeof isMatchMasterConnected === 'function' && isMatchMasterConnected()) ||
+    (typeof isLocalArenaHost === 'function' && !isLocalArenaHost())
+  ) {
+    return;
+  }
   try {
     const res = await fetch('/replay/index.json?since=-1', { cache: 'no-store' });
     if (!res.ok) return;
@@ -1779,17 +1943,109 @@ function stopReplayPlayback(options = {}) {
   }
 }
 
+function syncMatchMasterClipsToReplays(roomClips, roomStateJson) {
+  if (!Array.isArray(roomClips) || !roomClips.length) return;
+  const clipIndex = roomStateJson?.clipIndex && typeof roomStateJson.clipIndex === 'object'
+    ? roomStateJson.clipIndex
+    : {};
+  const remoteToLocalId = new Map();
+  Object.entries(clipIndex).forEach(([localId, info]) => {
+    if (info?.clipId) remoteToLocalId.set(String(info.clipId), String(localId));
+  });
+
+  const findMatchNamesAndScores = (matchId, fallbackTitle) => {
+    if (typeof findMatch === 'function' && matchId) {
+      const m = findMatch(matchId);
+      if (m && typeof playerName === 'function') {
+        return {
+          p1Name: playerName(m.p1Id) || 'Blader 1',
+          p2Name: playerName(m.p2Id) || 'Blader 2',
+          scores: m.scores || m.liveScores || [0, 0],
+        };
+      }
+    }
+    const raw = String(fallbackTitle || '').replace(/\s+B\d+$/i, '');
+    const parts = raw.split(/\s*(?:vs|–|—|-)\s*/i).filter(Boolean);
+    return {
+      p1Name: parts[0] || raw || 'Blader 1',
+      p2Name: parts[1] || 'Blader 2',
+      scores: [0, 0],
+    };
+  };
+
+  let changed = false;
+  roomClips.forEach((clip) => {
+    if (!clip?.id || !clip.playback_url) return;
+    const remoteId = String(clip.id);
+    const mappedLocalId = remoteToLocalId.get(remoteId);
+    const existing = replayState.replays.find(
+      (r) =>
+        r.mmClipId === remoteId ||
+        r.id === `mm-${remoteId}` ||
+        (mappedLocalId && r.id === mappedLocalId),
+    );
+    if (existing) {
+      if (existing.mmPlaybackUrl !== clip.playback_url) {
+        existing.mmPlaybackUrl = clip.playback_url;
+        existing.hasVideo = true;
+        existing.mmSynced = true;
+        changed = true;
+      }
+      return;
+    }
+
+    const info = findMatchNamesAndScores(clip.match_id, clip.title);
+    const createdIso = clip.created_at
+      ? new Date(Number(clip.created_at) || clip.created_at).toISOString()
+      : new Date().toISOString();
+    replayState.replays.push({
+      id: `mm-${remoteId}`,
+      mmClipId: remoteId,
+      mmPlaybackUrl: clip.playback_url,
+      mmSynced: true,
+      serverSynced: true,
+      cloudSynced: true,
+      hasVideo: true,
+      fromMatchMaster: true,
+      videoMime: clip.mime_type || 'video/mp4',
+      tournamentMatchId: clip.match_id || null,
+      matchGroupId: clip.match_id ? `mm-${clip.match_id}` : `mm-${remoteId}`,
+      p1Name: info.p1Name,
+      p2Name: info.p2Name,
+      battleNum: Number(clip.round_num) || 1,
+      createdAt: createdIso,
+      endedAt: createdIso,
+      startScores: [0, 0],
+      finalScores: info.scores,
+      events: [],
+    });
+    changed = true;
+  });
+
+  if (changed) {
+    replayState.replays.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+    saveReplayList();
+    renderReplayList();
+    updateReplaySyncStatus();
+    updateArgueReplayButton();
+  }
+}
+
+window.syncMatchMasterClipsToReplays = syncMatchMasterClipsToReplays;
+
 function replayHasVideo(replay) {
-  return !!(replay?.videoId || replay?.hasVideo);
+  return !!(replay?.videoId || replay?.hasVideo || replay?.mmPlaybackUrl);
 }
 
 function replayServerVideoUrl(replay) {
+  if (replay?.mmPlaybackUrl) return replay.mmPlaybackUrl;
   return `/replay/${replay.id}/video.webm`;
 }
 
 function replayDownloadFilename(replay) {
   const safe = (s) => String(s || '').replace(/[^\w\u4e00-\u9fff-]+/g, '-').replace(/^-|-$/g, '') || 'player';
-  return `beyblade-${safe(replay.p1Name)}-vs-${safe(replay.p2Name)}-b${replay.battleNum}.webm`;
+  const ext = replay?.videoMime?.includes('mp4') ? 'mp4' : 'webm';
+  return `beyblade-${safe(replay.p1Name)}-vs-${safe(replay.p2Name)}-b${replay.battleNum}.${ext}`;
 }
 
 async function downloadReplayVideo(replay, videoUrl) {
@@ -1798,7 +2054,8 @@ async function downloadReplayVideo(replay, videoUrl) {
   try {
     let blobUrl = videoUrl;
     if (!videoUrl.startsWith('blob:')) {
-      const res = await fetch(`${videoUrl}?download=1`, { cache: 'no-store' });
+      const fetchUrl = /^https?:\/\//i.test(videoUrl) ? videoUrl : `${videoUrl}?download=1`;
+      const res = await fetch(fetchUrl, { cache: 'no-store' });
       if (!res.ok) throw new Error(`download ${res.status}`);
       blobUrl = URL.createObjectURL(await res.blob());
     }
@@ -2044,28 +2301,33 @@ async function clearAllReplays() {
   renderReplayList();
   await Promise.all(ids.map((id) => deleteReplayVideo(id).catch(() => {})));
 
-  try {
-    const res = await fetch('/replay/clear.json', { method: 'POST' });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.ok === false) throw new Error(data.error || `server clear ${res.status}`);
-  } catch (err) {
-    console.warn('Server replay clear failed', err);
-    if (typeof showToast === 'function') showToast('伺服器回放清除失敗');
-  }
-
-  try {
-    const res = await fetch('/cloud/replay/clear.json', { method: 'POST' });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.ok === false) {
-      if (data.error !== 'cloud not configured') {
-        throw new Error(data.error || `cloud clear ${res.status}`);
-      }
-    } else if (typeof showToast === 'function') {
-      showToast(`雲端回放已清除（${data.deletedRows ?? 0} 筆）`);
+  const skipLan =
+    (typeof isLocalArenaHost === 'function' && !isLocalArenaHost()) ||
+    (typeof isMatchMasterConnected === 'function' && isMatchMasterConnected());
+  if (!skipLan) {
+    try {
+      const res = await fetch('/replay/clear.json', { method: 'POST' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) throw new Error(data.error || `server clear ${res.status}`);
+    } catch (err) {
+      console.warn('Server replay clear failed', err);
+      if (typeof showToast === 'function') showToast('伺服器回放清除失敗');
     }
-  } catch (err) {
-    console.warn('Cloud replay clear failed', err);
-    if (typeof showToast === 'function') showToast('雲端回放清除失敗');
+
+    try {
+      const res = await fetch('/cloud/replay/clear.json', { method: 'POST' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        if (data.error !== 'cloud not configured') {
+          throw new Error(data.error || `cloud clear ${res.status}`);
+        }
+      } else if (typeof showToast === 'function') {
+        showToast(`雲端回放已清除（${data.deletedRows ?? 0} 筆）`);
+      }
+    } catch (err) {
+      console.warn('Cloud replay clear failed', err);
+      if (typeof showToast === 'function') showToast('雲端回放清除失敗');
+    }
   }
 
   updateReplaySyncStatus();
@@ -2172,6 +2434,31 @@ async function initReplay() {
   });
   updateReplayPauseUi();
   updateArgueReplayButton();
+  const autoRecEl = $('#auto-record-on-launch');
+  if (autoRecEl) {
+    autoRecEl.checked = localStorage.getItem(AUTO_RECORD_LAUNCH_KEY) !== '0';
+    autoRecEl.addEventListener('change', () => {
+      setAutoRecordOnLaunch(autoRecEl.checked);
+      if (typeof launchStandbyActive !== 'undefined' && launchStandbyActive && typeof showLaunchStandbyHint === 'function') {
+        showLaunchStandbyHint();
+      }
+      if (typeof updateNextRoundLaunchHint === 'function') {
+        updateNextRoundLaunchHint();
+      }
+      if (typeof showToast === 'function') {
+        showToast(autoRecEl.checked ? '已啟用：3-2-1 倒數後自動開始錄影' : '已關閉：進入錄影介面後按 Space 直接錄影（略過 3-2-1 倒數）');
+      }
+    });
+  }
+
+  $('#btn-manual-record')?.addEventListener('click', () => {
+    toggleManualRecording().catch(console.error);
+  });
+  $('#btn-live-record')?.addEventListener('click', () => {
+    toggleManualRecording().catch(console.error);
+  });
+  updateManualRecordButton();
+
   initSidebarVideoControls();
 
   syncReplaySpeedSelects(getReplayPlaybackRate());

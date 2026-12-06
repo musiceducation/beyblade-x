@@ -779,6 +779,10 @@ body.launch-active.launch-live .battle-log-panel {
   pointer-events: none;
 }
 
+body.launch-active .cam-quality-bar {
+  display: none !important;
+}
+
 body.launch-active.launch-live .scoreboard {
   position: fixed;
   inset: 0;
@@ -4700,7 +4704,11 @@ body.launch-active.launch-live .btn-cam-mirror {
     font-size: 0.75rem;
   }
 
-  body.launch-active.launch-live .scoreboard {
+  body.launch-active .cam-quality-bar {
+  display: none !important;
+}
+
+body.launch-active.launch-live .scoreboard {
     --hud-panel-w: calc((100vw - 5rem - env(safe-area-inset-left) - env(safe-area-inset-right)) / 2);
     --hud-inset-l: max(3rem, calc(env(safe-area-inset-left) + 2.5rem));
     --hud-inset-r: max(3rem, calc(env(safe-area-inset-right) + 2.5rem));
@@ -4793,7 +4801,11 @@ body.launch-active.launch-live .btn-cam-mirror {
     font-size: 0.9rem;
   }
 
-  body.launch-active.launch-live .scoreboard {
+  body.launch-active .cam-quality-bar {
+  display: none !important;
+}
+
+body.launch-active.launch-live .scoreboard {
     --hud-name-top: max(2.15rem, calc(env(safe-area-inset-top) + 1.75rem));
     --hud-score-top: max(5.5rem, calc(env(safe-area-inset-top) + 4.85rem));
     --hud-rail-top: max(9rem, calc(env(safe-area-inset-top) + 8.25rem));
@@ -5420,4 +5432,573 @@ body.launch-active.launch-live .score-adjust { display: none; }
 @keyframes victory-revert-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 159, 10, 0.4); }
   50% { box-shadow: 0 0 12px 2px rgba(255, 159, 10, 0.25); }
+}
+
+
+/* ==========================================================================
+   MatchMaster Integration & Static Cloud Host Cleanups (No Conflicts)
+   ========================================================================== */
+.mm-only-btn {
+  display: none;
+}
+
+body.mm-connected .mm-only-btn {
+  display: inline-flex;
+}
+
+/* Hide local tournament editing & LAN-only panels when MatchMaster owns the tournament */
+body.mm-connected #session-select,
+body.mm-connected #btn-draw,
+body.mm-connected #draw-status,
+body.mm-connected #btn-reset-bracket,
+body.mm-connected #btn-backup-tournament,
+body.mm-connected #btn-restore-tournament,
+body.mm-connected #cloud-sync-status,
+body.mm-connected .roster-add-row,
+body.mm-connected .bulk-import,
+body.mm-connected .schedule-rules-edit,
+body.mm-connected #player-qr-card,
+body.mm-connected .roster-item-actions,
+body.mm-connected .btn-remove-player,
+body.mm-connected .btn-rename-player {
+  display: none !important;
+}
+
+body.mm-embedded #btn-platform-room,
+body.mm-embedded #platform-room-panel {
+  display: none !important;
+}
+
+/* Hide LAN-only widgets on Cloudflare Pages static hosting */
+body.cloud-static-host #player-qr-card,
+body.cloud-static-host #btn-admin-settings,
+body.cloud-static-host #btn-event-checklist,
+body.cloud-static-host .header-broadcast,
+body.cloud-static-host .header-station,
+body.cloud-static-host #cam-source option[value="dji"],
+body.mm-connected #phase-select,
+body.mm-connected .header-broadcast,
+body.mm-connected .header-station,
+body.mm-connected #btn-event-checklist {
+  display: none !important;
+}
+
+/* Floating Manual Record button in full-screen Live Camera mode */
+.btn-live-record {
+  display: none;
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(92px, calc(env(safe-area-inset-bottom) + 76px));
+  z-index: 65;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.launch-live .btn-live-record {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Manual Record / Stop Button */
+.btn-manual-record.is-recording {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: #ef4444;
+  color: #fecaca;
+  font-weight: 700;
+  animation: rec-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+
+/* ==========================================================================
+/* ==========================================================================
+   Esports Cyber-Glass HUD & Zero-Overlap Live Camera Layout
+   ========================================================================== */
+:root {
+  --cyber-glass: rgba(8, 13, 24, 0.72);
+  --cyber-glass-live: rgba(7, 11, 22, 0.62);
+  --cyber-rim: rgba(255, 255, 255, 0.22);
+  --cyber-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+body {
+  background-color: #050811;
+  background-image:
+    radial-gradient(58% 44% at 10% 8%, rgba(255, 45, 85, 0.2), transparent 66%),
+    radial-gradient(56% 44% at 90% 8%, rgba(0, 212, 255, 0.18), transparent 66%),
+    radial-gradient(50% 42% at 50% 98%, rgba(124, 58, 237, 0.14), transparent 72%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Fix Top-Row Overlap in Live Camera Mode ────────────────────────────── */
+/* All live controls live cleanly in #live-action-dock; hide duplicate .vs-center in live mode */
+body.launch-active.launch-live .vs-center {
+  display: none !important;
+}
+
+body.launch-active .cam-quality-bar {
+  display: none !important;
+}
+
+body.launch-active.launch-live .scoreboard {
+  --hud-name-top: max(3.5rem, calc(env(safe-area-inset-top) + 3rem));
+  --hud-score-top: max(8.95rem, calc(env(safe-area-inset-top) + 8.2rem));
+  --hud-rail-top: max(14.5rem, calc(env(safe-area-inset-top) + 13.5rem));
+  --hud-rail-bottom: max(7.4rem, calc(env(safe-area-inset-bottom) + 6.4rem));
+}
+
+body.launch-active.launch-live .btn-exit-launch {
+  top: max(0.65rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  left: auto;
+  z-index: 1180;
+  background: rgba(10, 15, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+}
+
+body.launch-active.launch-live .btn-cam-mirror {
+  top: max(0.65rem, env(safe-area-inset-top));
+  right: max(6.4rem, calc(env(safe-area-inset-right) + 5.9rem));
+  left: auto;
+  z-index: 1180;
+  background: rgba(10, 15, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+}
+
+body.launch-active.launch-live .rec-badge {
+  top: max(0.65rem, env(safe-area-inset-top));
+  left: max(0.75rem, env(safe-area-inset-left));
+  z-index: 1180;
+}
+
+body.launch-active.launch-live .btn-relaunch {
+  bottom: max(4.6rem, calc(env(safe-area-inset-bottom) + 4.1rem));
+  z-index: 970;
+}
+
+/* ─── Esports Cyber-Glass Live Player HUD Cards ──────────────────────────── */
+body.launch-active.launch-live .player-header {
+  border-radius: 14px 14px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: none;
+  backdrop-filter: blur(10px) saturate(145%);
+  -webkit-backdrop-filter: blur(10px) saturate(145%);
+}
+
+body.launch-active.launch-live .player-red .player-header {
+  border-left: 5px solid #ff2d55;
+  border-color: rgba(255, 45, 85, 0.45);
+  border-bottom: none;
+  background:
+    linear-gradient(135deg, rgba(255, 45, 85, 0.32) 0%, rgba(10, 14, 26, 0.72) 58%, rgba(6, 10, 20, 0.8) 100%);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.48),
+    0 0 24px rgba(255, 45, 85, 0.22),
+    inset 0 1px 0 rgba(255, 180, 196, 0.4);
+}
+
+body.launch-active.launch-live .player-blue .player-header {
+  border-right: 5px solid #00d4ff;
+  border-left: 1px solid rgba(0, 212, 255, 0.45);
+  border-top: 1px solid rgba(0, 212, 255, 0.45);
+  border-bottom: none;
+  background:
+    linear-gradient(225deg, rgba(0, 212, 255, 0.3) 0%, rgba(10, 14, 26, 0.72) 58%, rgba(6, 10, 20, 0.8) 100%);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.48),
+    0 0 24px rgba(0, 212, 255, 0.22),
+    inset 0 1px 0 rgba(170, 240, 255, 0.4);
+}
+
+body.launch-active.launch-live .score-display {
+  border-radius: 0 0 14px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px) saturate(145%);
+  -webkit-backdrop-filter: blur(10px) saturate(145%);
+}
+
+body.launch-active.launch-live .player-red .score-display {
+  border-left: 5px solid #ff2d55;
+  border-color: rgba(255, 45, 85, 0.45);
+  border-top: 1px solid rgba(255, 45, 85, 0.2);
+  background: linear-gradient(135deg, rgba(255, 45, 85, 0.2) 0%, rgba(7, 11, 22, 0.78) 65%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 20px rgba(255, 45, 85, 0.18);
+}
+
+body.launch-active.launch-live .player-blue .score-display {
+  border-right: 5px solid #00d4ff;
+  border-left: 1px solid rgba(0, 212, 255, 0.45);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.45);
+  border-top: 1px solid rgba(0, 212, 255, 0.2);
+  background: linear-gradient(225deg, rgba(0, 212, 255, 0.18) 0%, rgba(7, 11, 22, 0.78) 65%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 20px rgba(0, 212, 255, 0.18);
+}
+
+body.launch-active.launch-live .player-name {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Esports Header, Nav & Scoreboard Cards ─────────────────────────────── */
+.arena-header {
+  background: rgba(8, 12, 22, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+}
+
+.app-nav {
+  background: rgba(10, 15, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 5px;
+  gap: 4px;
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), var(--cyber-highlight);
+  margin: 0.7rem auto 0.5rem;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+}
+
+.app-nav-btn {
+  border-radius: 999px;
+  transition: background 0.18s var(--spring-ease), transform 0.14s var(--spring-ease), box-shadow 0.2s ease;
+}
+
+.app-nav-btn.active {
+  background: linear-gradient(135deg, rgba(255, 45, 85, 0.28), rgba(0, 212, 255, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.player-card {
+  background: linear-gradient(155deg, rgba(16, 24, 42, 0.76) 0%, rgba(7, 11, 22, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), var(--cyber-highlight);
+}
+
+.player-card.player-red {
+  border-top: 3px solid #ff2d55;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 45, 85, 0.16), var(--cyber-highlight);
+}
+
+.player-card.player-blue {
+  border-top: 3px solid #00d4ff;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 28px rgba(0, 212, 255, 0.16), var(--cyber-highlight);
+}
+
+body:not(.launch-live) .vs-center {
+  background: var(--cyber-glass);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 0.95rem 0.85rem;
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), var(--cyber-highlight);
+}
+
+/* Vibrant Color-Coded Gaming Finish Buttons */
+.btn-finish {
+  position: relative;
+  border-radius: 12px;
+  background: rgba(14, 21, 38, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px) saturate(175%);
+  -webkit-backdrop-filter: blur(14px) saturate(175%);
+  transition: transform 0.14s var(--spring-ease), border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn-finish.spin { border-color: rgba(16, 185, 129, 0.45); }
+.btn-finish.burst { border-color: rgba(245, 158, 11, 0.5); }
+.btn-finish.over { border-color: rgba(139, 92, 246, 0.5); }
+.btn-finish.extreme {
+  border-color: rgba(255, 45, 85, 0.65);
+  background: linear-gradient(135deg, rgba(255, 45, 85, 0.24), rgba(14, 21, 38, 0.8));
+}
+
+.btn-finish:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.14);
+}
+
+.btn-finish.spin:hover:not(:disabled) { box-shadow: 0 0 18px rgba(16, 185, 129, 0.35); }
+.btn-finish.burst:hover:not(:disabled) { box-shadow: 0 0 18px rgba(245, 158, 11, 0.38); }
+.btn-finish.over:hover:not(:disabled) { box-shadow: 0 0 18px rgba(139, 92, 246, 0.38); }
+.btn-finish.extreme:hover:not(:disabled) { box-shadow: 0 0 22px rgba(255, 45, 85, 0.5); }
+
+.btn-finish:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.score-num,
+.round-num,
+.bracket-stat-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Keycap Shortcut Badges ─────────────────────────────────────────────── */
+.key-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25em;
+  height: 1.35em;
+  padding: 0 0.34em;
+  margin-left: 0.35em;
+  border-radius: 5px;
+  font-family: var(--font-display), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68em;
+  font-weight: 800;
+  line-height: 1;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  vertical-align: middle;
+  pointer-events: none;
+}
+
+.btn-finish .key-hint {
+  position: static;
+  margin-left: 0.42rem;
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+
+.btn-finish:hover .key-hint {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* ─── Bottom Floating Cyber-Glass Action Dock (Live Camera Mode) ─────────── */
+.live-action-dock {
+  display: none;
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 1190;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(8, 13, 24, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(0, 212, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  max-width: calc(100vw - 20px);
+  overflow-x: auto;
+  pointer-events: auto;
+}
+
+body.launch-live .live-action-dock {
+  display: flex;
+}
+
+.live-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s, border-color 0.15s;
+}
+
+.live-dock-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(0, 212, 255, 0.55);
+}
+
+.live-dock-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.live-dock-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.live-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.live-zoom-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.live-zoom-badge {
+  min-width: 34px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Camera Quality & Zoom Bar ──────────────────────────────────────────── */
+.cam-quality-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: rgba(10, 16, 30, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.cam-quality-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.cam-select--compact {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  min-height: 30px;
+}
+
+.cam-zoom-control input[type="range"] {
+  width: 110px;
+  accent-color: #00d4ff;
+}
+
+#cam-zoom-label {
+  min-width: 34px;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
+/* ─── Panels & Bracket Cards ─────────────────────────────────────────────── */
+.tournament-panel,
+.camera-panel,
+.log-panel,
+.replay-panel,
+.roster-panel,
+.bracket-column,
+.bracket-summary,
+.admin-modal-card {
+  background: var(--cyber-glass);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), var(--cyber-highlight);
+}
+
+.bracket-match {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.16s var(--spring-ease), border-color 0.2s ease, box-shadow 0.2s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: 96px;
+}
+
+.bracket-match:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0, 212, 255, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.bracket-match.active {
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.55), 0 0 22px rgba(0, 212, 255, 0.24);
+}
+
+.finish-toast {
+  background: rgba(8, 13, 24, 0.86);
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  border-radius: 999px;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 212, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep true 1.0x camera FOV without forced 1.18x zoom or aspect-ratio cropping */
+body.launch-active #camera-feed.active,
+body.launch-active #camera-feed.active.mirrored,
+body.launch-active #camera-feed-img,
+body.launch-active #camera-feed-img.mirrored {
+  animation: none !important;
+}
+
+#camera-feed,
+#camera-feed-img {
+  object-fit: contain;
+  background: #000;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }

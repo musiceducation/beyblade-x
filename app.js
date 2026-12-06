@@ -24,11 +24,11 @@ const DEFAULT_MATCH_TARGET = 4;
 
 function getMatchTarget() {
   const v = parseInt(localStorage.getItem(MATCH_TARGET_KEY), 10);
-  return Number.isFinite(v) && v >= 1 && v <= 10 ? v : DEFAULT_MATCH_TARGET;
+  return Number.isFinite(v) && v >= 1 && v <= 99 ? v : DEFAULT_MATCH_TARGET;
 }
 
 function setMatchTarget(n) {
-  localStorage.setItem(MATCH_TARGET_KEY, String(Math.max(1, Math.min(10, n))));
+  localStorage.setItem(MATCH_TARGET_KEY, String(Math.max(1, Math.min(99, n))));
 }
 
 function updateMatchTargetUI() {
@@ -181,6 +181,7 @@ function pushArenaLiveState() {
       });
     }
     // #endregion
+    if (typeof isLocalArenaHost === 'function' && !isLocalArenaHost()) return;
     fetch('/arena/live.json', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -577,14 +578,18 @@ function undoLastFinish() {
 
 function updateUndoButton() {
   const btn = $('#btn-undo-finish');
-  if (!btn) return;
+  const liveBtn = $('#btn-live-undo');
   const last = state.finishHistory[state.finishHistory.length - 1];
   const canUndo = state.finishHistory.length > 0 && (!state.matchOver || last?.endedMatch);
-  btn.disabled = !canUndo;
-  btn.title = canUndo
-    ? (last?.endedMatch ? '撤銷致勝得分（還原完場）' : '撤銷上一個得分')
-    : (state.matchOver ? 'Match 已結束' : '尚無可撤銷的得分');
-  btn.setAttribute('aria-disabled', btn.disabled ? 'true' : 'false');
+  const titleText = canUndo
+    ? (last?.endedMatch ? '撤銷致勝得分（還原完場）(Z)' : '撤銷上一個得分 (Z)')
+    : (state.matchOver ? 'Match 已結束' : '尚無可撤銷的得分 (Z)');
+  [btn, liveBtn].forEach((el) => {
+    if (!el) return;
+    el.disabled = !canUndo;
+    el.title = titleText;
+    el.setAttribute('aria-disabled', el.disabled ? 'true' : 'false');
+  });
 }
 
 function checkMatchEnd() {
@@ -857,12 +862,16 @@ function setLowFxMode(on) {
 
 function getReplayBitrate() {
   const v = parseInt(localStorage.getItem(REPLAY_BITRATE_KEY), 10);
-  if (Number.isFinite(v) && v >= 800000 && v <= 6000000) return v;
-  return 2500000;
+  if (Number.isFinite(v) && v >= 800000 && v <= 20000000) return v;
+  const res = typeof getCameraResolution === 'function' ? getCameraResolution() : '1080p';
+  const fps = typeof getCameraFps === 'function' ? getCameraFps() : 60;
+  if (res === '4k') return fps >= 60 ? 16000000 : 12000000;
+  if (res === '1080p') return fps >= 60 ? 8000000 : 5000000;
+  return fps >= 60 ? 5000000 : 3000000;
 }
 
 function setReplayBitrate(bps) {
-  localStorage.setItem(REPLAY_BITRATE_KEY, String(Math.max(800000, Math.min(6000000, bps))));
+  localStorage.setItem(REPLAY_BITRATE_KEY, String(Math.max(800000, Math.min(20000000, bps))));
 }
 
 function isBgmEnabled() {
@@ -1025,11 +1034,16 @@ async function enterCameraZoomMode() {
   }
 }
 
+function isAutoRecordLaunchMode() {
+  return typeof isAutoRecordOnLaunchEnabled !== 'function' || isAutoRecordOnLaunchEnabled();
+}
+
 function showLaunchStandbyHint() {
   const overlayText = $('#launch-camera-text');
   const hint = $('.launch-camera-hint');
   const startBtn = $('#btn-start-countdown');
   const touch = isTouchDevice();
+  const autoRec = isAutoRecordLaunchMode();
 
   if (overlayText) {
     overlayText.className = 'launch-camera-text launch-standby-text show';
@@ -1037,13 +1051,23 @@ function showLaunchStandbyHint() {
     overlayText.setAttribute('data-text', 'Ready');
   }
   if (hint) {
-    hint.textContent = touch
-      ? '點下方「開始倒數」或點擊畫面 · Esc 返回賽程'
-      : '按 Space 或點「開始倒數」· Esc 返回賽程';
+    if (autoRec) {
+      hint.textContent = touch
+        ? '點下方「開始倒數」或點擊畫面 · Esc 返回賽程'
+        : '按 Space 或點「開始倒數」· Esc 返回賽程';
+    } else {
+      hint.textContent = touch
+        ? '點下方「開始錄影」或點擊畫面 · Esc 返回賽程'
+        : '按 Space 立即錄影（無倒數）· Esc 返回賽程';
+    }
   }
   if (startBtn) {
     startBtn.hidden = false;
-    startBtn.textContent = touch ? '開始倒數' : '開始倒數 (Space)';
+    if (autoRec) {
+      startBtn.textContent = touch ? '開始倒數' : '開始倒數 (Space)';
+    } else {
+      startBtn.textContent = touch ? '開始錄影' : '開始錄影 (Space)';
+    }
   }
 
   const timerEl = $('#launch-timer');
@@ -1077,7 +1101,15 @@ async function enterCameraStandbyMode() {
   showLaunchStandbyHint();
 
   const badge = $('#rec-badge');
-  if (badge) badge.setAttribute('data-hint', isTouchDevice() ? '點下方開始' : 'Space 開始倒數');
+  if (badge) {
+    const autoRec = isAutoRecordLaunchMode();
+    badge.setAttribute(
+      'data-hint',
+      isTouchDevice()
+        ? (autoRec ? '點下方開始' : '點下方錄影')
+        : (autoRec ? 'Space 開始倒數' : 'Space 立即錄影'),
+    );
+  }
   const relaunch = $('#btn-relaunch');
   if (relaunch) relaunch.hidden = true;
 
@@ -1115,9 +1147,33 @@ async function runLaunchCountdownSequence() {
   }
 }
 
+async function startDirectRecordFromStandby() {
+  if (state.matchOver) return;
+  launchStandbyActive = false;
+  state.readyForNextRound = false;
+  document.body.classList.remove('launch-standby', 'launch-countdown');
+  document.body.classList.add('launch-live');
+  hideLaunchStandbyHint();
+  clearLaunchOverlayText();
+  const overlay = $('#launch-camera-overlay');
+  if (overlay) {
+    overlay.hidden = true;
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+  setScoringLocked(false);
+  showLiveReplayButton();
+  if (typeof startDirectManualRecording === 'function') {
+    startDirectManualRecording();
+  }
+}
+
 async function startLaunchCountdownFromStandby() {
   if (!launchStandbyActive || state.matchOver) return;
   if (launchPlaying || launchTimers.length || launchRaf) return;
+  if (!isAutoRecordLaunchMode()) {
+    await startDirectRecordFromStandby();
+    return;
+  }
   launchStandbyActive = false;
   await runLaunchCountdownSequence();
 }
@@ -1136,13 +1192,17 @@ function updateNextRoundLaunchHint() {
     || document.body.classList.contains('launch-active');
   if (!inLive) return;
 
+  const autoRec = isAutoRecordLaunchMode();
   if (badge) {
     badge.setAttribute(
       'data-hint',
-      isTouchDevice() ? '點「倒數」下一局' : 'Space 下一局倒數'
+      isTouchDevice()
+        ? (autoRec ? '點「倒數」下一局' : '點「錄影」下一局')
+        : (autoRec ? 'Space 下一局倒數' : 'Space 下一局錄影'),
     );
   }
   if (relaunch) {
+    relaunch.textContent = autoRec ? '321 · Go Shoot!' : '⏺ 下一局錄影';
     relaunch.hidden = false;
     relaunch.disabled = false;
   }
@@ -1171,6 +1231,11 @@ async function startQuickNextRoundCountdown() {
   if (!cameraLaunchActive) {
     if (typeof switchAppView === 'function') switchAppView('camera');
     await enterCameraZoomMode();
+  }
+
+  if (!isAutoRecordLaunchMode()) {
+    await startDirectRecordFromStandby();
+    return;
   }
 
   await runLaunchCountdownSequence();
@@ -1610,6 +1675,7 @@ function updateRelaunchButton() {
   const show = document.body.classList.contains('launch-live')
     && !launchPlaying
     && !state.matchOver;
+  btn.textContent = isAutoRecordLaunchMode() ? '321 · Go Shoot!' : '⏺ 下一局錄影';
   btn.hidden = !show;
   btn.disabled = launchPlaying;
 }
@@ -2296,6 +2362,7 @@ function pickBestLanIp(ips) {
 }
 
 async function fetchLanIpFromServer() {
+  if (typeof isLocalArenaHost === 'function' && !isLocalArenaHost()) return null;
   try {
     const r = await fetch('/lan-ip.json', { cache: 'no-store' });
     if (r.ok) {
@@ -2378,20 +2445,8 @@ const PEER_CONFIG = {
 };
 
 // #region agent log
-function dbgCam(hypothesisId, location, message, data = {}) {
-  fetch('http://127.0.0.1:7781/ingest/44c3a4a2-b31c-4d72-b415-659fb6f08241', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '76cc96' },
-    body: JSON.stringify({
-      sessionId: '76cc96',
-      hypothesisId,
-      location,
-      message,
-      data,
-      timestamp: Date.now(),
-      runId: 'pre-fix',
-    }),
-  }).catch(() => {});
+function dbgCam() {
+  // Local debug telemetry disabled in production
 }
 // #endregion
 
@@ -2805,6 +2860,18 @@ async function pollForPhoneOffer() {
 function createHostPeerConnection() {
   const pc = new RTCPeerConnection(PEER_CONFIG.config);
 
+  pc.ondatachannel = (ev) => {
+    if (ev.channel && ev.channel.label === 'cam-control') {
+      state.remoteControlChannel = ev.channel;
+      ev.channel.onopen = () => {
+        if (typeof sendRemoteCameraControl === 'function') sendRemoteCameraControl();
+      };
+      ev.channel.onclose = () => {
+        if (state.remoteControlChannel === ev.channel) state.remoteControlChannel = null;
+      };
+    }
+  };
+
   pc.ontrack = (evt) => {
     if (evt.track) {
       mergeRemoteTrack(evt.track);
@@ -2897,12 +2964,129 @@ function canMirrorCameraMode() {
   return state.cameraMode !== 'remote' && state.cameraMode !== 'dji';
 }
 
+const CAM_RES_KEY = 'bex-cam-resolution';
+const CAM_FPS_KEY = 'bex-cam-fps';
+const CAM_ZOOM_KEY = 'bex-cam-zoom';
+const CAM_RES_PRESETS = {
+  '720p': { width: 1280, height: 720 },
+  '1080p': { width: 1920, height: 1080 },
+  '4k': { width: 3840, height: 2160 },
+};
+
+function getCameraResolution() {
+  const v = localStorage.getItem(CAM_RES_KEY);
+  return CAM_RES_PRESETS[v] ? v : '1080p';
+}
+
+function getCameraFps() {
+  const v = Number(localStorage.getItem(CAM_FPS_KEY));
+  return [30, 60, 120].includes(v) ? v : 60;
+}
+
+function getCameraZoom() {
+  const v = parseFloat(localStorage.getItem(CAM_ZOOM_KEY) || '1');
+  return Number.isFinite(v) ? Math.max(1, Math.min(3, Math.round(v * 10) / 10)) : 1;
+}
+
+function sendRemoteCameraControl() {
+  const ch = state.remoteControlChannel;
+  if (!ch || ch.readyState !== 'open') return;
+  try {
+    ch.send(JSON.stringify({
+      type: 'cam-control',
+      resolution: getCameraResolution(),
+      fps: getCameraFps(),
+      zoom: getCameraZoom(),
+    }));
+  } catch (_) { /* ignore */ }
+}
+
+function applyCameraZoomTransform() {
+  const mirror = canMirrorCameraMode() && isCameraMirrorEnabled();
+  const zoom = getCameraZoom();
+  const parts = [];
+  if (mirror) parts.push('scaleX(-1)');
+  if (zoom > 1) parts.push(`scale(${zoom})`);
+  const tf = parts.length ? parts.join(' ') : '';
+  const video = $('#camera-feed');
+  const img = $('#camera-feed-img');
+  if (video) video.style.transform = tf;
+  if (img) img.style.transform = tf;
+  const range = $('#cam-zoom-range');
+  if (range && document.activeElement !== range) range.value = String(zoom);
+  const label = $('#cam-zoom-label');
+  if (label) label.textContent = `${zoom.toFixed(1)}×`;
+  const liveBadge = $('#live-zoom-badge');
+  if (liveBadge) liveBadge.textContent = `${zoom.toFixed(1)}×`;
+}
+
+function setCameraZoom(nextZoom, { silent = false } = {}) {
+  const z = Math.max(1, Math.min(3, Math.round(Number(nextZoom) * 10) / 10));
+  localStorage.setItem(CAM_ZOOM_KEY, String(z));
+  applyCameraZoomTransform();
+  // Also apply optical zoom on local camera if supported
+  const vTrack = state.cameraStream?.getVideoTracks?.()?.[0];
+  if (vTrack && state.cameraMode === 'local') {
+    try {
+      const caps = typeof vTrack.getCapabilities === 'function' ? vTrack.getCapabilities() : null;
+      if (caps?.zoom) {
+        const clamped = Math.max(caps.zoom.min, Math.min(caps.zoom.max, z));
+        vTrack.applyConstraints({ advanced: [{ zoom: clamped }] }).catch(() => {});
+      }
+    } catch (_) { /* digital zoom already applied */ }
+  }
+  sendRemoteCameraControl();
+  if (!silent && typeof showToast === 'function') {
+    showToast(`鏡頭縮放：${z.toFixed(1)}×`);
+  }
+}
+
+function stepCameraZoom(delta) {
+  setCameraZoom(getCameraZoom() + delta);
+}
+
+async function applyCameraQualityConstraints() {
+  const resKey = getCameraResolution();
+  const fps = getCameraFps();
+  const preset = CAM_RES_PRESETS[resKey] || CAM_RES_PRESETS['1080p'];
+
+  if (state.cameraMode === 'remote') {
+    sendRemoteCameraControl();
+    if (typeof showToast === 'function') showToast(`已傳送手機鏡頭設定：${resKey.toUpperCase()} · ${fps}fps`);
+    return;
+  }
+
+  const vTrack = state.cameraStream?.getVideoTracks?.()?.[0];
+  if (!vTrack) return;
+  try {
+    await vTrack.applyConstraints({
+      width: { ideal: preset.width },
+      height: { ideal: preset.height },
+      frameRate: { ideal: fps },
+    });
+    const actual = typeof vTrack.getSettings === 'function' ? vTrack.getSettings() : {};
+    const info = actual.width && actual.height
+      ? `${actual.width}×${actual.height}${actual.frameRate ? ` @ ${Math.round(actual.frameRate)}fps` : ''}`
+      : `${resKey.toUpperCase()} · ${fps}fps`;
+    if (typeof showToast === 'function') showToast(`鏡頭畫質：${info}`);
+  } catch (_) {
+    // Some cameras require re-opening stream for resolution/fps switch
+    try {
+      stopCamera();
+      await startLocalCamera();
+    } catch (e) {
+      if (typeof showToast === 'function') showToast(`無法切換畫質：${e.message || e}`);
+    }
+  }
+}
+
 function applyMirror() {
   const mirror = canMirrorCameraMode() && isCameraMirrorEnabled();
   const video = $('#camera-feed');
   const img = $('#camera-feed-img');
   video?.classList.toggle('mirrored', mirror);
   img?.classList.toggle('mirrored', mirror);
+  applyCameraZoomTransform();
   const mirrorWrap = $('#cam-mirror-wrap');
   if (mirrorWrap) mirrorWrap.hidden = !canMirrorCameraMode();
   updateCamMirrorButton();
@@ -3081,7 +3265,10 @@ async function startLocalCamera() {
   const baseVideo = deviceId
     ? { deviceId: { exact: deviceId } }
     : { facingMode: 'environment' };
+  const preset = CAM_RES_PRESETS[getCameraResolution()] || CAM_RES_PRESETS['1080p'];
+  const fps = getCameraFps();
   const attempts = [
+    { video: { width: { ideal: preset.width }, height: { ideal: preset.height }, frameRate: { ideal: fps }, ...baseVideo }, audio: false },
     { video: { width: { ideal: 1280 }, height: { ideal: 720 }, ...baseVideo }, audio: false },
     { video: baseVideo, audio: false },
   ];
@@ -3201,7 +3388,7 @@ function buildDjiRtmpUrls(ip) {
 function arenaServerConnectHint() {
   const { protocol, port } = location;
   if (protocol === 'file:') {
-    return '請執行 ./start.sh，用 https://localhost:8443/ 開啟（唔好直接開 HTML 檔）';
+    return '請執行 ./start.sh 並以 https://localhost:8443/ 開啟（請勿直接開啟本機 HTML 檔案）';
   }
   if (port && port !== '8443') {
     return `你而家用緊 :${port}（Live Server 等），請改開 https://localhost:8443/`;
@@ -3218,13 +3405,15 @@ async function loadDjiInfo() {
 
   let info = null;
   let fromServer = false;
-  try {
-    const r = await fetch('/dji-info.json', { cache: 'no-store' });
-    if (r.ok) {
-      info = await r.json();
-      fromServer = true;
-    }
-  } catch (_) { /* server offline or not serve-https.py */ }
+  if (typeof isLocalArenaHost !== 'function' || isLocalArenaHost()) {
+    try {
+      const r = await fetch('/dji-info.json', { cache: 'no-store' });
+      if (r.ok) {
+        info = await r.json();
+        fromServer = true;
+      }
+    } catch (_) { /* server offline or not serve-https.py */ }
+  }
 
   if (!fromServer) {
     const ip = await detectLocalIp();
@@ -3653,7 +3842,10 @@ function init() {
 
   document.addEventListener('keydown', (e) => {
     const tag = e.target?.tagName;
-    const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    const isTextInput =
+      tag === 'TEXTAREA' ||
+      (tag === 'INPUT' && !['range', 'checkbox', 'radio', 'button'].includes((e.target.type || '').toLowerCase()));
+    const inField = isTextInput;
     const shortcutsOpen = !$('#shortcuts-modal')?.hidden;
 
     if (e.key === '?' && !e.metaKey && !e.ctrlKey && !e.altKey) {
@@ -3695,6 +3887,18 @@ function init() {
       return;
     }
     if ((e.key === ' ' || e.code === 'Space') && !state.matchOver && !launchPlaying && !launchStandbyActive) {
+      const inCameraView =
+        document.body.classList.contains('launch-live') ||
+        $('#view-camera')?.classList.contains('active');
+      if (!isAutoRecordLaunchMode() && inCameraView) {
+        e.preventDefault();
+        if (state.readyForNextRound) {
+          startQuickNextRoundCountdown();
+        } else if (typeof toggleManualRecording === 'function') {
+          toggleManualRecording().catch(console.error);
+        }
+        return;
+      }
       if (state.readyForNextRound || document.body.classList.contains('launch-live')) {
         e.preventDefault();
         startQuickNextRoundCountdown();
@@ -3703,12 +3907,90 @@ function init() {
     }
     if (e.key === 'Escape') return;
 
-    if ((e.key === 'z' || e.key === 'Z') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      if (typeof swapScoreboardSides === 'function') swapScoreboardSides();
+      return;
+    }
+    if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      const liveBtn = $('#btn-live-replay');
+      const argueBtn = $('#btn-argue-replay');
+      if (liveBtn && !liveBtn.hidden && !liveBtn.disabled) {
+        liveBtn.click();
+      } else if (argueBtn && !argueBtn.disabled) {
+        argueBtn.click();
+      } else if (typeof triggerArgueReplay === 'function') {
+        triggerArgueReplay();
+      }
+      return;
+    }
+    if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      if (typeof toggleManualRecording === 'function') toggleManualRecording().catch(console.error);
+      return;
+    }
+    if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      const camMirrorBtn = $('#btn-cam-mirror');
+      const camMirrorChk = $('#cam-mirror');
+      if (camMirrorBtn && !camMirrorBtn.hidden) {
+        camMirrorBtn.click();
+      } else if (camMirrorChk) {
+        camMirrorChk.checked = !camMirrorChk.checked;
+        camMirrorChk.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      return;
+    }
+    if ((e.key === 'b' || e.key === 'B') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      const bgmChk = $('#arena-bgm-quick');
+      if (bgmChk) {
+        bgmChk.checked = !bgmChk.checked;
+        bgmChk.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      return;
+    }
+    if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      $('#btn-fullscreen')?.click();
+      return;
+    }
+    if ((e.key === '+' || e.key === '=') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      stepCameraZoom(0.2);
+      return;
+    }
+    if ((e.key === '-' || e.key === '_') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      stepCameraZoom(-0.2);
+      return;
+    }
+
+    if (
+      ((e.key === 'z' || e.key === 'Z') && !e.altKey && (!e.metaKey && !e.ctrlKey || e.metaKey || e.ctrlKey)) ||
+      (e.key === 'Backspace' && !e.metaKey && !e.ctrlKey && !e.altKey)
+    ) {
       const btn = $('#btn-undo-finish');
       if (btn && !btn.disabled) {
         e.preventDefault();
         undoLastFinish();
       }
+    }
+  });
+
+  window.addEventListener('message', (ev) => {
+    if (ev?.data?.type === 'mm-keydown' && ev.data.key) {
+      document.dispatchEvent(new KeyboardEvent('keydown', {
+        key: ev.data.key,
+        code: ev.data.code || '',
+        metaKey: Boolean(ev.data.metaKey),
+        ctrlKey: Boolean(ev.data.ctrlKey),
+        altKey: Boolean(ev.data.altKey),
+        shiftKey: Boolean(ev.data.shiftKey),
+        bubbles: true,
+        cancelable: true,
+      }));
     }
   });
 
@@ -3738,6 +4020,38 @@ function init() {
   $('#btn-exit-launch').addEventListener('click', () => {
     exitLaunchToTournament();
   });
+  $('#btn-live-swap')?.addEventListener('click', () => {
+    if (typeof swapScoreboardSides === 'function') swapScoreboardSides();
+  });
+  $('#btn-live-undo')?.addEventListener('click', () => {
+    undoLastFinish();
+  });
+  $('#btn-live-zoom-in')?.addEventListener('click', () => stepCameraZoom(0.2));
+  $('#btn-live-zoom-out')?.addEventListener('click', () => stepCameraZoom(-0.2));
+
+  const camResEl = $('#cam-resolution');
+  if (camResEl) {
+    camResEl.value = getCameraResolution();
+    camResEl.addEventListener('change', () => {
+      localStorage.setItem(CAM_RES_KEY, camResEl.value);
+      applyCameraQualityConstraints();
+    });
+  }
+  const camFpsEl = $('#cam-fps');
+  if (camFpsEl) {
+    camFpsEl.value = String(getCameraFps());
+    camFpsEl.addEventListener('change', () => {
+      localStorage.setItem(CAM_FPS_KEY, camFpsEl.value);
+      applyCameraQualityConstraints();
+    });
+  }
+  const camZoomEl = $('#cam-zoom-range');
+  if (camZoomEl) {
+    camZoomEl.value = String(getCameraZoom());
+    camZoomEl.addEventListener('input', () => setCameraZoom(camZoomEl.value, { silent: true }));
+  }
+  $('#btn-cam-zoom-reset')?.addEventListener('click', () => setCameraZoom(1));
+  applyCameraZoomTransform();
   $('#btn-start-countdown')?.addEventListener('click', (e) => {
     e.stopPropagation();
     handleLaunchStandbyStart();
