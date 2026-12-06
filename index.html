@@ -82,7 +82,7 @@
       <select id="session-select" class="session-select" aria-label="比賽場次" hidden>
         <option value="junior" selected>A 組</option>
       </select>
-      <select id="phase-select" class="session-select" aria-label="比賽階段">
+      <select id="phase-select" class="session-select" aria-label="比賽階段" hidden>
         <option value="prelim">初賽</option>
         <option value="revival">復活賽</option>
         <option value="quarter">複賽</option>
@@ -101,6 +101,15 @@
       <label class="header-station" title="計分台名稱">
         <input id="station-name-input" class="station-name-input" type="text" placeholder="台 1" maxlength="40" aria-label="計分台名稱">
       </label>
+      <select id="layout-mode-select" class="session-select session-select--compact layout-mode-select" aria-label="畫面比例模式" title="切換顯示比例預設">
+        <option value="auto">🖥 自動版面</option>
+        <option value="compact">📱 手機精簡版</option>
+        <option value="ipad">📲 iPad 觸控版</option>
+        <option value="desktop">💻 電腦標準版</option>
+        <option value="hdmi-1080">📺 1920×1080 FHD</option>
+        <option value="hdmi-2k">🖥 2560×1440 2K</option>
+        <option value="hdmi-4k">🏟 3840×2160 4K</option>
+      </select>
       <button id="btn-fullscreen" class="btn btn-ghost" title="全螢幕">⛶</button>
       <button id="btn-shortcuts-help" class="btn btn-ghost" type="button" title="快捷鍵（?）">?</button>
       <button id="btn-event-checklist" class="btn btn-ghost" type="button" title="開賽檢查">✅</button>

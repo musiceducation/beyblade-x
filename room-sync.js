@@ -784,10 +784,16 @@
     roomSync.stateVersion = 0;
 
     await pullMatchMasterRoom({ silent: false });
+    if (!roomSync.canEdit) {
+      stopMmPolling();
+      roomSync.enabled = false;
+      roomSync.token = '';
+      setStatus('權限不足：需要主持或裁判密碼', false);
+      throw new Error('僅限賽事主持或已輸入裁判密碼的裁判開啟 X 計分台');
+    }
     startMmPolling();
 
-    const permLabel = roomSync.canEdit ? '裁判同步' : '唯讀＋可上傳片';
-    setStatus(`已連接 MatchMaster ${roomSync.code}（${permLabel}）`, true);
+    setStatus(`已連接 MatchMaster ${roomSync.code}（主持／裁判同步）`, true);
     if (typeof showToast === 'function') showToast(`已連接 MatchMaster 房 ${roomSync.code}`);
     if (typeof retryPendingReplayUploads === 'function') {
       retryPendingReplayUploads().catch(() => {});
@@ -798,19 +804,20 @@
   async function joinMatchMasterRoom({ code, password, apiBase }) {
     const nextCode = String(code || '').trim().toUpperCase();
     const nextBase = String(apiBase || getMatchMasterConfigBase()).replace(/\/$/, '');
+    const cleanPass = String(password || '').trim();
     if (!nextCode) throw new Error('請輸入 MatchMaster 6 位房號');
+    if (!cleanPass) throw new Error('請輸入裁判密碼（X 計分台僅限賽事主持或裁判使用）');
 
     roomSync.provider = 'matchmaster';
     roomSync.apiBase = nextBase;
     roomSync.token = '';
-    const cleanPass = String(password || '').trim();
     const data = await roomFetch('/v1/rooms/join', {
       method: 'POST',
       body: JSON.stringify({
         share_code: nextCode,
         device_id: getOrCreateMmDeviceId(),
         display_name: 'Beyblade X 計分台',
-        ...(cleanPass ? { referee_password: cleanPass } : {}),
+        referee_password: cleanPass,
       }),
     });
 
@@ -825,10 +832,16 @@
     roomSync.stateVersion = 0;
 
     applyMatchMasterRoomPayload(data.room);
+    if (!roomSync.canEdit) {
+      stopMmPolling();
+      roomSync.enabled = false;
+      roomSync.token = '';
+      setStatus('裁判密碼不正確或無裁判權限', false);
+      throw new Error('裁判密碼不正確，或房間未設定裁判密碼（X 計分台僅限賽事主持或裁判開啟）');
+    }
     startMmPolling();
 
-    const permLabel = roomSync.canEdit ? '裁判同步' : '唯讀＋可上傳片';
-    setStatus(`已連接 MatchMaster ${roomSync.code}（${permLabel}）`, true);
+    setStatus(`已連接 MatchMaster ${roomSync.code}（裁判同步）`, true);
     if (typeof showToast === 'function') showToast(`已連接 MatchMaster 房 ${roomSync.code}`);
     if (typeof retryPendingReplayUploads === 'function') {
       retryPendingReplayUploads().catch(() => {});

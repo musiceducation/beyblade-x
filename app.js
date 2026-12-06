@@ -4181,7 +4181,54 @@ function init() {
     setFinishVoiceEnabled(e.target.checked);
   });
   listCameras({ requestPermission: true });
+  initLayoutModeSwitcher();
   pushArenaLiveState();
+}
+
+function initLayoutModeSwitcher() {
+  const STORAGE_KEY = 'beyblade-x-layout-mode';
+  const select = $('#layout-mode-select');
+
+  const VALID_PREFS = ['auto', 'compact', 'ipad', 'desktop', 'hdmi-1080', 'hdmi-2k', 'hdmi-4k'];
+  const MODE_CLASSES = ['ui-mode-compact', 'ui-mode-ipad', 'ui-mode-desktop', 'ui-mode-hdmi-1080', 'ui-mode-hdmi-2k', 'ui-mode-hdmi-4k'];
+
+  const isPhoneViewport = () => window.innerWidth < 768;
+
+  const getSavedPref = () => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (VALID_PREFS.includes(saved)) return saved;
+    } catch (_) {}
+    return 'auto';
+  };
+
+  const resolveEffectiveMode = (pref) => {
+    if (pref !== 'auto' && VALID_PREFS.includes(pref)) return pref;
+    return isPhoneViewport() ? 'compact' : 'desktop';
+  };
+
+  const applyPref = (pref, persist = false) => {
+    const cleanPref = VALID_PREFS.includes(pref) ? pref : 'auto';
+    const effective = resolveEffectiveMode(cleanPref);
+    MODE_CLASSES.forEach((cls) => document.body.classList.remove(cls));
+    document.body.classList.add(`ui-mode-${effective}`);
+    if (select && select.value !== cleanPref) {
+      select.value = cleanPref;
+    }
+    if (persist) {
+      try { localStorage.setItem(STORAGE_KEY, cleanPref); } catch (_) {}
+    }
+  };
+
+  applyPref(getSavedPref(), false);
+
+  select?.addEventListener('change', (e) => {
+    applyPref(e.target.value, true);
+  });
+
+  window.addEventListener('resize', () => {
+    if (getSavedPref() === 'auto') applyPref('auto', false);
+  });
 }
 
 document.addEventListener('DOMContentLoaded', init);
