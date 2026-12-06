@@ -453,6 +453,33 @@
     roomSync.mmRoomTitle = String(room.title || '');
     roomSync.mmRawState = parseMmStateObject(room.state_json);
     roomSync.mmMatchScores = Array.isArray(room.match_scores) ? room.match_scores : [];
+    const normLoadoutMap = {};
+    const normKey = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (Array.isArray(room.loadouts)) {
+      room.loadouts.forEach((item) => {
+        if (!item || typeof item !== 'object') return;
+        const k = normKey(item.player_key || item.player_name);
+        if (k) normLoadoutMap[k] = item;
+      });
+    } else if (room.loadouts && typeof room.loadouts === 'object') {
+      Object.entries(room.loadouts).forEach(([k, item]) => {
+        const nk = normKey(item?.player_name || item?.player_key || k);
+        if (nk && item) normLoadoutMap[nk] = item;
+      });
+    }
+    const rawRec = roomSync.mmRawState?.record || roomSync.mmRawState || {};
+    const stateLoadouts = rawRec.loadouts || rawRec.gameState?.loadouts;
+    if (stateLoadouts && typeof stateLoadouts === 'object' && !Array.isArray(stateLoadouts)) {
+      Object.entries(stateLoadouts).forEach(([k, item]) => {
+        const nk = normKey(item?.player_name || item?.player_key || k);
+        if (nk && item && !normLoadoutMap[nk]) normLoadoutMap[nk] = item;
+      });
+    }
+    if (typeof window !== 'undefined') {
+      window.__mmRoomLoadouts = normLoadoutMap;
+      window.__mmRoomConnected = true;
+      try { window.dispatchEvent(new CustomEvent('mm-loadouts-updated', { detail: normLoadoutMap })); } catch (_) {}
+    }
     saveStored();
 
     const sessionData = convertMatchMasterRoomToSession(room);
@@ -958,6 +985,7 @@
       can_edit: true,
       state_version: Number(payload.stateVersion) || 1,
       state_json: roomSync.mmRawState,
+      loadouts: payload.loadouts || {},
       match_scores: [],
       clips: Array.isArray(payload.clips) ? payload.clips : [],
     };

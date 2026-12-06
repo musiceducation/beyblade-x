@@ -1,0 +1,4295 @@
+{
+  "version": 2,
+  "updatedAt": "2026-11-30",
+  "products": [
+    {
+      "code": "BX-01",
+      "series": "BX",
+      "nameZh": "蒼龍劍 3-60F",
+      "nameJa": "ドランソード 3-60F",
+      "parts": {
+        "blade": "蒼龍劍 (DranSword)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      },
+      "nameEn": "Dran Sword",
+      "img": "./beyblade-img/blades-db/DrSw.webp"
+    },
+    {
+      "code": "BX-02",
+      "series": "BX",
+      "nameZh": "紅蓮鐮刀 4-60T",
+      "nameJa": "ヘルズサイズ 4-60T",
+      "parts": {
+        "blade": "紅蓮鐮刀 (HellsScythe)",
+        "ratchet": "4-60",
+        "bit": "T (Taper)"
+      },
+      "nameEn": "Hells Scythe",
+      "img": "./beyblade-img/blades-db/HlSc.webp"
+    },
+    {
+      "code": "BX-03",
+      "series": "BX",
+      "nameZh": "魔導之箭 4-80B",
+      "nameJa": "ウィザードアロー 4-80B",
+      "parts": {
+        "blade": "魔導之箭 (WizardArrow)",
+        "ratchet": "4-80",
+        "bit": "B (Ball)"
+      },
+      "nameEn": "Wizard Arrow",
+      "img": "./beyblade-img/blades-db/WzAr.webp"
+    },
+    {
+      "code": "BX-04",
+      "series": "BX",
+      "nameZh": "騎士之盾 3-80N",
+      "nameJa": "ナイトシールド 3-80N",
+      "parts": {
+        "blade": "騎士之盾 (KnightShield)",
+        "ratchet": "3-80",
+        "bit": "N (Needle)"
+      },
+      "nameEn": "Knight Shield",
+      "img": "./beyblade-img/blades-db/KnSh.webp"
+    },
+    {
+      "code": "BX-15",
+      "series": "BX",
+      "nameZh": "雄獅之爪 5-60P",
+      "nameJa": "レオンクロー 5-60P",
+      "parts": {
+        "blade": "雄獅之爪 (LeonClaw)",
+        "ratchet": "5-60",
+        "bit": "P (Point)"
+      },
+      "nameEn": "Leon Claw",
+      "img": "./beyblade-img/blades-db/LnCl.webp"
+    },
+    {
+      "code": "BX-19",
+      "series": "BX",
+      "nameZh": "犀牛角 3-80S",
+      "nameJa": "ライノホーン 3-80S",
+      "parts": {
+        "blade": "犀牛角 (RhinoHorn)",
+        "ratchet": "3-80",
+        "bit": "S (Spike)"
+      },
+      "nameEn": "Rhino Horn",
+      "img": "./beyblade-img/combos/BX-19.webp"
+    },
+    {
+      "code": "BX-23",
+      "series": "BX",
+      "nameZh": "鳳凰之翼 9-60GF",
+      "nameJa": "フェニックスウイング 9-60GF",
+      "parts": {
+        "blade": "鳳凰之翼 (PhoenixWing)",
+        "ratchet": "9-60",
+        "bit": "GF (Gear Flat)"
+      },
+      "nameEn": "Phoenix Wing",
+      "img": "./beyblade-img/combos/BX-23.webp"
+    },
+    {
+      "code": "BX-26",
+      "series": "BX",
+      "nameZh": "獨角獸之刺 5-60GP",
+      "nameJa": "ユニコーンスティング 5-60GP",
+      "parts": {
+        "blade": "獨角獸之刺 (UnicornSting)",
+        "ratchet": "5-60",
+        "bit": "GP (Gear Point)"
+      },
+      "nameEn": "Unicorn Sting",
+      "img": "./beyblade-img/combos/BX-26.webp"
+    },
+    {
+      "code": "BX-31",
+      "series": "BX",
+      "nameZh": "暴龍咆哮 1-80Q",
+      "nameJa": "ティラノビート 1-80Q",
+      "parts": {
+        "blade": "暴龍咆哮 (TyrannoBeat)",
+        "ratchet": "1-80",
+        "bit": "Q (Quake)"
+      },
+      "nameEn": "Random Booster Vol.3",
+      "img": "./beyblade-img/blades-db/TyBt.webp"
+    },
+    {
+      "code": "BX-34",
+      "series": "BX",
+      "nameZh": "鈷藍飛龍 2-60C",
+      "nameJa": "コバルトドラグーン 2-60C",
+      "parts": {
+        "blade": "鈷藍飛龍 (CobaltDragoon)",
+        "ratchet": "2-60",
+        "bit": "C (Cyclone)"
+      },
+      "nameEn": "Cobalt Dragoon",
+      "img": "./beyblade-img/blades-db/CbDg.webp"
+    },
+    {
+      "code": "UX-01",
+      "series": "UX",
+      "nameZh": "蒼龍爆裂 1-60A",
+      "nameJa": "ドランバスター 1-60A",
+      "parts": {
+        "blade": "蒼龍爆裂 (DranBuster)",
+        "ratchet": "1-60",
+        "bit": "A (Accel)"
+      },
+      "nameEn": "Dran Buster",
+      "img": "./beyblade-img/blades-db/DrBs.webp"
+    },
+    {
+      "code": "UX-02",
+      "series": "UX",
+      "nameZh": "紅蓮鐵鎚 3-70H",
+      "nameJa": "ヘルズハンマー 3-70H",
+      "parts": {
+        "blade": "紅蓮鐵鎚 (HellsHammer)",
+        "ratchet": "3-70",
+        "bit": "H (Hexa)"
+      },
+      "nameEn": "Hells Hammer",
+      "img": "./beyblade-img/blades-db/HlHm.webp"
+    },
+    {
+      "code": "UX-03",
+      "series": "UX",
+      "nameZh": "魔導神杖 5-70DB",
+      "nameJa": "ウィザードロッド 5-70DB",
+      "parts": {
+        "blade": "魔導神杖 (WizardRod)",
+        "ratchet": "5-70",
+        "bit": "DB (Disc Ball)"
+      },
+      "nameEn": "Wizard Rod",
+      "img": "./beyblade-img/blades-db/WzRd.webp"
+    },
+    {
+      "code": "UX-06",
+      "series": "UX",
+      "nameZh": "雄獅冠冕 7-60GN",
+      "nameJa": "レオンクレスト 7-60GN",
+      "parts": {
+        "blade": "雄獅冠冕 (LeonCrest)",
+        "ratchet": "7-60",
+        "bit": "GN (Gear Needle)"
+      },
+      "nameEn": "Leon Crest",
+      "img": "./beyblade-img/blades-db/LnCr.webp"
+    },
+    {
+      "code": "UX-08",
+      "series": "UX",
+      "nameZh": "銀狼 3-80FB",
+      "nameJa": "シルバーウルフ 3-80FB",
+      "parts": {
+        "blade": "銀狼 (SilverWolf)",
+        "ratchet": "3-80",
+        "bit": "FB (Free Ball)"
+      },
+      "nameEn": "Silver Wolf",
+      "img": "./beyblade-img/blades-db/SlWl.webp"
+    },
+    {
+      "code": "UX-09",
+      "series": "UX",
+      "nameZh": "武士軍刀 2-70L",
+      "nameJa": "サムライセイバー 2-70L",
+      "parts": {
+        "blade": "武士軍刀 (SamuraiSaber)",
+        "ratchet": "2-70",
+        "bit": "L (Level)"
+      },
+      "nameEn": "Samurai Saber",
+      "img": "./beyblade-img/blades-db/SmSb.webp"
+    },
+    {
+      "code": "UX-10",
+      "series": "UX",
+      "nameZh": "騎士長槍 3-85BS",
+      "nameJa": "ナイトメイル 3-85BS",
+      "parts": {
+        "blade": "騎士長槍 (KnightMail)",
+        "ratchet": "3-85",
+        "bit": "BS (Bound Spike)"
+      },
+      "nameEn": "Customize Set U",
+      "img": "./beyblade-img/blades-db/KnMl.webp"
+    },
+    {
+      "code": "UX-11",
+      "series": "UX",
+      "nameZh": "衝擊飛龍 9-60LR",
+      "nameJa": "インパクトドレイク 9-60LR",
+      "parts": {
+        "blade": "衝擊飛龍 (ImpactDrake)",
+        "ratchet": "9-60",
+        "bit": "LR (Low Rush)"
+      },
+      "nameEn": "Impact Drake",
+      "img": "./beyblade-img/blades-db/ImDr.webp"
+    },
+    {
+      "code": "UX-13",
+      "series": "UX",
+      "nameZh": "魔像岩石 1-60UN",
+      "nameJa": "ゴーレムロック 1-60UN",
+      "parts": {
+        "blade": "魔像岩石 (GolemRock)",
+        "ratchet": "1-60",
+        "bit": "UN (Under Needle)"
+      },
+      "nameEn": "Golem Rock",
+      "img": "./beyblade-img/blades-db/GlRc.webp"
+    },
+    {
+      "code": "CX-01",
+      "series": "CX",
+      "nameZh": "蒼龍勇氣 S6-60V",
+      "nameJa": "ドランブレイブ S6-60V",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "6-60",
+        "bit": "V (Vortex)"
+      },
+      "nameEn": "Dran Brave",
+      "img": "./beyblade-img/combos/CX01.webp"
+    },
+    {
+      "code": "CX-02",
+      "series": "CX",
+      "nameZh": "魔導弧光 R4-55LO",
+      "nameJa": "ウィザードアーク R4-55LO",
+      "parts": {
+        "lockChip": "魔導 (Wizard)",
+        "mainBlade": "弧光 (Arc)",
+        "overBlade": "",
+        "assistBlade": "R (Round)",
+        "ratchet": "4-55",
+        "bit": "LO (Low Orb)"
+      },
+      "nameEn": "Wizard Arc",
+      "img": "./beyblade-img/combos/CX02.webp"
+    },
+    {
+      "code": "CX-03",
+      "series": "CX",
+      "nameZh": "珀爾修斯暗影 B6-80W",
+      "nameJa": "ペルセウスダーク B6-80W",
+      "parts": {
+        "lockChip": "珀爾修斯 (Perseus)",
+        "mainBlade": "暗影 (Dark)",
+        "overBlade": "",
+        "assistBlade": "B (Bumper)",
+        "ratchet": "6-80",
+        "bit": "W (Wedge)"
+      },
+      "nameEn": "Perseus Dark",
+      "img": "./beyblade-img/combos/CX03.webp"
+    },
+    {
+      "code": "CX-07",
+      "series": "CX",
+      "nameZh": "冥犬烈焰 W5-80WB",
+      "nameJa": "ケルベロスフレイム W5-80WB",
+      "parts": {
+        "lockChip": "冥犬 (Cerberus)",
+        "mainBlade": "烈焰 (Flame)",
+        "overBlade": "",
+        "assistBlade": "W (Wheel)",
+        "ratchet": "5-80",
+        "bit": "WB (Wall Ball)"
+      },
+      "nameEn": "Pegasus Blast",
+      "img": "./beyblade-img/combos/CX07.webp"
+    },
+    {
+      "code": "UX-22",
+      "series": "UX",
+      "nameZh": "消逝路西法",
+      "nameJa": "UX-22 スターター バニッシュルシファーWW",
+      "nameEn": "Vanish Lucifer",
+      "img": "./beyblade-img/blades-db/VnLc-v2.webp",
+      "parts": {
+        "blade": "消逝路西法 (VanishLucifer)",
+        "ratchet": "3-60",
+        "bit": "WW (Wall Wedge)"
+      }
+    },
+    {
+      "code": "BX-55-01",
+      "series": "BX",
+      "nameZh": "荷魯斯碎擊 3-85MO",
+      "nameJa": "ホルスシャッター3-85MO",
+      "nameEn": "Horus Shatter 3-85MO",
+      "img": "./beyblade-img/combos/BX-55/variants/01.webp",
+      "parts": {
+        "blade": "荷魯斯碎擊 (HorusShatter)",
+        "ratchet": "3-85",
+        "bit": "MO (Metal Orb)"
+      }
+    },
+    {
+      "code": "BX-55-02",
+      "series": "BX",
+      "nameZh": "荷魯斯碎擊 1-60BS",
+      "nameJa": "ホルスシャッター1-60BS",
+      "nameEn": "Horus Shatter 1-60BS",
+      "img": "./beyblade-img/combos/BX-55/variants/02.webp",
+      "parts": {
+        "blade": "荷魯斯碎擊 (HorusShatter)",
+        "ratchet": "1-60",
+        "bit": "BS (Bound Spike)"
+      }
+    },
+    {
+      "code": "BX-55-03",
+      "series": "CX",
+      "nameZh": "雄獅獠牙 T9-65HT",
+      "nameJa": "レオンファングT9-65HT",
+      "nameEn": "Leon Fang T9-65HT",
+      "img": "./beyblade-img/combos/BX-55/variants/03.webp",
+      "parts": {
+        "lockChip": "雄獅 (Leon)",
+        "mainBlade": "獠牙 (Fang)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "9-65",
+        "bit": "HT (High Taper)"
+      }
+    },
+    {
+      "code": "BX-55-04",
+      "series": "CX",
+      "nameZh": "極狐爆擊 R6-70A",
+      "nameJa": "フォックスブラストR6-70A",
+      "nameEn": "Fox Blast R6-70A",
+      "img": "./beyblade-img/combos/BX-55/variants/04.webp",
+      "parts": {
+        "lockChip": "妖狐 (Fox)",
+        "mainBlade": "爆裂 (Blast)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "6-70",
+        "bit": "A (Accel)"
+      }
+    },
+    {
+      "code": "BX-55-05",
+      "series": "BX",
+      "nameZh": "三角強襲 4-60DS",
+      "nameJa": "トリケラプレス4-60DS",
+      "nameEn": "Tricera Press 4-60DS",
+      "img": "./beyblade-img/combos/BX-55/variants/05.webp",
+      "parts": {
+        "blade": "三角強襲 (TriceraPress)",
+        "ratchet": "4-60",
+        "bit": "DS (Disk Spike)"
+      }
+    },
+    {
+      "code": "BX-55-06",
+      "series": "UX",
+      "nameZh": "時鐘幻象 4-55MO",
+      "nameJa": "クロックミラージュ4-55MO",
+      "nameEn": "Clock Mirage 4-55MO",
+      "img": "./beyblade-img/combos/BX-55/variants/06.webp",
+      "parts": {
+        "blade": "時鐘幻象 (ClockMirage)",
+        "ratchet": "4-55",
+        "bit": "MO (Metal Orb)"
+      }
+    },
+    {
+      "code": "CX-00-bxg64",
+      "series": "CX",
+      "nameZh": "龍王閃擊 BK1-50I 金屬塗裝:黑",
+      "nameJa": "CX-00 スターター バハムートブリッツBK1-50I メタルコート:ブラック",
+      "nameEn": "Bahamut Blitz BK1-50I Metal Coat: Black",
+      "img": "./beyblade-img/combos/BXG64-top.webp",
+      "parts": {
+        "lockChip": "龍王 (Bahamut)",
+        "mainBlade": "閃擊 (Blitz)",
+        "overBlade": "B B破裂 (Break)",
+        "assistBlade": "K (Knuckle)",
+        "ratchet": "1-50",
+        "bit": "I (Ignition)"
+      }
+    },
+    {
+      "code": "BX-52",
+      "series": "BX",
+      "nameZh": "輝耀龍騎士 6-60LC",
+      "nameJa": "BX-52 スターター ラスタードラグーン6-60LC",
+      "nameEn": "Luster Dragoon",
+      "img": "./beyblade-img/blades-db/LuDr.webp",
+      "parts": {
+        "blade": "輝耀龍騎士 (LusterDragoon)",
+        "ratchet": "6-60",
+        "bit": "LC (Low Cyclone)"
+      }
+    },
+    {
+      "code": "BX-54",
+      "series": "BX",
+      "nameZh": "凱旋巨神 0-70LP",
+      "nameJa": "BX-54 ブースター ジークスペリオン0-70LP",
+      "nameEn": "Siegsuperion",
+      "img": "./beyblade-img/blades-db/SgSp-v2.webp",
+      "parts": {
+        "blade": "凱旋巨神 (Siegsuperion)",
+        "ratchet": "0-70",
+        "bit": "LP (Low Point)"
+      }
+    },
+    {
+      "code": "BX-53-01",
+      "series": "BX",
+      "nameZh": "騎士重盾 3-80N 2.0 版",
+      "nameJa": "ナイトシールド3-80N バージョン2.0",
+      "img": "./beyblade-img/blades-db/KnSh2.webp",
+      "parts": {
+        "blade": "騎士重盾 2.0 (KnightShield2.0)",
+        "ratchet": "3-80",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "BX-53-02",
+      "series": "BX",
+      "nameZh": "魔導幻箭 4-80B 2.0 版",
+      "nameJa": "ウィザードアロー4-80B バージョン2.0",
+      "img": "./beyblade-img/blades-db/WzAr2.webp",
+      "parts": {
+        "blade": "魔導幻箭 2.0 (WizardArrow2.0)",
+        "ratchet": "4-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BX-53-03",
+      "series": "UX",
+      "nameZh": "空力天馬 3-70A 藍×青雙金屬塗裝",
+      "nameJa": "エアロペガサス3-70A ダブルメタルコート：ブルー×シアン",
+      "img": "./beyblade-img/blades-color/ArPg-bx53-blue-cyan_7we.webp",
+      "parts": {
+        "blade": "空力天馬 (AeroPegasus)",
+        "ratchet": "3-70",
+        "bit": "A (Accel)"
+      }
+    },
+    {
+      "code": "UX-20",
+      "series": "UX",
+      "nameZh": "榮耀武神",
+      "nameJa": "UX-20 スターター グローリーワルキューレLF",
+      "nameEn": "Glory Valkyrie",
+      "img": "./beyblade-img/blades-db/GlVl.webp",
+      "parts": {
+        "blade": "榮耀武神 (GloryValkyrie)",
+        "ratchet": "3-60",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "UX-21-01",
+      "series": "UX",
+      "nameZh": "惡魔幽冥 Z",
+      "nameJa": "ヘルズネザーZ",
+      "img": "./beyblade-img/blades-db/HlNt_official.webp",
+      "parts": {
+        "blade": "惡魔幽冥 (HellsNether)",
+        "ratchet": "3-60",
+        "bit": "Z (Zap)"
+      }
+    },
+    {
+      "code": "UX-21-02",
+      "series": "UX",
+      "nameZh": "霜輝銀狼 9-70R",
+      "nameJa": "シルバーウルフ9-70R",
+      "img": "./beyblade-img/combos/UX-21/raw/silverwolf-official.webp",
+      "parts": {
+        "blade": "銀狼 (SilverWolf)",
+        "ratchet": "9-70",
+        "bit": "R (Rush)"
+      }
+    },
+    {
+      "code": "UX-21-03",
+      "series": "UX",
+      "nameZh": "飛龍颶風 8-80B",
+      "nameJa": "ワイバーンホバー8-80B",
+      "img": "./beyblade-img/combos/UX-21/raw/wyvernhover-official.webp",
+      "parts": {
+        "blade": "飛龍颶風 (WyvernHover)",
+        "ratchet": "8-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BX-50-01",
+      "series": "BX",
+      "nameZh": "天國日輪 0-80DS",
+      "nameJa": "ヘブンズリング0-80DS",
+      "nameEn": "Heaven's Ring 0-80DS",
+      "img": "./beyblade-img/combos/BX-50/variants/01.webp",
+      "parts": {
+        "blade": "天國日輪 (Heaven'sRing)",
+        "ratchet": "0-80",
+        "bit": "DS (Disk Spike)"
+      }
+    },
+    {
+      "code": "BX-50-02",
+      "series": "BX",
+      "nameZh": "天國日輪 6-60TP",
+      "nameJa": "ヘブンズリング6-60TP",
+      "nameEn": "Heaven's Ring 6-60TP",
+      "img": "./beyblade-img/combos/BX-50/variants/02.webp",
+      "parts": {
+        "blade": "天國日輪 (Heaven'sRing)",
+        "ratchet": "6-60",
+        "bit": "TP (Taper Point)"
+      }
+    },
+    {
+      "code": "BX-50-03",
+      "series": "UX",
+      "nameZh": "衝擊龍神 7-55FB",
+      "nameJa": "インパクトドレイク7-55FB",
+      "nameEn": "Impact Drake 7-55FB",
+      "img": "./beyblade-img/combos/BX-50/variants/03.webp",
+      "parts": {
+        "blade": "衝擊飛龍 (ImpactDrake)",
+        "ratchet": "7-55",
+        "bit": "FB (Free Ball)"
+      }
+    },
+    {
+      "code": "BX-50-04",
+      "series": "UX",
+      "nameZh": "幽靈元魂 M-85DS",
+      "nameJa": "ゴーストサークルM-85DS",
+      "nameEn": "Ghost Circle M-85DS",
+      "img": "./beyblade-img/combos/BX-50/variants/04.webp",
+      "parts": {
+        "blade": "幽靈圓環 (GhostCircle)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BX-50-05",
+      "series": "CX",
+      "nameZh": "銀狼烈焰 D9-65L",
+      "nameJa": "ウルフフレイムD9-65L",
+      "nameEn": "Wolf Flame D9-65L",
+      "img": "./beyblade-img/combos/BX-50/variants/05.webp",
+      "parts": {
+        "lockChip": "銀狼 (Wolf)",
+        "mainBlade": "烈焰 (Flame)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "9-65",
+        "bit": "L (Level)"
+      }
+    },
+    {
+      "code": "BX-50-06",
+      "series": "CX",
+      "nameZh": "魔犬獵魂 B0-80WB",
+      "nameJa": "ケルベロスリーパーB0-80WB",
+      "nameEn": "Cerberus Reaper B0-80WB",
+      "img": "./beyblade-img/combos/BX-50/variants/06.webp",
+      "parts": {
+        "lockChip": "冥犬 (Cerberus)",
+        "mainBlade": "死神 (Reaper)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "0-80",
+        "bit": "WB (Wall Ball)"
+      }
+    },
+    {
+      "code": "BX-05",
+      "series": "BX",
+      "nameZh": "魔導幻箭 4-80B",
+      "nameJa": "BX-05 ブースター ウィザードアロー4-80B",
+      "nameEn": "Wizard Arrow",
+      "img": "./beyblade-img/combos/BX-05.webp",
+      "parts": {
+        "blade": "魔導之箭 (WizardArrow)",
+        "ratchet": "4-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BX-06",
+      "series": "BX",
+      "nameZh": "騎士重盾 3-80N",
+      "nameJa": "BX-06 ブースター ナイトシールド3-80N",
+      "nameEn": "Knight Shield",
+      "img": "./beyblade-img/combos/BX-06.webp",
+      "parts": {
+        "blade": "騎士之盾 (KnightShield)",
+        "ratchet": "3-80",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "BX-07-01",
+      "series": "BX",
+      "nameZh": "蒼龍神劍 3-60F 特別版",
+      "nameJa": "ドランソード3-60F スペシャルVer.",
+      "img": "./beyblade-img/combos/BX07-drsw.webp",
+      "parts": {
+        "blade": "蒼龍劍 (DranSword)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BX-08-01",
+      "series": "BX",
+      "nameZh": "惡魔紅鐮 3-80B",
+      "nameJa": "ヘルズサイズ3-80B",
+      "img": "./beyblade-img/combos/BX08-hlsc.webp",
+      "parts": {
+        "blade": "紅蓮鐮刀 (HellsScythe)",
+        "ratchet": "3-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BX-08-02",
+      "series": "BX",
+      "nameZh": "魔導幻箭 4-60N",
+      "nameJa": "ウィザードアロー4-60N",
+      "img": "./beyblade-img/combos/BX08-wzar.webp",
+      "parts": {
+        "blade": "魔導之箭 (WizardArrow)",
+        "ratchet": "4-60",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "BX-08-03",
+      "series": "BX",
+      "nameZh": "騎士重盾 4-80T",
+      "nameJa": "ナイトシールド4-80T",
+      "img": "./beyblade-img/combos/BX08-knsh.webp",
+      "parts": {
+        "blade": "騎士之盾 (KnightShield)",
+        "ratchet": "4-80",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "BX-13",
+      "series": "BX",
+      "nameZh": "騎士長槍 4-80HN",
+      "nameJa": "BX-13 ブースター ナイトランス4-80HN",
+      "nameEn": "Knight Lance",
+      "img": "./beyblade-img/blades-db/KnLn.webp",
+      "parts": {
+        "blade": "騎士長槍 (KnightLance)",
+        "ratchet": "4-80",
+        "bit": "HN (High Needle)"
+      }
+    },
+    {
+      "code": "BX-14-01",
+      "series": "BX",
+      "nameZh": "鮫鯊鋒鰭 3-60LF",
+      "nameJa": "シャークエッジ3-60LF",
+      "nameEn": "Shark Edge 3-60LF",
+      "img": "./beyblade-img/combos/BX-14-v01.webp",
+      "parts": {
+        "blade": "鯊魚之刃 (SharkEdge)",
+        "ratchet": "3-60",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "BX-14-02",
+      "series": "BX",
+      "nameZh": "鮫鯊鋒鰭 4-80N",
+      "nameJa": "シャークエッジ4-80N",
+      "nameEn": "Shark Edge 4-80N",
+      "img": "./beyblade-img/combos/BX-14-v02.webp",
+      "parts": {
+        "blade": "鯊魚之刃 (SharkEdge)",
+        "ratchet": "4-80",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "BX-14-03",
+      "series": "BX",
+      "nameZh": "蒼龍神劍 3-80B",
+      "nameJa": "ドランソード3-80B",
+      "nameEn": "Dran Sword 3-80B",
+      "img": "./beyblade-img/combos/BX-14-v03.webp",
+      "parts": {
+        "blade": "蒼龍劍 (DranSword)",
+        "ratchet": "3-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BX-14-04",
+      "series": "BX",
+      "nameZh": "惡魔紅鐮 4-80LF",
+      "nameJa": "ヘルズサイズ4-80LF",
+      "nameEn": "Hells Scythe 4-80LF",
+      "img": "./beyblade-img/combos/BX-14-v04.webp",
+      "parts": {
+        "blade": "紅蓮鐮刀 (HellsScythe)",
+        "ratchet": "4-80",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "BX-14-05",
+      "series": "BX",
+      "nameZh": "騎士重盾 4-60LF",
+      "nameJa": "ナイトシールド4-60LF",
+      "nameEn": "Knight Shield 4-60LF",
+      "img": "./beyblade-img/combos/BX-14-v05.webp",
+      "parts": {
+        "blade": "騎士之盾 (KnightShield)",
+        "ratchet": "4-60",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "BX-14-06",
+      "series": "BX",
+      "nameZh": "魔導幻箭 3-60T",
+      "nameJa": "ウィザードアロー3-60T",
+      "nameEn": "Wizard Arrow 3-60T",
+      "img": "./beyblade-img/combos/BX-14-v06.webp",
+      "parts": {
+        "blade": "魔導之箭 (WizardArrow)",
+        "ratchet": "3-60",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "BX-16-01",
+      "series": "BX",
+      "nameZh": "王蛇鞭尾 5-80O",
+      "nameJa": "ヴァイパーテイル5-80O",
+      "nameEn": "Viper Tail 5-80O",
+      "img": "./beyblade-img/combos/BX-16-v01.webp",
+      "parts": {
+        "blade": "毒蛇之尾 (ViperTail)",
+        "ratchet": "5-80",
+        "bit": "O (Orb)"
+      }
+    },
+    {
+      "code": "BX-16-02",
+      "series": "BX",
+      "nameZh": "王蛇鞭尾 4-60F",
+      "nameJa": "ヴァイパーテイル4-60F",
+      "nameEn": "Viper Tail 4-60F",
+      "img": "./beyblade-img/combos/BX-16-v02.webp",
+      "parts": {
+        "blade": "毒蛇之尾 (ViperTail)",
+        "ratchet": "4-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BX-16-03",
+      "series": "BX",
+      "nameZh": "王蛇鞭尾 3-80HN",
+      "nameJa": "ヴァイパーテイル3-80HN",
+      "nameEn": "Viper Tail 3-80HN",
+      "img": "./beyblade-img/combos/BX-16-v03.webp",
+      "parts": {
+        "blade": "毒蛇之尾 (ViperTail)",
+        "ratchet": "3-80",
+        "bit": "HN (High Needle)"
+      }
+    },
+    {
+      "code": "BX-17-01",
+      "series": "BX",
+      "nameZh": "蒼龍神劍 3-60F 紅色版",
+      "nameJa": "ドランソード3-60F レッドVer.",
+      "img": "./beyblade-img/combos/BX17-drsw.webp",
+      "parts": {
+        "blade": "蒼龍劍 (DranSword)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BX-17-02",
+      "series": "BX",
+      "nameZh": "魔導幻箭 4-80B 藍色版",
+      "nameJa": "ウィザードアロー4-80B ブルーVer.",
+      "img": "./beyblade-img/combos/BX17-wzar.webp",
+      "parts": {
+        "blade": "魔導之箭 (WizardArrow)",
+        "ratchet": "4-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BX-20-01",
+      "series": "BX",
+      "nameZh": "蒼龍利刃 4-60R",
+      "nameJa": "ドランダガー4-60R",
+      "img": "./beyblade-img/blades-db/DrDg.webp",
+      "parts": {
+        "blade": "蒼龍短劍 (DranDagger)",
+        "ratchet": "4-60",
+        "bit": "R (Rush)"
+      }
+    },
+    {
+      "code": "BX-20-02",
+      "series": "BX",
+      "nameZh": "鮫鯊鋒鰭 3-80F",
+      "nameJa": "シャークエッジ3-80F",
+      "img": "./beyblade-img/combos/BX20-shed.webp",
+      "parts": {
+        "blade": "鯊魚之刃 (SharkEdge)",
+        "ratchet": "3-80",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BX-20-03",
+      "series": "BX",
+      "nameZh": "騎士重盾 5-80T",
+      "nameJa": "ナイトシールド5-80T",
+      "img": "./beyblade-img/combos/BX20-knsh.webp",
+      "parts": {
+        "blade": "騎士之盾 (KnightShield)",
+        "ratchet": "5-80",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "BX-21-01",
+      "series": "BX",
+      "nameZh": "惡魔鎖鏈 5-60HT",
+      "nameJa": "ヘルズチェイン5-60HT",
+      "img": "./beyblade-img/blades-db/HlCh.webp",
+      "parts": {
+        "blade": "紅蓮鐵鍊 (HellsChain)",
+        "ratchet": "5-60",
+        "bit": "HT (High Taper)"
+      }
+    },
+    {
+      "code": "BX-21-02",
+      "series": "BX",
+      "nameZh": "騎士長槍 3-60LF",
+      "nameJa": "ナイトランス3-60LF",
+      "img": "./beyblade-img/combos/BX21-knln.webp",
+      "parts": {
+        "blade": "騎士長槍 (KnightLance)",
+        "ratchet": "3-60",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "BX-21-03",
+      "series": "BX",
+      "nameZh": "魔導幻箭 4-80N",
+      "nameJa": "ウィザードアロー4-80N",
+      "img": "./beyblade-img/combos/BX21-wzar.webp",
+      "parts": {
+        "blade": "魔導之箭 (WizardArrow)",
+        "ratchet": "4-80",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "BX-22",
+      "series": "BX",
+      "nameZh": "蒼龍神劍入門包 3-60F",
+      "nameJa": "BX-22 ドランソード3-60F エントリーパッケージ",
+      "nameEn": "Dran Sword Entry Package",
+      "img": "./beyblade-img/blades-db/DrSw.webp",
+      "parts": {
+        "blade": "蒼龍劍 (DranSword)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BX-24-01",
+      "series": "BX",
+      "nameZh": "飛龍旋翼 5-80GB",
+      "nameJa": "ワイバーンゲイル5-80GB",
+      "nameEn": "Wyvern Gale 5-80GB",
+      "img": "./beyblade-img/combos/BX-24-v01.webp",
+      "parts": {
+        "blade": "飛龍之風 (WyvernGale)",
+        "ratchet": "5-80",
+        "bit": "GB (Gear Ball)"
+      }
+    },
+    {
+      "code": "BX-24-02",
+      "series": "BX",
+      "nameZh": "飛龍旋翼 3-60T",
+      "nameJa": "ワイバーンゲイル3-60T",
+      "nameEn": "Wyvern Gale 3-60T",
+      "img": "./beyblade-img/combos/BX-24-v02.webp",
+      "parts": {
+        "blade": "飛龍之風 (WyvernGale)",
+        "ratchet": "3-60",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "BX-24-03",
+      "series": "BX",
+      "nameZh": "騎士長槍 4-60GB",
+      "nameJa": "ナイトランス4-60GB",
+      "nameEn": "Knight Lance 4-60GB",
+      "img": "./beyblade-img/combos/BX-24-v03.webp",
+      "parts": {
+        "blade": "騎士長槍 (KnightLance)",
+        "ratchet": "4-60",
+        "bit": "GB (Gear Ball)"
+      }
+    },
+    {
+      "code": "BX-24-04",
+      "series": "BX",
+      "nameZh": "王蛇鞭尾 5-60F",
+      "nameJa": "ヴァイパーテイル5-60F",
+      "nameEn": "Viper Tail 5-60F",
+      "img": "./beyblade-img/combos/BX-24-v04.webp",
+      "parts": {
+        "blade": "毒蛇之尾 (ViperTail)",
+        "ratchet": "5-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BX-24-05",
+      "series": "BX",
+      "nameZh": "雄獅獵爪 3-80HN",
+      "nameJa": "レオンクロー3-80HN",
+      "nameEn": "Leon Claw 3-80HN",
+      "img": "./beyblade-img/combos/BX-24-v05.webp",
+      "parts": {
+        "blade": "雄獅之爪 (LeonClaw)",
+        "ratchet": "3-80",
+        "bit": "HN (High Needle)"
+      }
+    },
+    {
+      "code": "BX-24-06",
+      "series": "BX",
+      "nameZh": "魔導幻箭 4-80GB",
+      "nameJa": "ウィザードアロー4-80GB",
+      "nameEn": "Wizard Arrow 4-80GB",
+      "img": "./beyblade-img/combos/BX-24-v06.webp",
+      "parts": {
+        "blade": "魔導之箭 (WizardArrow)",
+        "ratchet": "4-80",
+        "bit": "GB (Gear Ball)"
+      }
+    },
+    {
+      "code": "BX-27-01",
+      "series": "BX",
+      "nameZh": "幻神護甲 9-80GN",
+      "nameJa": "スフィンクスカウル9-80GN",
+      "nameEn": "Sphinx Cowl 9-80GN",
+      "img": "./beyblade-img/combos/BX-27/variants/01.webp",
+      "parts": {
+        "blade": "獅身人面 (SphinxCowl)",
+        "ratchet": "9-80",
+        "bit": "GN (Gear Needle)"
+      }
+    },
+    {
+      "code": "BX-27-02",
+      "series": "BX",
+      "nameZh": "幻神護甲 4-80HT",
+      "nameJa": "スフィンクスカウル4-80HT",
+      "nameEn": "Sphinx Cowl 4-80HT",
+      "img": "./beyblade-img/combos/BX-27/variants/02.webp",
+      "parts": {
+        "blade": "獅身人面 (SphinxCowl)",
+        "ratchet": "4-80",
+        "bit": "HT (High Taper)"
+      }
+    },
+    {
+      "code": "BX-27-03",
+      "series": "BX",
+      "nameZh": "幻神護甲 5-60O",
+      "nameJa": "スフィンクスカウル5-60O",
+      "nameEn": "Sphinx Cowl 5-60O",
+      "img": "./beyblade-img/combos/BX-27/variants/03.webp",
+      "parts": {
+        "blade": "獅身人面 (SphinxCowl)",
+        "ratchet": "5-60",
+        "bit": "O (Orb)"
+      }
+    },
+    {
+      "code": "BX-31-01",
+      "series": "BX",
+      "nameZh": "暴龍霸擊 4-70Q",
+      "nameJa": "ティラノビート4-70Q",
+      "nameEn": "Tyranno Beat 4-70Q",
+      "img": "./beyblade-img/combos/BX-31/variants/01.webp",
+      "parts": {
+        "blade": "暴龍咆哮 (TyrannoBeat)",
+        "ratchet": "4-70",
+        "bit": "Q (Quake)"
+      }
+    },
+    {
+      "code": "BX-31-02",
+      "series": "BX",
+      "nameZh": "暴龍霸擊 3-60S",
+      "nameJa": "ティラノビート3-60S",
+      "nameEn": "Tyranno Beat 3-60S",
+      "img": "./beyblade-img/combos/BX-31/variants/02.webp",
+      "parts": {
+        "blade": "暴龍咆哮 (TyrannoBeat)",
+        "ratchet": "3-60",
+        "bit": "S (Spike)"
+      }
+    },
+    {
+      "code": "BX-31-03",
+      "series": "BX",
+      "nameZh": "惡魔鎖鏈 9-80O",
+      "nameJa": "ヘルズチェイン9-80O",
+      "nameEn": "Hells Chain 9-80O",
+      "img": "./beyblade-img/combos/BX-31/variants/03.webp",
+      "parts": {
+        "blade": "紅蓮鐵鍊 (HellsChain)",
+        "ratchet": "9-80",
+        "bit": "O (Orb)"
+      }
+    },
+    {
+      "code": "BX-31-04",
+      "series": "BX",
+      "nameZh": "蒼龍利刃 4-70P",
+      "nameJa": "ドランダガー4-70P",
+      "nameEn": "Dran Dagger 4-70P",
+      "img": "./beyblade-img/combos/BX-31/variants/04.webp",
+      "parts": {
+        "blade": "蒼龍短劍 (DranDagger)",
+        "ratchet": "4-70",
+        "bit": "P (Point)"
+      }
+    },
+    {
+      "code": "BX-31-05",
+      "series": "BX",
+      "nameZh": "鮫鯊鋒鰭 1-60Q",
+      "nameJa": "シャークエッジ1-60Q",
+      "nameEn": "Shark Edge 1-60Q",
+      "img": "./beyblade-img/combos/BX-31/variants/05.webp",
+      "parts": {
+        "blade": "鯊魚之刃 (SharkEdge)",
+        "ratchet": "1-60",
+        "bit": "Q (Quake)"
+      }
+    },
+    {
+      "code": "BX-31-06",
+      "series": "BX",
+      "nameZh": "戰犀號角 5-80Q",
+      "nameJa": "ライノホーン5-80Q",
+      "nameEn": "Rhino Horn 5-80Q",
+      "img": "./beyblade-img/combos/BX-31/variants/06.webp",
+      "parts": {
+        "blade": "犀牛角 (RhinoHorn)",
+        "ratchet": "5-80",
+        "bit": "Q (Quake)"
+      }
+    },
+    {
+      "code": "BX-33",
+      "series": "BX",
+      "nameZh": "皓戰猛虎 3-60U",
+      "nameJa": "BX-33 ブースター ヴァイスタイガー3-60U",
+      "nameEn": "Weiss Tiger",
+      "img": "./beyblade-img/blades-db/WsTg.webp",
+      "parts": {
+        "blade": "皓戰猛虎 (WeissTiger)",
+        "ratchet": "3-60",
+        "bit": "U (Unite)"
+      }
+    },
+    {
+      "code": "BX-35-01",
+      "series": "BX",
+      "nameZh": "玄冥戰甲 4-60D",
+      "nameJa": "ブラックシェル4-60D",
+      "nameEn": "Black Shell 4-60D",
+      "img": "./beyblade-img/combos/BX-35/variants/01.webp",
+      "parts": {
+        "blade": "黑殼 (BlackShell)",
+        "ratchet": "4-60",
+        "bit": "D (Dot)"
+      }
+    },
+    {
+      "code": "BX-35-02",
+      "series": "BX",
+      "nameZh": "玄冥戰甲 9-80B",
+      "nameJa": "ブラックシェル9-80B",
+      "nameEn": "Black Shell 9-80B",
+      "img": "./beyblade-img/combos/BX-35/variants/02.webp",
+      "parts": {
+        "blade": "黑殼 (BlackShell)",
+        "ratchet": "9-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BX-35-03",
+      "series": "BX",
+      "nameZh": "獨角刺心 3-70D",
+      "nameJa": "ユニコーンスティング3-70D",
+      "nameEn": "Unicorn Sting 3-70D",
+      "img": "./beyblade-img/combos/BX-35/variants/03.webp",
+      "parts": {
+        "blade": "獨角獸之刺 (UnicornSting)",
+        "ratchet": "3-70",
+        "bit": "D (Dot)"
+      }
+    },
+    {
+      "code": "BX-35-04",
+      "series": "UX",
+      "nameZh": "魔導神杖 1-60R",
+      "nameJa": "ウィザードロッド1-60R",
+      "nameEn": "Wizard Rod 1-60R",
+      "img": "./beyblade-img/combos/BX-35/variants/04.webp",
+      "parts": {
+        "blade": "魔導神杖 (WizardRod)",
+        "ratchet": "1-60",
+        "bit": "R (Rush)"
+      }
+    },
+    {
+      "code": "BX-35-05",
+      "series": "BX",
+      "nameZh": "鳳凰飛翼 5-80H",
+      "nameJa": "フェニックスウイング5-80H",
+      "nameEn": "Phoenix Wing 5-80H",
+      "img": "./beyblade-img/combos/BX-35/variants/05.webp",
+      "parts": {
+        "blade": "鳳凰之翼 (PhoenixWing)",
+        "ratchet": "5-80",
+        "bit": "H (Hexa)"
+      }
+    },
+    {
+      "code": "BX-35-06",
+      "series": "BX",
+      "nameZh": "王蛇鞭尾 5-70D",
+      "nameJa": "ヴァイパーテイル5-70D",
+      "nameEn": "Viper Tail 5-70D",
+      "img": "./beyblade-img/combos/BX-35/variants/06.webp",
+      "parts": {
+        "blade": "毒蛇之尾 (ViperTail)",
+        "ratchet": "5-70",
+        "bit": "D (Dot)"
+      }
+    },
+    {
+      "code": "BX-36-01",
+      "series": "BX",
+      "nameZh": "巨鯨怒濤 5-80E",
+      "nameJa": "ホエールウェーブ5-80E",
+      "nameEn": "Whale Wave 5-80E",
+      "img": "./beyblade-img/combos/BX-36/variants/01.webp",
+      "parts": {
+        "blade": "巨鯨怒濤 (WhaleWave)",
+        "ratchet": "5-80",
+        "bit": "E (Elevate)"
+      }
+    },
+    {
+      "code": "BX-36-02",
+      "series": "BX",
+      "nameZh": "巨鯨怒濤 4-70HN",
+      "nameJa": "ホエールウェーブ4-70HN",
+      "nameEn": "Whale Wave 4-70HN",
+      "img": "./beyblade-img/combos/BX-36/variants/02.webp",
+      "parts": {
+        "blade": "巨鯨怒濤 (WhaleWave)",
+        "ratchet": "4-70",
+        "bit": "HN (High Needle)"
+      }
+    },
+    {
+      "code": "BX-36-03",
+      "series": "BX",
+      "nameZh": "巨鯨怒濤 3-80GB",
+      "nameJa": "ホエールウェーブ3-80GB",
+      "nameEn": "Whale Wave 3-80GB",
+      "img": "./beyblade-img/combos/BX-36/variants/03.webp",
+      "parts": {
+        "blade": "巨鯨怒濤 (WhaleWave)",
+        "ratchet": "3-80",
+        "bit": "GB (Gear Ball)"
+      }
+    },
+    {
+      "code": "BX-37-01",
+      "series": "BX",
+      "nameZh": "悍熊猛爪 5-60F",
+      "nameJa": "ベアスクラッチ5-60F",
+      "img": "./beyblade-img/blades-db/BrSc.webp",
+      "parts": {
+        "blade": "悍熊猛爪 (BearScratch)",
+        "ratchet": "5-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BX-38",
+      "series": "BX",
+      "nameZh": "赫燃天鳳 4-70TP",
+      "nameJa": "BX-38 ブースター クリムゾンガルーダ4-70TP",
+      "nameEn": "Crimson Garuda",
+      "img": "./beyblade-img/blades-db/CrGr.webp",
+      "parts": {
+        "blade": "赫燃天鳳 (CrimsonGaruda)",
+        "ratchet": "4-70",
+        "bit": "TP (Taper Point)"
+      }
+    },
+    {
+      "code": "BX-39-01",
+      "series": "BX",
+      "nameZh": "護城龍神 7-80GP",
+      "nameJa": "シェルタードレイク7-80GP",
+      "nameEn": "Shelter Drake 7-80GP",
+      "img": "./beyblade-img/combos/BX-39/variants/01.webp",
+      "parts": {
+        "blade": "護城龍神 (ShelterDrake)",
+        "ratchet": "7-80",
+        "bit": "GP (Gear Point)"
+      }
+    },
+    {
+      "code": "BX-39-02",
+      "series": "BX",
+      "nameZh": "護城龍神 5-70O",
+      "nameJa": "シェルタードレイク5-70O",
+      "nameEn": "Shelter Drake 5-70O",
+      "img": "./beyblade-img/combos/BX-39/variants/02.webp",
+      "parts": {
+        "blade": "護城龍神 (ShelterDrake)",
+        "ratchet": "5-70",
+        "bit": "O (Orb)"
+      }
+    },
+    {
+      "code": "BX-39-03",
+      "series": "BX",
+      "nameZh": "護城龍神 3-60D",
+      "nameJa": "シェルタードレイク3-60D",
+      "nameEn": "Shelter Drake 3-60D",
+      "img": "./beyblade-img/combos/BX-39/variants/03.webp",
+      "parts": {
+        "blade": "護城龍神 (ShelterDrake)",
+        "ratchet": "3-60",
+        "bit": "D (Dot)"
+      }
+    },
+    {
+      "code": "BX-44",
+      "series": "BX",
+      "nameZh": "三角強襲 M-85BS",
+      "nameJa": "BX-44 ブースター トリケラプレスM-85BS",
+      "nameEn": "Tricera Press",
+      "img": "./beyblade-img/blades-db/TrPr.webp",
+      "parts": {
+        "blade": "三角強襲 (TriceraPress)",
+        "ratchet": "M-85",
+        "bit": "BS (Bound Spike)"
+      }
+    },
+    {
+      "code": "BX-45",
+      "series": "BX",
+      "nameZh": "武士魂斬 6-70M",
+      "nameJa": "BX-45 ブースター サムライカリバー6-70M",
+      "nameEn": "Samurai Calibur",
+      "img": "./beyblade-img/blades-db/SmCl.webp",
+      "parts": {
+        "blade": "武士魂斬 (SamuraiCalibur)",
+        "ratchet": "6-70",
+        "bit": "M (Merge)"
+      }
+    },
+    {
+      "code": "BX-46-01",
+      "series": "BX",
+      "nameZh": "蒼穹龍神 9-60R",
+      "nameJa": "コバルトドレイク9-60R",
+      "img": "./beyblade-img/combos/BX-46/variants/cbdr.webp",
+      "parts": {
+        "blade": "蒼穹龍神 (CobaltDrake)",
+        "ratchet": "9-60",
+        "bit": "R (Rush)"
+      }
+    },
+    {
+      "code": "BX-46-02",
+      "series": "BX",
+      "nameZh": "戰羊阻截 7-70T",
+      "nameJa": "ゴートタックル7-70T",
+      "img": "./beyblade-img/combos/BX-46/variants/gttc.webp",
+      "parts": {
+        "blade": "戰羊阻截 (GoatTackle)",
+        "ratchet": "7-70",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "BX-48-01",
+      "series": "BX",
+      "nameZh": "蒼穹龍騎士 9-80F",
+      "nameJa": "コバルトドラグーン9-80F",
+      "nameEn": "Cobalt Dragoon 9-80F",
+      "img": "./beyblade-img/combos/BX48-v01.webp",
+      "parts": {
+        "blade": "鈷藍飛龍 (CobaltDragoon)",
+        "ratchet": "9-80",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BX-48-02",
+      "series": "BX",
+      "nameZh": "鮫鯊鋒鰭 4-70E",
+      "nameJa": "シャークエッジ4-70E",
+      "nameEn": "Shark Edge 4-70E",
+      "img": "./beyblade-img/combos/BX48-v02.webp",
+      "parts": {
+        "blade": "鯊魚之刃 (SharkEdge)",
+        "ratchet": "4-70",
+        "bit": "E (Elevate)"
+      }
+    },
+    {
+      "code": "BX-48-03",
+      "series": "BX",
+      "nameZh": "猛瑪獠牙 7-60S",
+      "nameJa": "マンモスタスク7-60S",
+      "nameEn": "Mammoth Tusk 7-60S",
+      "img": "./beyblade-img/combos/BX48-v03.webp",
+      "parts": {
+        "blade": "猛獁獠牙 (MammothTusk)",
+        "ratchet": "7-60",
+        "bit": "S (Spike)"
+      }
+    },
+    {
+      "code": "BX-48-04",
+      "series": "BX",
+      "nameZh": "惡魔紅鐮 3-85GB",
+      "nameJa": "ヘルズサイズ3-85GB",
+      "nameEn": "Hells Scythe 3-85GB",
+      "img": "./beyblade-img/combos/BX48-v04.webp",
+      "parts": {
+        "blade": "紅蓮鐮刀 (HellsScythe)",
+        "ratchet": "3-85",
+        "bit": "GB (Gear Ball)"
+      }
+    },
+    {
+      "code": "BX-48-05",
+      "series": "UX",
+      "nameZh": "蒼龍爆刃 2-80Q",
+      "nameJa": "ドランバスター2-80Q",
+      "nameEn": "Dran Buster 2-80Q",
+      "img": "./beyblade-img/combos/BX48-v05.webp",
+      "parts": {
+        "blade": "蒼龍爆裂 (DranBuster)",
+        "ratchet": "2-80",
+        "bit": "Q (Quake)"
+      }
+    },
+    {
+      "code": "BX-49",
+      "series": "BX",
+      "nameZh": "蒼龍突擊 4-50FF",
+      "nameJa": "BX-49 スターター ドランストライク4-50FF",
+      "nameEn": "Dran Strike",
+      "img": "./beyblade-img/blades-db/DrSt.webp",
+      "parts": {
+        "blade": "蒼龍突擊 (DranStrike)",
+        "ratchet": "4-50",
+        "bit": "FF (Free Flat)"
+      }
+    },
+    {
+      "code": "CX-11-03",
+      "series": "BX",
+      "nameZh": "鮫鯊撕裂 5-60 FB",
+      "nameJa": "シャークギル 5-60 FB",
+      "nameEn": "SharkGill 5-60 FB",
+      "img": "./beyblade-img/combos/CX11-sharkgill.webp",
+      "parts": {
+        "blade": "鮫鯊撕裂 (SharkGill)",
+        "ratchet": "5-60",
+        "bit": "FB (Free Ball)"
+      }
+    },
+    {
+      "code": "UX-04-01",
+      "series": "UX",
+      "nameZh": "蒼龍爆刃 1-60A 特別版",
+      "nameJa": "ドランバスター1-60A スペシャルVer.",
+      "img": "./beyblade-img/combos/UX04-drbs.webp",
+      "parts": {
+        "blade": "蒼龍爆裂 (DranBuster)",
+        "ratchet": "1-60",
+        "bit": "A (Accel)"
+      }
+    },
+    {
+      "code": "UX-04-02",
+      "series": "UX",
+      "nameZh": "魔導神杖 5-70DB 特別版",
+      "nameJa": "ウィザードロッド5-70DB スペシャルVer.",
+      "img": "./beyblade-img/combos/UX04-wzrd.webp",
+      "parts": {
+        "blade": "魔導神杖 (WizardRod)",
+        "ratchet": "5-70",
+        "bit": "DB (Disc Ball)"
+      }
+    },
+    {
+      "code": "UX-05-01",
+      "series": "UX",
+      "nameZh": "忍者闇影 1-80MN",
+      "nameJa": "シノビシャドウ1-80MN",
+      "nameEn": "Shinobi Shadow 1-80MN",
+      "img": "./beyblade-img/combos/UX-05-v01.webp",
+      "parts": {
+        "blade": "忍者闇影 (ShinobiShadow)",
+        "ratchet": "1-80",
+        "bit": "MN (Metal Needle)"
+      }
+    },
+    {
+      "code": "UX-05-02",
+      "series": "UX",
+      "nameZh": "忍者闇影 9-60LF",
+      "nameJa": "シノビシャドウ9-60LF",
+      "nameEn": "Shinobi Shadow 9-60LF",
+      "img": "./beyblade-img/combos/UX-05-v02.webp",
+      "parts": {
+        "blade": "忍者闇影 (ShinobiShadow)",
+        "ratchet": "9-60",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "UX-05-03",
+      "series": "UX",
+      "nameZh": "忍者闇影 3-70GP",
+      "nameJa": "シノビシャドウ3-70GP",
+      "nameEn": "Shinobi Shadow 3-70GP",
+      "img": "./beyblade-img/combos/UX-05-v03.webp",
+      "parts": {
+        "blade": "忍者闇影 (ShinobiShadow)",
+        "ratchet": "3-70",
+        "bit": "GP (Gear Point)"
+      }
+    },
+    {
+      "code": "UX-07-01",
+      "series": "UX",
+      "nameZh": "鳳凰尾翼 9-70G",
+      "nameJa": "フェニックスラダー9-70G",
+      "img": "./beyblade-img/blades-db/PhRd.webp",
+      "parts": {
+        "blade": "鳳凰舵輪 (PhoenixRudder)",
+        "ratchet": "9-70",
+        "bit": "G (Glide)"
+      }
+    },
+    {
+      "code": "UX-07-02",
+      "series": "BX",
+      "nameZh": "飛龍旋翼 2-60S",
+      "nameJa": "ワイバーンゲイル2-60S",
+      "img": "./beyblade-img/combos/UX07-wygl.webp",
+      "parts": {
+        "blade": "飛龍之風 (WyvernGale)",
+        "ratchet": "2-60",
+        "bit": "S (Spike)"
+      }
+    },
+    {
+      "code": "UX-07-03",
+      "series": "BX",
+      "nameZh": "幻神護甲 1-80GF",
+      "nameJa": "スフィンクスカウル1-80GF",
+      "img": "./beyblade-img/combos/UX07-spcw.webp",
+      "parts": {
+        "blade": "獅身人面 (SphinxCowl)",
+        "ratchet": "1-80",
+        "bit": "GF (Gear Flat)"
+      }
+    },
+    {
+      "code": "UX-10-02",
+      "series": "BX",
+      "nameZh": "翼龍神翼",
+      "nameJa": "プテラスイング",
+      "nameEn": "PteraSwing",
+      "img": "./beyblade-img/combos/UX10-pteraswing.webp",
+      "parts": {
+        "blade": "翼龍神翼 (PteraSwing)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "UX-12-01",
+      "series": "UX",
+      "nameZh": "幽靈元魂 0-80GB",
+      "nameJa": "ゴーストサークル0-80GB",
+      "nameEn": "Ghost Circle 0-80GB",
+      "img": "./beyblade-img/combos/UX-12-v02.webp",
+      "parts": {
+        "blade": "幽靈圓環 (GhostCircle)",
+        "ratchet": "0-80",
+        "bit": "GB (Gear Ball)"
+      }
+    },
+    {
+      "code": "UX-12-02",
+      "series": "UX",
+      "nameZh": "幽靈元魂 4-60H",
+      "nameJa": "ゴーストサークル4-60H",
+      "nameEn": "Ghost Circle 4-60H",
+      "img": "./beyblade-img/combos/UX-12-v03.webp",
+      "parts": {
+        "blade": "幽靈圓環 (GhostCircle)",
+        "ratchet": "4-60",
+        "bit": "H (Hexa)"
+      }
+    },
+    {
+      "code": "UX-12-03",
+      "series": "UX",
+      "nameZh": "忍者闇影 3-80F",
+      "nameJa": "シノビシャドウ3-80F",
+      "nameEn": "Shinobi Shadow 3-80F",
+      "img": "./beyblade-img/combos/UX-12-v04.webp",
+      "parts": {
+        "blade": "忍者闇影 (ShinobiShadow)",
+        "ratchet": "3-80",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "UX-12-04",
+      "series": "UX",
+      "nameZh": "雄獅獵爪 0-80E",
+      "nameJa": "レオンクロー0-80E",
+      "nameEn": "Leon Claw 0-80E",
+      "img": "./beyblade-img/combos/UX-12-v05.webp",
+      "parts": {
+        "blade": "雄獅之爪 (LeonClaw)",
+        "ratchet": "0-80",
+        "bit": "E (Elevate)"
+      }
+    },
+    {
+      "code": "UX-12-05",
+      "series": "UX",
+      "nameZh": "鳳凰翔羽 2-60N",
+      "nameJa": "フェニックスフェザー2-60N",
+      "nameEn": "Phoenix Feather 2-60N",
+      "img": "./beyblade-img/combos/UX-12-v06.webp",
+      "parts": {
+        "blade": "鳳凰翔羽 (PhoenixFeather)",
+        "ratchet": "2-60",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "UX-12-06",
+      "series": "UX",
+      "nameZh": "飛龍旋翼 0-80C",
+      "nameJa": "ワイバーンゲイル0-80C",
+      "nameEn": "Wyvern Gale 0-80C",
+      "img": "./beyblade-img/combos/UX-12-v07.webp",
+      "parts": {
+        "blade": "飛龍之風 (WyvernGale)",
+        "ratchet": "0-80",
+        "bit": "C (Cyclone)"
+      }
+    },
+    {
+      "code": "UX-14",
+      "series": "UX",
+      "nameZh": "天蠍長矛 0-70Z",
+      "nameJa": "UX-14 スターター スコーピオスピア0-70Z",
+      "nameEn": "Scorpio Spear",
+      "img": "./beyblade-img/blades-db/ScSp.webp",
+      "parts": {
+        "blade": "天蠍長矛 (ScorpioSpear)",
+        "ratchet": "0-70",
+        "bit": "Z (Zap)"
+      }
+    },
+    {
+      "code": "UX-15-01",
+      "series": "UX",
+      "nameZh": "鮫鯊狂鱗 4-50UF",
+      "nameJa": "シャークスケイル4-50UF",
+      "img": "./beyblade-img/blades-db/ShSc.webp",
+      "parts": {
+        "blade": "鮫鯊狂鱗 (SharkScale)",
+        "ratchet": "4-50",
+        "bit": "UF (Under Flat)"
+      }
+    },
+    {
+      "code": "UX-15-02",
+      "series": "BX",
+      "nameZh": "暴龍咆哮 1-70L",
+      "nameJa": "ティラノロア1-70L",
+      "img": "./beyblade-img/combos/UX15-tyrr.webp",
+      "parts": {
+        "blade": "暴龍咆哮 (TyrannoRoar)",
+        "ratchet": "1-70",
+        "bit": "L (Level)"
+      }
+    },
+    {
+      "code": "UX-15-03",
+      "series": "UX",
+      "nameZh": "惡魔勇氣 J 3-60GF",
+      "nameJa": "ヘルズブレイブJ 3-60GF",
+      "img": "./beyblade-img/combos/UX15-hlbr.webp",
+      "parts": {
+        "blade": "惡魔勇氣",
+        "ratchet": "3-60",
+        "bit": "GF (Gear Flat)"
+      }
+    },
+    {
+      "code": "UX-16-01",
+      "series": "UX",
+      "nameZh": "時鐘幻象 9-65B（綠色）",
+      "nameJa": "クロックミラージュ9-65B（綠）",
+      "nameEn": "Clock Mirage 9-65B (Green)",
+      "img": "./beyblade-img/combos/UX-16-v01.webp",
+      "parts": {
+        "blade": "時鐘幻象 (ClockMirage)",
+        "ratchet": "9-65",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "UX-16-02",
+      "series": "UX",
+      "nameZh": "時鐘幻象 9-65B（黑銀）",
+      "nameJa": "クロックミラージュ9-65B（黑銀）",
+      "nameEn": "Clock Mirage 9-65B (Black/Silver)",
+      "img": "./beyblade-img/combos/UX-16-v02.webp",
+      "parts": {
+        "blade": "時鐘幻象 (ClockMirage)",
+        "ratchet": "9-65",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "UX-16-03",
+      "series": "UX",
+      "nameZh": "時鐘幻象 9-65B（粉紅）",
+      "nameJa": "クロックミラージュ9-65B（粉紅）",
+      "nameEn": "Clock Mirage 9-65B (Pink)",
+      "img": "./beyblade-img/combos/UX-16-v03.webp",
+      "parts": {
+        "blade": "時鐘幻象 (ClockMirage)",
+        "ratchet": "9-65",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "UX-17",
+      "series": "UX",
+      "nameZh": "隕星龍騎士 3-70J",
+      "nameJa": "UX-17 スターター メテオドラグーン3-70J",
+      "nameEn": "Meteor Dragoon",
+      "img": "./beyblade-img/blades-db/MtDg.webp",
+      "parts": {
+        "blade": "隕星龍騎士 (MeteorDragoon)",
+        "ratchet": "3-70",
+        "bit": "J (Jolt)"
+      }
+    },
+    {
+      "code": "UX-18-01",
+      "series": "UX",
+      "nameZh": "古屍詛咒 7-55W",
+      "nameJa": "マミーカース7-55W",
+      "nameEn": "Mummy Curse 7-55W",
+      "img": "./beyblade-img/combos/UX-18-v02.webp",
+      "parts": {
+        "blade": "古屍詛咒 (MummyCurse)",
+        "ratchet": "7-55",
+        "bit": "W (Wedge)"
+      }
+    },
+    {
+      "code": "UX-18-02",
+      "series": "UX",
+      "nameZh": "古屍詛咒 4-60C",
+      "nameJa": "マミーカース4-60C",
+      "nameEn": "Mummy Curse 4-60C",
+      "img": "./beyblade-img/combos/UX-18-v03.webp",
+      "parts": {
+        "blade": "古屍詛咒 (MummyCurse)",
+        "ratchet": "4-60",
+        "bit": "C (Cyclone)"
+      }
+    },
+    {
+      "code": "UX-18-03",
+      "series": "CX",
+      "nameZh": "天馬九尾 M3-85W",
+      "nameJa": "ペガサスブラッシュM3-85W",
+      "nameEn": "Pegasus Brush M3-85W",
+      "img": "./beyblade-img/combos/UX-18-v06.webp",
+      "parts": {
+        "lockChip": "天馬 (Pegasus)",
+        "mainBlade": "筆觸 (Brush)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "3-85",
+        "bit": "W (Wedge)"
+      }
+    },
+    {
+      "code": "UX-18-04",
+      "series": "CX",
+      "nameZh": "焰神勇氣 C9-70TP",
+      "nameJa": "ソルブレイブC9-70TP",
+      "nameEn": "Sol Brave C9-70TP",
+      "img": "./beyblade-img/combos/UX-18-v07.webp",
+      "parts": {
+        "lockChip": "焰神 (Sol)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "9-70",
+        "bit": "TP (Taper Point)"
+      }
+    },
+    {
+      "code": "UX-18-05",
+      "series": "UX",
+      "nameZh": "蒼龍利刃 7-55G",
+      "nameJa": "ドランダガー7-55G",
+      "nameEn": "Dran Dagger 7-55G",
+      "img": "./beyblade-img/combos/UX-18-v04.webp",
+      "parts": {
+        "blade": "蒼龍短劍 (DranDagger)",
+        "ratchet": "7-55",
+        "bit": "G (Glide)"
+      }
+    },
+    {
+      "code": "UX-18-06",
+      "series": "UX",
+      "nameZh": "皓戰猛虎 4-80LR",
+      "nameJa": "ヴァイスタイガー4-80LR",
+      "nameEn": "Weiss Tiger 4-80LR",
+      "img": "./beyblade-img/combos/UX-18-v05.webp",
+      "parts": {
+        "blade": "皓戰猛虎 (WeissTiger)",
+        "ratchet": "4-80",
+        "bit": "LR (Low Rush)"
+      }
+    },
+    {
+      "code": "UX-19",
+      "series": "UX",
+      "nameZh": "子彈獅鷲",
+      "nameJa": "UX-19 スターター バレットグリフォンH",
+      "nameEn": "Bullet Griffon",
+      "img": "./beyblade-img/blades-db/BlGr.webp",
+      "parts": {
+        "blade": "子彈獅鷲 (BulletGriffon)",
+        "ratchet": "3-60",
+        "bit": "H (Hexa)"
+      }
+    },
+    {
+      "code": "cx-00-tiga",
+      "series": "CX",
+      "nameZh": "迪卡狂怒 3-60T",
+      "nameJa": "CX-00 スターター ティガレイジFT3-60T",
+      "nameEn": "Tigarage",
+      "img": "./beyblade-img/combos/cx-00-tiga-top.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "3-60",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "CX-00-eva-01",
+      "series": "CX",
+      "nameZh": "EVA 初號機 EVABRAVE A1-70V",
+      "nameJa": "エヴァブレイブA1-70V 初号機Ver.",
+      "img": "./beyblade-img/combos/CX00-eva-unit01.webp",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "1-70",
+        "bit": "V (Vortex)"
+      }
+    },
+    {
+      "code": "CX-00-eva-02",
+      "series": "CX",
+      "nameZh": "EVA 零號機 EVAARC B0-70E",
+      "nameJa": "エヴァアークB0-70E 零号機Ver.",
+      "img": "./beyblade-img/combos/CX00-eva-unit00.webp",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "0-70",
+        "bit": "E (Elevate)"
+      }
+    },
+    {
+      "code": "CX-00-eva-03",
+      "series": "CX",
+      "nameZh": "EVA 2 號機 九尾 T2-70A",
+      "nameJa": "エヴァブラッシュT2-70A 2号機Ver.",
+      "img": "./beyblade-img/combos/CX00-eva-unit02.webp",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "2-70",
+        "bit": "A (Accel)"
+      }
+    },
+    {
+      "code": "CX-04-01",
+      "series": "CX",
+      "nameZh": "蒼龍勇氣 S 6-60V 特別版",
+      "nameJa": "ドランブレイブS6-60V スペシャルVer.",
+      "img": "./beyblade-img/combos/CX04-drbr.webp",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "6-60",
+        "bit": "V (Vortex)"
+      }
+    },
+    {
+      "code": "CX-04-02",
+      "series": "CX",
+      "nameZh": "英仙幽冥 B 6-80W 特別版",
+      "nameJa": "ペルセウスダークB6-80W スペシャルVer.",
+      "img": "./beyblade-img/combos/CX04-prdr.webp",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "6-80",
+        "bit": "W (Wedge)"
+      }
+    },
+    {
+      "code": "CX-05-01",
+      "series": "CX",
+      "nameZh": "惡魔獵魂 T4-70K",
+      "nameJa": "ヘルズリーパーT4-70K",
+      "nameEn": "Hells Reaper T4-70K",
+      "img": "./beyblade-img/combos/CX05-v01.webp",
+      "parts": {
+        "lockChip": "紅蓮 (Hells)",
+        "mainBlade": "死神 (Reaper)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "4-70",
+        "bit": "K (Kick)"
+      }
+    },
+    {
+      "code": "CX-05-02",
+      "series": "CX",
+      "nameZh": "戰犀獵魂 C4-55D",
+      "nameJa": "ラインリーバーC4-55D",
+      "nameEn": "Line Reaver C4-55D",
+      "img": "./beyblade-img/combos/CX05-v02.webp",
+      "parts": {
+        "lockChip": "戰犀 (Rhino)",
+        "mainBlade": "死神 (Reaper)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "4-55",
+        "bit": "D (Dot)"
+      }
+    },
+    {
+      "code": "CX-05-03",
+      "series": "CX",
+      "nameZh": "惡魔至尊 T3-85O",
+      "nameJa": "ヘルズアークT3-85O",
+      "nameEn": "Hells Arc T3-85O",
+      "img": "./beyblade-img/combos/CX05-v03.webp",
+      "parts": {
+        "lockChip": "紅蓮 (Hells)",
+        "mainBlade": "弧光 (Arc)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "3-85",
+        "bit": "O (Orb)"
+      }
+    },
+    {
+      "code": "CX-05-04",
+      "series": "CX",
+      "nameZh": "雄獅巔峰 9-80K",
+      "nameJa": "レオンクレスト9-80K",
+      "nameEn": "LeonCrest 9-80K",
+      "img": "./beyblade-img/combos/CX05-v04.webp",
+      "parts": {
+        "lockChip": "雄獅 (Leon)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "9-80",
+        "bit": "K (Kick)"
+      }
+    },
+    {
+      "code": "CX-05-05",
+      "series": "CX",
+      "nameZh": "鳳凰尾翼 4-70LF",
+      "nameJa": "フェニックスラダー4-70LF",
+      "nameEn": "PhoenixRudder 4-70LF",
+      "img": "./beyblade-img/combos/CX05-v05.webp",
+      "parts": {
+        "lockChip": "鳳凰 (Phoenix)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "4-70",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "CX-05-06",
+      "series": "CX",
+      "nameZh": "巨鯨怒濤 7-60K",
+      "nameJa": "ホエールウェーブ7-60K",
+      "nameEn": "WhaleWave 7-60K",
+      "img": "./beyblade-img/combos/CX05-v06.webp",
+      "parts": {
+        "lockChip": "巨鯨 (Whale)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "7-60",
+        "bit": "K (Kick)"
+      }
+    },
+    {
+      "code": "CX-06-01",
+      "series": "CX",
+      "nameZh": "極狐九尾 J9-70GR",
+      "nameJa": "フォックスブラッシュJ9-70GR",
+      "nameEn": "Fox Brush J9-70GR",
+      "img": "./beyblade-img/combos/CX06-v01.webp",
+      "parts": {
+        "lockChip": "妖狐 (Fox)",
+        "mainBlade": "筆觸 (Brush)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "9-70",
+        "bit": "GR (Gear Rush)"
+      }
+    },
+    {
+      "code": "CX-06-02",
+      "series": "CX",
+      "nameZh": "極狐九尾 J0-80DB",
+      "nameJa": "フォックスブラッシュJ0-80DB",
+      "nameEn": "Fox Brush J0-80DB",
+      "img": "./beyblade-img/combos/CX06-v02.webp",
+      "parts": {
+        "lockChip": "妖狐 (Fox)",
+        "mainBlade": "筆觸 (Brush)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "0-80",
+        "bit": "DB (Disc Ball)"
+      }
+    },
+    {
+      "code": "CX-06-03",
+      "series": "CX",
+      "nameZh": "極狐九尾 J2-60U",
+      "nameJa": "フォックスブラッシュJ2-60U",
+      "nameEn": "Fox Brush J2-60U",
+      "img": "./beyblade-img/combos/CX06-v03.webp",
+      "parts": {
+        "lockChip": "妖狐 (Fox)",
+        "mainBlade": "筆觸 (Brush)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "2-60",
+        "bit": "U (Unite)"
+      }
+    },
+    {
+      "code": "CX-08-01",
+      "series": "CX",
+      "nameZh": "魔犬烈焰 W5-80WB",
+      "nameJa": "ケルベロスフレイムW5-80WB",
+      "nameEn": "Cerberus Flame W5-80WB",
+      "img": "./beyblade-img/combos/CX08-v01.webp",
+      "parts": {
+        "lockChip": "冥犬 (Cerberus)",
+        "mainBlade": "烈焰 (Flame)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "5-80",
+        "bit": "WB (Wall Ball)"
+      }
+    },
+    {
+      "code": "CX-08-02",
+      "series": "CX",
+      "nameZh": "巨鯨烈焰 M3-85HT",
+      "nameJa": "ホエールフレイムM3-85HT",
+      "nameEn": "Whale Flame M3-85HT",
+      "img": "./beyblade-img/combos/CX08-v02.webp",
+      "parts": {
+        "lockChip": "巨鯨 (Whale)",
+        "mainBlade": "烈焰 (Flame)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "3-85",
+        "bit": "HT (High Taper)"
+      }
+    },
+    {
+      "code": "CX-08-03",
+      "series": "CX",
+      "nameZh": "魔犬幽冥 W1-60F",
+      "nameJa": "ケルベロスダークW1-60F",
+      "nameEn": "Cerberus Dark W1-60F",
+      "img": "./beyblade-img/combos/CX08-v03.webp",
+      "parts": {
+        "lockChip": "冥犬 (Cerberus)",
+        "mainBlade": "暗影 (Dark)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "1-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "CX-08-04",
+      "series": "CX",
+      "nameZh": "蒼龍爆刃 5-80MN",
+      "nameJa": "ドランバスター5-80MN",
+      "nameEn": "DranBuster 5-80MN",
+      "img": "./beyblade-img/combos/CX08-v04.webp",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "5-80",
+        "bit": "MN (Metal Needle)"
+      }
+    },
+    {
+      "code": "CX-08-05",
+      "series": "CX",
+      "nameZh": "玄冥戰甲 7-70WB",
+      "nameJa": "ブラックシェル7-70WB",
+      "nameEn": "BlackShell 7-70WB",
+      "img": "./beyblade-img/combos/CX08-v05.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "7-70",
+        "bit": "WB (Wall Ball)"
+      }
+    },
+    {
+      "code": "CX-08-06",
+      "series": "CX",
+      "nameZh": "蒼穹龍騎士 4-55WB",
+      "nameJa": "コバルトドラグーン4-55WB",
+      "nameEn": "Cobalt Dragoon 4-55WB",
+      "img": "./beyblade-img/combos/CX08-v06.webp",
+      "parts": {
+        "lockChip": "騎士 (Knight)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "4-55",
+        "bit": "WB (Wall Ball)"
+      }
+    },
+    {
+      "code": "CX-09",
+      "series": "CX",
+      "nameZh": "焰神滅世 5-70TK",
+      "nameJa": "CX-09 スターター ソルエクリプスD5-70TK",
+      "nameEn": "Sol Eclipse",
+      "img": "./beyblade-img/combos/CX09.webp",
+      "parts": {
+        "lockChip": "焰神 (Sol)",
+        "mainBlade": "滅世 (Eclipse)",
+        "overBlade": "",
+        "assistBlade": "D (Dual)",
+        "ratchet": "5-70",
+        "bit": "TK (Taper Kick)"
+      }
+    },
+    {
+      "code": "CX-10",
+      "series": "CX",
+      "nameZh": "銀狼狩獵 0-60DB",
+      "nameJa": "CX-10 ブースター ウルフハントF0-60DB",
+      "nameEn": "Wolf Hunt",
+      "img": "./beyblade-img/combos/CX10.webp",
+      "parts": {
+        "lockChip": "銀狼 (Wolf)",
+        "mainBlade": "狩獵 (Hunt)",
+        "overBlade": "",
+        "assistBlade": "F (Free)",
+        "ratchet": "0-60",
+        "bit": "DB (Disc Ball)"
+      }
+    },
+    {
+      "code": "CX-11-01",
+      "series": "CX",
+      "nameZh": "帝王威能 H HOp",
+      "nameJa": "エンペラーマイトH HOp",
+      "img": "./beyblade-img/combos/CX11-emperor.webp",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "Op",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "CX-11-02",
+      "series": "UX",
+      "nameZh": "魔像奇岩 M-85 HN",
+      "nameJa": "ゴーレムロック M-85 HN",
+      "img": "./beyblade-img/combos/CX11-golemrock.webp",
+      "parts": {
+        "blade": "魔像岩石 (GolemRock)",
+        "ratchet": "M-85",
+        "bit": "HN (High Needle)"
+      }
+    },
+    {
+      "code": "CX-12",
+      "series": "CX",
+      "nameZh": "鳳凰閃焰 9-80WW",
+      "nameJa": "CX-12 ブースター フェニックスフレアZ9-80WW",
+      "nameEn": "Phoenix Flare",
+      "img": "./beyblade-img/combos/CX12.webp",
+      "parts": {
+        "lockChip": "鳳凰 (Phoenix)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "Z (Zillion)",
+        "ratchet": "9-80",
+        "bit": "WW (Wall Wedge)"
+      }
+    },
+    {
+      "code": "CX-13",
+      "series": "CX",
+      "nameZh": "龍王閃擊 1-50I",
+      "nameJa": "CX-13 スターター バハムートブリッツBK1-50I",
+      "nameEn": "Bahamut Blitz",
+      "img": "./beyblade-img/combos/CX13.webp",
+      "parts": {
+        "lockChip": "龍王 (Bahamut)",
+        "mainBlade": "閃擊 (Blitz)",
+        "overBlade": "B B破裂 (Break)",
+        "assistBlade": "K (Knuckle)",
+        "ratchet": "1-50",
+        "bit": "I (Ignition)"
+      }
+    },
+    {
+      "code": "CX-14",
+      "series": "CX",
+      "nameZh": "騎士堡壘 8-70UN",
+      "nameJa": "CX-14 スターター ナイトフォートレスGV8-70UN",
+      "nameEn": "Night Fortress",
+      "img": "./beyblade-img/combos/CX14.webp",
+      "parts": {
+        "lockChip": "騎士 (Knight)",
+        "mainBlade": "堡壘 (Fortress)",
+        "overBlade": "G G守護 (Guard)",
+        "assistBlade": "V (Vertical)",
+        "ratchet": "8-70",
+        "bit": "UN (Under Needle)"
+      }
+    },
+    {
+      "code": "CX-15",
+      "series": "CX",
+      "nameZh": "邪神狂怒 4-55Y",
+      "nameJa": "CX-15 ブースター ラグナレイジFE4-55Y",
+      "nameEn": "Ragnarage",
+      "img": "./beyblade-img/combos/CX15.webp",
+      "parts": {
+        "lockChip": "邪神 (Ragna)",
+        "mainBlade": "狂怒 (Rage)",
+        "overBlade": "F F流速 (Flow)",
+        "assistBlade": "E (Erase)",
+        "ratchet": "4-55",
+        "bit": "Y (Yielding)"
+      }
+    },
+    {
+      "code": "CX-16-01",
+      "series": "CX",
+      "nameZh": "龍王閃擊 BK 1-50I 特別版",
+      "nameJa": "バハムートブリッツBK1-50I スペシャルVer.",
+      "img": "./beyblade-img/combos/CX16-bhbl.webp",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "1-50",
+        "bit": "I (Ignition)"
+      }
+    },
+    {
+      "code": "CX-20",
+      "series": "CX",
+      "nameZh": "CX-20 鳳凰武力改造組 M-65MT",
+      "nameJa": "CX-20 セット カスタマイズセットC",
+      "nameEn": "Customize Set C",
+      "img": "./beyblade-img/combos/CX20-phoenixforce.webp",
+      "parts": {
+        "lockChip": "鳳凰 (Phoenix)",
+        "mainBlade": "武力 (Force)",
+        "overBlade": "W W加重 (Weight)",
+        "assistBlade": "H (Heavy)",
+        "ratchet": "M-65",
+        "bit": "MT (Metal Taper)"
+      }
+    },
+    {
+      "code": "CX-19-01",
+      "series": "CX",
+      "nameZh": "鱷魚裂甲 TQ5-50GN（金色）",
+      "nameJa": "クロコトレッドTQ5-50GN（金）",
+      "nameEn": "Crocotread TQ5-50GN (Gold)",
+      "img": "./beyblade-img/combos/CX19-v01.webp",
+      "parts": {
+        "lockChip": "鱷魚 (Croco)",
+        "mainBlade": "裂甲 (Tread)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "5-50",
+        "bit": "GN (Gear Needle)"
+      }
+    },
+    {
+      "code": "CX-19-02",
+      "series": "CX",
+      "nameZh": "鱷魚裂甲 TQ5-50GN（紅色）",
+      "nameJa": "クロコトレッドTQ5-50GN（赤）",
+      "nameEn": "Crocotread TQ5-50GN (Red)",
+      "img": "./beyblade-img/combos/CX19-v02.webp",
+      "parts": {
+        "lockChip": "鱷魚 (Croco)",
+        "mainBlade": "裂甲 (Tread)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "5-50",
+        "bit": "GN (Gear Needle)"
+      }
+    },
+    {
+      "code": "CX-19-03",
+      "series": "CX",
+      "nameZh": "鱷魚裂甲 TQ5-50GN（灰色）",
+      "nameJa": "クロコトレッドTQ5-50GN（銀）",
+      "nameEn": "Crocotread TQ5-50GN (Silver)",
+      "img": "./beyblade-img/combos/CX19-v03.webp",
+      "parts": {
+        "lockChip": "鱷魚 (Croco)",
+        "mainBlade": "裂甲 (Tread)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "5-50",
+        "bit": "GN (Gear Needle)"
+      }
+    },
+    {
+      "code": "CX-18-01",
+      "series": "CX",
+      "nameZh": "腕龍鞭打 OW5-70Nr（標準色）",
+      "nameJa": "ブラキオウィップOW5-70Nr（標準）",
+      "nameEn": "Brachio Whip OW5-70Nr",
+      "img": "./beyblade-img/combos/CX18-v01.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "鞭打 (Whip)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "5-70",
+        "bit": "Nr (Narrow)"
+      }
+    },
+    {
+      "code": "CX-18-02",
+      "series": "CX",
+      "nameZh": "腕龍鞭打 OW5-70Nr（黃金）",
+      "nameJa": "ブラキオウィップOW5-70Nr（金）",
+      "nameEn": "Brachio Whip OW5-70Nr (Gold)",
+      "img": "./beyblade-img/combos/CX18-v02.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "鞭打 (Whip)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "5-70",
+        "bit": "Nr (Narrow)"
+      }
+    },
+    {
+      "code": "CX-18-03",
+      "series": "CX",
+      "nameZh": "腕龍鞭打 OW5-70Nr（黑色）",
+      "nameJa": "ブラキオウィップOW5-70Nr（黒）",
+      "nameEn": "Brachio Whip OW5-70Nr (Black)",
+      "img": "./beyblade-img/combos/CX18-v03.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "鞭打 (Whip)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "5-70",
+        "bit": "Nr (Narrow)"
+      }
+    },
+    {
+      "code": "CX-17-01",
+      "series": "CX",
+      "nameZh": "獨角極變 PO3-60GU",
+      "nameJa": "ユニコーンデルタPO3-60GU",
+      "nameEn": "Unicorn Delta PO3-60GU",
+      "img": "./beyblade-img/combos/CX17-v01.webp",
+      "parts": {
+        "lockChip": "獨角 (Unicorn)",
+        "mainBlade": "極變 (Delta)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "3-60",
+        "bit": "GU (Glide Unite)"
+      }
+    },
+    {
+      "code": "CX-17-02",
+      "series": "CX",
+      "nameZh": "獨角極變 PO1-80GR",
+      "nameJa": "ユニコーンデルタPO1-80GR",
+      "nameEn": "Unicorn Delta PO1-80GR",
+      "img": "./beyblade-img/combos/CX17-v02.webp",
+      "parts": {
+        "lockChip": "獨角 (Unicorn)",
+        "mainBlade": "極變 (Delta)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "1-80",
+        "bit": "GR (Gear Rush)"
+      }
+    },
+    {
+      "code": "CX-17-03",
+      "series": "CX",
+      "nameZh": "武士星劍 9-65LO",
+      "nameJa": "サムライセイバー9-65LO",
+      "nameEn": "SamuraiSaber 9-65LO",
+      "img": "./beyblade-img/combos/CX17-v03.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "9-65",
+        "bit": "LO (Low Orb)"
+      }
+    },
+    {
+      "code": "CX-17-04",
+      "series": "CX",
+      "nameZh": "惡魔戰鎚 3-85GU",
+      "nameJa": "ヘルズハンマー3-85GU",
+      "nameEn": "HellsHammer 3-85GU",
+      "img": "./beyblade-img/combos/CX17-v04.webp",
+      "parts": {
+        "lockChip": "紅蓮 (Hells)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "3-85",
+        "bit": "GU (Glide Unite)"
+      }
+    },
+    {
+      "code": "CX-17-05",
+      "series": "CX",
+      "nameZh": "暴龍霸擊 3-60N",
+      "nameJa": "ティラノビート3-60N",
+      "nameEn": "TyrannoBeat 3-60N",
+      "img": "./beyblade-img/combos/CX17-v05.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "3-60",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "CX-17-06",
+      "series": "CX",
+      "nameZh": "赫燃天鳳 7-80GU",
+      "nameJa": "クリムゾンガルーダ7-80GU",
+      "nameEn": "CrimsonGaruda 7-80GU",
+      "img": "./beyblade-img/combos/CX17-v06.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "7-80",
+        "bit": "GU (Glide Unite)"
+      }
+    },
+    {
+      "code": "UX-00-bxg54",
+      "series": "UX",
+      "nameZh": "武士星劍 5-60K 金屬塗裝:武士藍 足球日本代表 Ver.",
+      "nameJa": "UX-00 サムライセイバー5-60K メタルコート:サムライブルー サッカー日本代表Ver.",
+      "nameEn": "SamuraiSaber 5-60K Metal Coat: Samurai Blue (Soccer Japan Ver.)",
+      "img": "./beyblade-img/combos/BXG54-top.webp",
+      "parts": {
+        "blade": "武士軍刀 (SamuraiSaber)",
+        "ratchet": "5-60",
+        "bit": "K (Kick)"
+      }
+    },
+    {
+      "code": "UX-00-bxg24",
+      "series": "UX",
+      "nameZh": "空力天馬 3-70A 紅色版",
+      "nameJa": "UX-00 ペガサス3-70A レッドバージョン",
+      "nameEn": "Pegasus 3-70A Red Version",
+      "img": "./beyblade-img/combos/BXG24-top.webp",
+      "parts": {
+        "blade": "空力天馬 (AeroPegasus)",
+        "ratchet": "3-70",
+        "bit": "A (Accel)"
+      }
+    },
+    {
+      "code": "BX-00-bxg03",
+      "series": "BX",
+      "nameZh": "惡魔紅鐮 4-60T 金屬塗裝:金",
+      "nameJa": "BX-00 【アプリ・イベント限定】 ブースター ヘルズサイズ4-60T メタルコート:ゴールド",
+      "nameEn": "Hells Scythe 4-60T Metal Coat: Gold",
+      "img": "./beyblade-img/combos/BXG03_g7b.webp",
+      "parts": {
+        "blade": "紅蓮鐮刀 (HellsScythe)",
+        "ratchet": "4-60",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "BX-00-bxg05",
+      "series": "BX",
+      "nameZh": "雄獅獵爪 5-60P 金屬塗裝:金",
+      "nameJa": "BX-00 【アプリ・イベント限定】 ブースターレオンクロー5-60P メタルコート:ゴールド",
+      "nameEn": "LeonClaw 5-60P Metal Coat: Gold",
+      "img": "./beyblade-img/combos/BXG05_9mx.webp",
+      "parts": {
+        "blade": "雄獅之爪 (LeonClaw)",
+        "ratchet": "5-60",
+        "bit": "P (Point)"
+      }
+    },
+    {
+      "code": "BX-00-bxg08",
+      "series": "BX",
+      "nameZh": "惡魔鎖鏈 5-60HT 金屬塗裝:黑",
+      "nameJa": "BX-00 【アプリ・イベント限定】ヘルズチェイン5-60HT メタルコート:ブラック",
+      "nameEn": "HellsChain 5-60HT Metal Coat: Black",
+      "img": "./beyblade-img/combos/BXG08_vzx.webp",
+      "parts": {
+        "blade": "紅蓮鐵鍊 (HellsChain)",
+        "ratchet": "5-60",
+        "bit": "HT (High Taper)"
+      }
+    },
+    {
+      "code": "BX-00-bxg15",
+      "series": "BX",
+      "nameZh": "烈焰飛鳳S 3-80T 黑色版",
+      "nameJa": "BX-00 【アプリ・イベント限定】ドランザースパイラル3-80T ブラックVer.",
+      "nameEn": "Dranzer Spiral 3-80T Black Ver.",
+      "img": "./beyblade-img/combos/BXG15_8yq.webp",
+      "parts": {
+        "blade": "烈焰飛鳳S (DranzerSpiral)",
+        "ratchet": "3-80",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "BX-00-bxg14",
+      "series": "BX",
+      "nameZh": "蒼穹龍騎士 2-60C 金屬塗裝:黑",
+      "nameJa": "BX-00 【イベント限定】 スターター コバルトドラグーン2-60C メタルコート:ブラック",
+      "nameEn": "CobaltDragoon 2-60C Metal Coat: Black",
+      "img": "./beyblade-img/combos/BXG14_qx6.webp",
+      "parts": {
+        "blade": "鈷藍飛龍 (CobaltDragoon)",
+        "ratchet": "2-60",
+        "bit": "C (Cyclone)"
+      }
+    },
+    {
+      "code": "BX-00-bxg23",
+      "series": "BX",
+      "nameZh": "蒼穹龍神 4-60F 透明色版",
+      "nameJa": "BX-00 【アプリ・イベント限定】コバルトドレイク4-60F クリアVer.",
+      "nameEn": "CobaltDrake 4-60F Clear Ver.",
+      "img": "./beyblade-img/combos/BXG23_nsp.webp",
+      "parts": {
+        "blade": "蒼穹龍神 (CobaltDrake)",
+        "ratchet": "4-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "CX-00-bxg45",
+      "series": "CX",
+      "nameZh": "天馬爆擊 ATr 金屬塗裝:紅",
+      "nameJa": "CX-00 【イベント限定】ペガサスブラストATr メタルコート:レッド",
+      "nameEn": "PegasusBlast ATr Metal Coat: Red",
+      "img": "./beyblade-img/combos/BXG45_n73.webp",
+      "parts": {
+        "lockChip": "天馬 (Pegasus)",
+        "mainBlade": "爆裂 (Blast)",
+        "overBlade": "",
+        "assistBlade": "A (Assault)",
+        "ratchet": "3-60",
+        "bit": "Tr (Turbo)"
+      }
+    },
+    {
+      "code": "CX-00-bxg43",
+      "series": "CX",
+      "nameZh": "魔導至尊 R4-55LO 金屬塗裝:黑",
+      "nameJa": "CX-00 【アプリ・イベント限定】ウィザードアークR4-55LO メタルコート:ブラック",
+      "nameEn": "WizardArc R4-55LO Metal Coat: Black",
+      "img": "./beyblade-img/combos/BXG43_8xr.webp",
+      "parts": {
+        "lockChip": "魔導 (Wizard)",
+        "mainBlade": "弧光 (Arc)",
+        "overBlade": "",
+        "assistBlade": "R (Round)",
+        "ratchet": "4-55",
+        "bit": "LO (Low Orb)"
+      }
+    },
+    {
+      "code": "BX-00-bxg09",
+      "series": "BX",
+      "nameZh": "蒼龍利刃 2-80GP 金屬塗裝:黑 讀賣巨人 Ver.",
+      "nameJa": "BX-00 【B4ストア限定】 スターター ドランダガー2-80GP メタルコート:ブラック ジャイアンツVer.",
+      "nameEn": "DranDagger 2-80GP Metal Coat: Black Giants Ver.",
+      "img": "./beyblade-img/combos/BXG09_7hc.webp",
+      "parts": {
+        "blade": "蒼龍短劍 (DranDagger)",
+        "ratchet": "2-80",
+        "bit": "GP (Gear Point)"
+      }
+    },
+    {
+      "code": "UX-00-bxg18",
+      "series": "UX",
+      "nameZh": "蒼龍爆刃 1-60A 金屬塗裝:藍 FC巴塞隆納 Ver.",
+      "nameJa": "UX-00 【B4ストア限定】 スターター ドランバスター1-60A メタルコート:ブルー FCバルセロナVer.",
+      "nameEn": "DranBuster 1-60A Metal Coat: Blue FC Barcelona Ver.",
+      "img": "./beyblade-img/combos/BXG18_96k.webp",
+      "parts": {
+        "blade": "蒼龍爆裂 (DranBuster)",
+        "ratchet": "1-60",
+        "bit": "A (Accel)"
+      }
+    },
+    {
+      "code": "BX-00-bxg35",
+      "series": "BX",
+      "nameZh": "鳳凰飛翼 9-60GF 金屬塗裝:黑 Tatsuya Kitani Ver.",
+      "nameJa": "BX-00 スターター フェニックスウイング9-60GF メタルコート:ブラック キタニタツヤVer.",
+      "nameEn": "PhoenixWing 9-60GF Metal Coat: Black Tatsuya Kitani Ver.",
+      "img": "./beyblade-img/combos/BXG35_4v6.webp",
+      "parts": {
+        "blade": "鳳凰之翼 (PhoenixWing)",
+        "ratchet": "9-60",
+        "bit": "GF (Gear Flat)"
+      }
+    },
+    {
+      "code": "UX-00-bxg42",
+      "series": "UX",
+      "nameZh": "騎士圓甲 3-85BS 金屬塗裝:深藍",
+      "nameJa": "UX-00 【アプリ・イベント限定】ナイトメイル3-85BS メタルコート:ネイビー",
+      "nameEn": "KnightMail 3-85BS Metal Coat: Navy",
+      "img": "./beyblade-img/combos/BXG42_nzv.webp",
+      "parts": {
+        "blade": "騎士長槍 (KnightMail)",
+        "ratchet": "3-85",
+        "bit": "BS (Bound Spike)"
+      }
+    },
+    {
+      "code": "BX-00-bxg52",
+      "series": "BX",
+      "nameZh": "蒼龍神劍 1-60V 金屬塗裝:黑 J聯賽 Ver.",
+      "nameJa": "ドランソード1-60V メタルコート:ブラック JリーグVer.",
+      "nameEn": "DranSword 1-60V Metal Coat: Black J.League Ver.",
+      "img": "./beyblade-img/combos/BXG52_qpv.webp",
+      "parts": {
+        "blade": "蒼龍劍 (DranSword)",
+        "ratchet": "1-60",
+        "bit": "V (Vortex)"
+      }
+    },
+    {
+      "code": "BX-00-bxg53",
+      "series": "BX",
+      "nameZh": "蒼穹龍騎士 9-60F 金屬塗裝:白 J聯賽 Ver.",
+      "nameJa": "コバルトドラグーン9-60F メタルコート:ホワイト JリーグVer.",
+      "nameEn": "CobaltDragoon 9-60F Metal Coat: White J.League Ver.",
+      "img": "./beyblade-img/combos/BXG53_xrb.webp",
+      "parts": {
+        "blade": "鈷藍飛龍 (CobaltDragoon)",
+        "ratchet": "9-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "UX-00-bxg61",
+      "series": "UX",
+      "nameZh": "天蠍長矛 0-70Z 金屬塗裝:洋紅",
+      "nameJa": "UX-00 【アプリ・イベント限定】スコーピオスピア0-70Z メタルコート:マゼンタ",
+      "nameEn": "ScorpioSpear 0-70Z Metal Coat: Magenta",
+      "img": "./beyblade-img/combos/BXG61_xzh.webp",
+      "parts": {
+        "blade": "天蠍長矛 (ScorpioSpear)",
+        "ratchet": "0-70",
+        "bit": "Z (Zap)"
+      }
+    },
+    {
+      "code": "UX-00-bxg19",
+      "series": "UX",
+      "nameZh": "開球套組 FC 巴塞隆納 Ver. 3-70H",
+      "nameJa": "UX-00 【B4ストア限定】 セット ベイキックオフセット FCバルセロナVer.",
+      "nameEn": "Bey Kick-Off Set FC Barcelona Ver.",
+      "img": "./beyblade-img/combos/BXG19_wnw.webp",
+      "parts": {
+        "blade": "開球套組 FC 巴塞隆納 Ver. (BeyKick-OffSetFCBarcelonaVer.)",
+        "ratchet": "3-70",
+        "bit": "H (Hexa)"
+      }
+    },
+    {
+      "code": "UX-00-bxg31",
+      "series": "UX",
+      "nameZh": "蒼龍爆刃 1-60A 選色強化組",
+      "nameJa": "UX-00 【イベント限定】ドランバスター1-60A カラーチョイスブースター",
+      "nameEn": "DranBuster 1-60A Color Choice Booster",
+      "img": "./beyblade-img/combos/BXG31_e6p.webp",
+      "parts": {
+        "blade": "蒼龍爆裂 (DranBuster)",
+        "ratchet": "1-60",
+        "bit": "A (Accel)"
+      }
+    },
+    {
+      "code": "UX-00-bxa02-01",
+      "series": "UX",
+      "nameZh": "蒼龍爆刃 3-70N 金屬塗裝:白",
+      "nameJa": "ドランバスター3-70N メタルコート:ホワイト",
+      "img": "./beyblade-img/blades-color/DrBs-bxa02_fxa.webp",
+      "parts": {
+        "blade": "蒼龍爆裂 (DranBuster)",
+        "ratchet": "3-70",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "UX-00-bxa02-02",
+      "series": "BX",
+      "nameZh": "蒼龍利刃 9-60LF 金屬塗裝:白",
+      "nameJa": "ドランダガー9-60LF メタルコート:ホワイト",
+      "img": "./beyblade-img/blades-color/DrDg-bxa02_fxa.webp",
+      "parts": {
+        "blade": "蒼龍短劍 (DranDagger)",
+        "ratchet": "9-60",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "UX-00-bxa02-03",
+      "series": "BX",
+      "nameZh": "蒼龍神劍 4-80DB 金屬塗裝:白",
+      "nameJa": "ドランソード4-80DB メタルコート:ホワイト",
+      "img": "./beyblade-img/blades-color/DrSw-bxa02_fxa.webp",
+      "parts": {
+        "blade": "蒼龍劍 (DranSword)",
+        "ratchet": "4-80",
+        "bit": "DB (Disc Ball)"
+      }
+    },
+    {
+      "code": "UX-00-bxg63",
+      "series": "UX",
+      "nameZh": "榮耀武神 LF 金屬塗裝:藍",
+      "nameJa": "UX-00 【イベント限定】 グローリーワルキューレLF メタルコート:ブルー",
+      "nameEn": "Glory Valkyrie LF Metal Coat: Blue",
+      "img": "./beyblade-img/combos/BXG63-top.webp",
+      "parts": {
+        "blade": "榮耀武神 (GloryValkyrie)",
+        "ratchet": "3-60",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "UX-00-bxh10",
+      "series": "UX",
+      "nameZh": "空力天馬 3-70A 藍綠版",
+      "nameJa": "BXH-10 エアロペガサス3-70A ダブルメタルコート:ブルー×グリーン",
+      "nameEn": "Aero Pegasus 3-70A Double Metal Coat: Blue×Green",
+      "img": "./beyblade-img/combos/BXH10.webp",
+      "parts": {
+        "blade": "空力天馬 (AeroPegasus)",
+        "ratchet": "3-70",
+        "bit": "A (Accel)"
+      }
+    },
+    {
+      "code": "CX-00-bxg51",
+      "series": "CX",
+      "nameZh": "蒼龍勇氣 S6-60V 金屬塗裝:黑",
+      "nameJa": "CX-00 ドランブレイブS6-60V メタルコート:ブラック",
+      "nameEn": "DranBrave S6-60V Metal Coat: Black",
+      "img": "./beyblade-img/combos/BXG51-top.webp",
+      "parts": {
+        "lockChip": "蒼龍 (Dran)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "6-60",
+        "bit": "V (Vortex)"
+      }
+    },
+    {
+      "code": "BX-00-bxg47",
+      "series": "BX",
+      "nameZh": "暴風天馬 3-70RA",
+      "nameJa": "BX-00 ストームペガシス3-70RA",
+      "nameEn": "Storm Pegasis 3-70RA",
+      "img": "./beyblade-img/blades-db/StPg.webp",
+      "parts": {
+        "blade": "暴風天馬 (StormPegasis)",
+        "ratchet": "3-70",
+        "bit": "RA (Rubber Accel)"
+      }
+    },
+    {
+      "code": "BX-00-bxg49",
+      "series": "BX",
+      "nameZh": "蒼龍神劍 3-60F 2.0 版（V2）",
+      "nameJa": "BX-00 【B4ストア限定】 ドランソード3-60F バージョン2.0",
+      "nameEn": "Dran Sword 3-60F Version 2.0",
+      "img": "./beyblade-img/combos/BXG49.webp",
+      "parts": {
+        "blade": "蒼龍劍 (DranSword)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "CX-00-bxh23",
+      "series": "CX",
+      "nameZh": "龍神勇氣 G4-70I 金屬塗裝:藍",
+      "nameJa": "CX-00 ドレイクブレイブG4-70I メタルコート:ブルー",
+      "nameEn": "Drake Brave G4-70I Metal Coat: Blue",
+      "img": "./beyblade-img/combos/BXH23-top.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "G (G)",
+        "ratchet": "4-70",
+        "bit": "I (Ignition)"
+      }
+    },
+    {
+      "code": "CX-00-bxg79",
+      "series": "CX",
+      "nameZh": "黃蜂要塞 R7-60T 金屬塗裝:黃",
+      "nameJa": "CX-00 ホーネットフォートR7-60T メタルコート:イエロー",
+      "nameEn": "Hornet Fort R7-60T Metal Coat: Yellow",
+      "img": "./beyblade-img/combos/BXG79-top.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "7-60",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "CX-00-bxg80",
+      "series": "CX",
+      "nameZh": "海妖里格爾 S3-70O 金屬塗裝:藍",
+      "nameJa": "CX-00 クラーケンリグルS3-70O メタルコート:ブルー",
+      "nameEn": "Kraken Rigur S3-70O Metal Coat: Blue",
+      "img": "./beyblade-img/combos/BXG80-top.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "3-70",
+        "bit": "O (Orb)"
+      }
+    },
+    {
+      "code": "CX-00-bxg81",
+      "series": "CX",
+      "nameZh": "巴克斯鹿角 B2-60D 金屬塗裝:橙",
+      "nameJa": "CX-00 バックスアントラーズB2-60D メタルコート:オレンジ",
+      "nameEn": "Backus Antlers B2-60D Metal Coat: Orange",
+      "img": "./beyblade-img/combos/BXG81-top.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "2-60",
+        "bit": "D (Dot)"
+      }
+    },
+    {
+      "code": "BXG-29-01",
+      "series": "BX",
+      "nameZh": "鋼鐵人 4-80B",
+      "nameJa": "アイアンマン4-80B",
+      "img": "./beyblade-img/blades-db/Iron.webp",
+      "parts": {
+        "blade": "鋼鐵人 (Ironman)",
+        "ratchet": "4-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BXG-29-02",
+      "series": "BX",
+      "nameZh": "薩諾斯 4-60P",
+      "nameJa": "サノス4-60P",
+      "img": "./beyblade-img/blades-db/Iron.webp",
+      "parts": {
+        "blade": "薩諾斯 (Thanos)",
+        "ratchet": "4-60",
+        "bit": "P (Point)"
+      }
+    },
+    {
+      "code": "BXG-30-01",
+      "series": "BX",
+      "nameZh": "蜘蛛人 3-60F",
+      "nameJa": "スパイダーマン3-60F",
+      "img": "./beyblade-img/blades-db/Spid.webp",
+      "parts": {
+        "blade": "蜘蛛人 (Spiderman)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BXG-30-02",
+      "series": "BX",
+      "nameZh": "猛毒 3-80N",
+      "nameJa": "ヴェノム3-80N",
+      "img": "./beyblade-img/blades-db/Spid.webp",
+      "parts": {
+        "blade": "猛毒 (Venom)",
+        "ratchet": "3-80",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "BXA-03-01",
+      "series": "BX",
+      "nameZh": "美國隊長 4-70GB",
+      "nameJa": "キャプテン・アメリカ4-70GB",
+      "img": "./beyblade-img/blades-db/Capt.webp",
+      "parts": {
+        "blade": "美國隊長 (CaptainAmerica)",
+        "ratchet": "4-70",
+        "bit": "GB (Gear Ball)"
+      }
+    },
+    {
+      "code": "BXA-03-02",
+      "series": "BX",
+      "nameZh": "紅浩克 1-80R",
+      "nameJa": "レッドハルク1-80R",
+      "img": "./beyblade-img/blades-db/Capt.webp",
+      "parts": {
+        "blade": "紅浩克 (RedHulk)",
+        "ratchet": "1-80",
+        "bit": "R (Rush)"
+      }
+    },
+    {
+      "code": "BXA-04-01",
+      "series": "BX",
+      "nameZh": "終極蜘蛛人 1-60GN",
+      "nameJa": "マイルズ・モラレス1-60GN",
+      "img": "./beyblade-img/blades-db/Mile.webp",
+      "parts": {
+        "blade": "終極蜘蛛人 (MilesMorales)",
+        "ratchet": "1-60",
+        "bit": "GN (Gear Needle)"
+      }
+    },
+    {
+      "code": "BXA-04-02",
+      "series": "BX",
+      "nameZh": "綠惡魔 9-80HT",
+      "nameJa": "グリーンゴブリン9-80HT",
+      "img": "./beyblade-img/blades-db/Mile.webp",
+      "parts": {
+        "blade": "綠惡魔 (GreenGoblin)",
+        "ratchet": "9-80",
+        "bit": "HT (High Taper)"
+      }
+    },
+    {
+      "code": "BXG-33-01",
+      "series": "BX",
+      "nameZh": "路克天行者 4-80B",
+      "nameJa": "ルーク・スカイウォーカー4-80B",
+      "img": "./beyblade-img/blades-db/Luke.webp",
+      "parts": {
+        "blade": "路克天行者 (LukeSkywalker)",
+        "ratchet": "4-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BXG-33-02",
+      "series": "BX",
+      "nameZh": "達斯維達 4-60P",
+      "nameJa": "ダース・ベイダー4-60P",
+      "img": "./beyblade-img/blades-db/Luke.webp",
+      "parts": {
+        "blade": "達斯維達 (DarthVader)",
+        "ratchet": "4-60",
+        "bit": "P (Point)"
+      }
+    },
+    {
+      "code": "BXG-34-01",
+      "series": "BX",
+      "nameZh": "曼達洛人 3-60F",
+      "nameJa": "マンダロリアン3-60F",
+      "img": "./beyblade-img/blades-db/Mand.webp",
+      "parts": {
+        "blade": "曼達洛人 (TheMandalorian)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BXG-34-02",
+      "series": "BX",
+      "nameZh": "星區長吉迪恩 3-80N",
+      "nameJa": "モフ・ギデオン3-80N",
+      "img": "./beyblade-img/blades-db/Mand.webp",
+      "parts": {
+        "blade": "星區長吉迪恩 (MoffGideon)",
+        "ratchet": "3-80",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "BXA-05-01",
+      "series": "BX",
+      "nameZh": "歐比王肯諾比 4-60P",
+      "nameJa": "オビ＝ワン・ケノービ4-60P",
+      "img": "./beyblade-img/blades-db/Obiw.webp",
+      "parts": {
+        "blade": "歐比王肯諾比 (Obi-WanKenobi)",
+        "ratchet": "4-60",
+        "bit": "P (Point)"
+      }
+    },
+    {
+      "code": "BXA-05-02",
+      "series": "BX",
+      "nameZh": "葛里維斯將軍 3-80HN",
+      "nameJa": "グリーヴァス将軍3-80HN",
+      "img": "./beyblade-img/blades-db/Obiw.webp",
+      "parts": {
+        "blade": "葛里維斯將軍 (GeneralGrievous)",
+        "ratchet": "3-80",
+        "bit": "HN (High Needle)"
+      }
+    },
+    {
+      "code": "BXA-06-01",
+      "series": "BX",
+      "nameZh": "丘巴卡 4-80LF",
+      "nameJa": "チューバッカ4-80LF",
+      "img": "./beyblade-img/blades-db/Chew.webp",
+      "parts": {
+        "blade": "丘巴卡 (Chewbacca)",
+        "ratchet": "4-80",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "BXA-06-02",
+      "series": "BX",
+      "nameZh": "風暴兵 5-70B",
+      "nameJa": "ストームトルーパー5-70B",
+      "img": "./beyblade-img/blades-db/Chew.webp",
+      "parts": {
+        "blade": "風暴兵 (Stormtrooper)",
+        "ratchet": "5-70",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BXG-36-01",
+      "series": "BX",
+      "nameZh": "柯博文 4-60P",
+      "nameJa": "オプティマスプライム4-60P",
+      "img": "./beyblade-img/blades-db/Opme.webp",
+      "parts": {
+        "blade": "柯博文 (OptimusPrime)",
+        "ratchet": "4-60",
+        "bit": "P (Point)"
+      }
+    },
+    {
+      "code": "BXG-36-02",
+      "series": "BX",
+      "nameZh": "密卡登 4-80B",
+      "nameJa": "メガトロン4-80B",
+      "img": "./beyblade-img/blades-db/Opme.webp",
+      "parts": {
+        "blade": "密卡登 (Megatron)",
+        "ratchet": "4-80",
+        "bit": "B (Ball)"
+      }
+    },
+    {
+      "code": "BXG-37-01",
+      "series": "BX",
+      "nameZh": "金剛王 3-60F",
+      "nameJa": "オプティマスプライマル3-60F",
+      "img": "./beyblade-img/blades-db/Opal.webp",
+      "parts": {
+        "blade": "金剛王 (OptimusPrimal)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BXG-37-02",
+      "series": "BX",
+      "nameZh": "天王星 3-80N",
+      "nameJa": "スタースクリーム3-80N",
+      "img": "./beyblade-img/blades-db/Opal.webp",
+      "parts": {
+        "blade": "天王星 (Starscream)",
+        "ratchet": "3-80",
+        "bit": "N (Needle)"
+      }
+    },
+    {
+      "code": "BXG-40-01",
+      "series": "BX",
+      "nameZh": "暴龍 1-80GB",
+      "nameJa": "暴龍 1-80GB",
+      "img": "./beyblade-img/combos/BXG40.webp",
+      "parts": {
+        "blade": "暴龍 (T-Rex)",
+        "ratchet": "1-80",
+        "bit": "GB (Gear Ball)"
+      }
+    },
+    {
+      "code": "BXG-40-02",
+      "series": "BX",
+      "nameZh": "滄龍 9-60U",
+      "nameJa": "滄龍 9-60U",
+      "img": "./beyblade-img/combos/BXG40.webp",
+      "parts": {
+        "blade": "滄龍 (Mosasaurus)",
+        "ratchet": "9-60",
+        "bit": "U (Unite)"
+      }
+    },
+    {
+      "code": "BXG-41-01",
+      "series": "BX",
+      "nameZh": "棘龍 3-85A",
+      "nameJa": "棘龍 3-85A",
+      "img": "./beyblade-img/combos/BXG41.webp",
+      "parts": {
+        "blade": "棘龍 (Spinosaurus)",
+        "ratchet": "3-85",
+        "bit": "A (Accel)"
+      }
+    },
+    {
+      "code": "BXG-41-02",
+      "series": "BX",
+      "nameZh": "風神翼龍 4-55D",
+      "nameJa": "風神翼龍 4-55D",
+      "img": "./beyblade-img/combos/BXG41.webp",
+      "parts": {
+        "blade": "風神翼龍 (Quetzalcoatlus)",
+        "ratchet": "4-55",
+        "bit": "D (Dot)"
+      }
+    },
+    {
+      "code": "BXG-01",
+      "series": "BX",
+      "nameZh": "烈焰飛鳳S 3-80T",
+      "nameJa": "BX-00 ドランザースパイラル3-80T",
+      "nameEn": "Dranzer Spiral 3-80T",
+      "img": "./beyblade-img/blades-db/DrSp.webp",
+      "parts": {
+        "blade": "烈焰飛鳳S (DranzerSpiral)",
+        "ratchet": "3-80",
+        "bit": "T (Taper)"
+      }
+    },
+    {
+      "code": "BXG-04",
+      "series": "BX",
+      "nameZh": "銀牙烈虎S 4-80P",
+      "nameJa": "BX-00 ドライガースラッシュ4-80P",
+      "nameEn": "Driger Slash 4-80P",
+      "img": "./beyblade-img/blades-db/DrSl.webp",
+      "parts": {
+        "blade": "銀牙烈虎S (DrigerSlash)",
+        "ratchet": "4-80",
+        "bit": "P (Point)"
+      }
+    },
+    {
+      "code": "BXG-11",
+      "series": "BX",
+      "nameZh": "堅甲戰龜S 7-60D",
+      "nameJa": "BX-00 ドラシエルシールド7-60D",
+      "nameEn": "Draciel Shield 7-60D",
+      "img": "./beyblade-img/blades-db/DrSh.webp",
+      "parts": {
+        "blade": "堅甲戰龜S (DracielShield)",
+        "ratchet": "7-60",
+        "bit": "D (Dot)"
+      }
+    },
+    {
+      "code": "BXG-13",
+      "series": "BX",
+      "nameZh": "BXG-13 神力聖劍 3-60GF",
+      "nameJa": "BXG-13 ゼノエクスカリバー3-60GF",
+      "nameEn": "Xeno Excalibur 3-60GF",
+      "img": "./beyblade-img/combos/BXG13.webp",
+      "parts": {
+        "blade": "神力聖劍 (XenoXcalibur)",
+        "ratchet": "3-60",
+        "bit": "GF (Gear Flat)"
+      }
+    },
+    {
+      "code": "BXG-06",
+      "series": "BX",
+      "nameZh": "BXG-06 鮫鯊鋒鰭 5-60GF 藍色金屬塗裝",
+      "nameJa": "BXG-06 シャークエッジ5-60GF メタルコート:ブルー",
+      "nameEn": "Shark Edge 5-60GF Metal Coat Blue",
+      "img": "./beyblade-img/combos/BXG06.webp",
+      "parts": {
+        "blade": "鯊魚之刃 (SharkEdge)",
+        "ratchet": "5-60",
+        "bit": "GF (Gear Flat)"
+      }
+    },
+    {
+      "code": "BXG-20",
+      "series": "BX",
+      "nameZh": "BXG-20 巨岩雄獅 6-80GN",
+      "nameJa": "BXG-20 ロックレオーネ6-80GN",
+      "nameEn": "Rock Leone 6-80GN",
+      "img": "./beyblade-img/combos/BXG20.webp",
+      "parts": {
+        "blade": "巨岩雄獅 (RockLeone)",
+        "ratchet": "6-80",
+        "bit": "GN (Gear Needle)"
+      }
+    },
+    {
+      "code": "BXG-07-01",
+      "series": "BX",
+      "nameZh": "雷霆天龍 1-60F（上撃型）",
+      "nameJa": "ライトニングエルドラゴ1-60F（アッパー型）",
+      "nameEn": "Lightning L-Drago 1-60F (Upper)",
+      "img": "./beyblade-img/combos/BXG-07/variants/01-v2.webp",
+      "parts": {
+        "blade": "雷霆天龍",
+        "ratchet": "1-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BXG-07-02",
+      "series": "BX",
+      "nameZh": "雷霆天龍 1-60F（連打型）",
+      "nameJa": "ライトニングエルドラゴ1-60F（連打型）",
+      "nameEn": "Lightning L-Drago 1-60F (Rapid)",
+      "img": "./beyblade-img/combos/BXG-07/variants/02-v2.webp",
+      "parts": {
+        "blade": "雷霆天龍",
+        "ratchet": "1-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BXG-22",
+      "series": "BX",
+      "nameZh": "BXG-22 暴風龍騎士 4-60RA",
+      "nameJa": "BX-00 ブースター ドラグーンストーム4-60RA",
+      "nameEn": "Dragoon Storm 4-60RA",
+      "img": "./beyblade-img/combos/BXG22-top.webp",
+      "parts": {
+        "blade": "暴風龍騎士 (DragoonStorm)",
+        "ratchet": "4-60",
+        "bit": "RA (Rubber Accel)"
+      }
+    },
+    {
+      "code": "BXG-00-01",
+      "series": "BX",
+      "nameZh": "暴風龍騎士 4-60RA",
+      "nameJa": "ドラグーンストーム4-60RA",
+      "img": "./beyblade-img/blades-db/DgSt.webp",
+      "parts": {
+        "blade": "暴風龍騎士 (DragoonStorm)",
+        "ratchet": "4-60",
+        "bit": "RA (Rubber Accel)"
+      }
+    },
+    {
+      "code": "BXG-00-02",
+      "series": "BX",
+      "nameZh": "暴風天馬 3-70RA",
+      "nameJa": "ストームペガシス3-70RA",
+      "img": "./beyblade-img/blades-db/StPg.webp",
+      "parts": {
+        "blade": "暴風天馬 (StormPegasis)",
+        "ratchet": "3-70",
+        "bit": "RA (Rubber Accel)"
+      }
+    },
+    {
+      "code": "BXG-00-03",
+      "series": "BX",
+      "nameZh": "勝利戰神 2-60RA",
+      "nameJa": "ビクトリーヴァルキリー2-60RA",
+      "img": "./beyblade-img/blades-db/V2.webp",
+      "parts": {
+        "blade": "勝利戰神 (VictoryValkyrie)",
+        "ratchet": "2-60",
+        "bit": "RA (Rubber Accel)"
+      }
+    },
+    {
+      "code": "BXG-00-04",
+      "series": "BX",
+      "nameZh": "蒼龍神劍 3-60F 全息貼紙版",
+      "nameJa": "ドランソード3-60F ホロステッカーVer.",
+      "img": "./beyblade-img/blades-db/DrSw.webp",
+      "parts": {
+        "blade": "蒼龍劍 (DranSword)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BXG-21",
+      "series": "BX",
+      "nameZh": "BXG-21 暴風巨神 2-70M",
+      "nameJa": "BXG-21 スターター ストームスプリガン2-70M",
+      "nameEn": "Storm Spriggan 2-70M Starter",
+      "img": "./beyblade-img/combos/BXG21-top.webp",
+      "parts": {
+        "blade": "暴風巨神 (StormSpriggan)",
+        "ratchet": "2-70",
+        "bit": "M (Merge)"
+      }
+    },
+    {
+      "code": "UX-00-orochi",
+      "series": "UX",
+      "nameZh": "大蛇星叢 6-60LF",
+      "nameJa": "オロチクラスタ6-60LF",
+      "nameEn": "Orochi Cluster 6-60LF",
+      "img": "./beyblade-img/blades-db/OrCl.webp",
+      "parts": {
+        "blade": "大蛇星叢 (OrochiCluster)",
+        "ratchet": "6-60",
+        "bit": "LF (Low Flat)"
+      }
+    },
+    {
+      "code": "UX-00-wyvern-hover",
+      "series": "UX",
+      "nameZh": "飛龍颶風 2-80GN",
+      "nameJa": "ワイバーンホバー2-80GN",
+      "nameEn": "Wyvern Hover 2-80GN",
+      "img": "./beyblade-img/combos/UX00-wyvern-hover.webp",
+      "parts": {
+        "blade": "飛龍颶風 (WyvernHover)",
+        "ratchet": "2-80",
+        "bit": "GN (Gear Needle)"
+      }
+    },
+    {
+      "code": "BX-00-bxg32",
+      "series": "BX",
+      "nameZh": "猛獁獠牙（長毛象） 2-80E",
+      "nameJa": "マンモスタスク2-80E メタルコート:ブラック",
+      "nameEn": "Mammoth Tusk 2-80E (Metal Coat: Black)",
+      "img": "./beyblade-img/blades-db/MmTs.webp",
+      "parts": {
+        "blade": "猛獁獠牙 (MammothTusk)",
+        "ratchet": "2-80",
+        "bit": "E (Elevate)"
+      }
+    },
+    {
+      "code": "BX-00-croco",
+      "series": "BX",
+      "nameZh": "巨鱷碾碎（綠鱷魚） 2-60Q",
+      "nameJa": "クロコクランチ2-60Q",
+      "nameEn": "Croc Crunch 2-60Q",
+      "img": "./beyblade-img/blades-db/CrCr.webp",
+      "parts": {
+        "blade": "巨鱷碾碎 (CrocoCrunch)",
+        "ratchet": "2-60",
+        "bit": "Q (Quake)"
+      }
+    },
+    {
+      "code": "CX-00-valkyrievolt",
+      "series": "CX",
+      "nameZh": "戰神伏特 4-70V",
+      "nameJa": "ワルキューレボルトS4-70V メタルコート:ゴールド",
+      "nameEn": "Valkyrie Volt S4-70V (Metal Coat: Gold)",
+      "img": "./beyblade-img/combos/CX00-valkyrievolt.webp",
+      "parts": {
+        "lockChip": "戰神 (Valkyrie)",
+        "mainBlade": "伏特 (Volt)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "4-70",
+        "bit": "V (Vortex)"
+      }
+    },
+    {
+      "code": "CX-00-bxg65",
+      "series": "CX",
+      "nameZh": "戰神伏特 S4-70V 槍鐵灰版",
+      "nameJa": "CX-00 ワルキューレボルトS4-70V ガンメタVer.",
+      "nameEn": "Valkyrie Volt S4-70V Gunmetal Ver.",
+      "img": "./beyblade-img/combos/BXG65-top.webp",
+      "parts": {
+        "lockChip": "戰神 (Valkyrie)",
+        "mainBlade": "伏特 (Volt)",
+        "overBlade": "",
+        "assistBlade": "S (Slash)",
+        "ratchet": "4-70",
+        "bit": "V (Vortex)"
+      }
+    },
+    {
+      "code": "CX-00-kidhunt",
+      "series": "CX",
+      "nameZh": "基德狩獵 K4-70TK 金屬塗裝:白",
+      "nameJa": "キッドハント K4-70TK メタルコート:ホワイト",
+      "nameEn": "Kid Hunt K4-70TK Metal Coat: White",
+      "img": "./beyblade-img/combos/KIDHUNT-top.webp",
+      "parts": {
+        "lockChip": "基德 (Kid)",
+        "mainBlade": "狩獵 (Hunt)",
+        "overBlade": "",
+        "assistBlade": "K (Knuckle)",
+        "ratchet": "4-70",
+        "bit": "TK (Taper Kick)"
+      }
+    },
+    {
+      "code": "UX-00-bison-db",
+      "series": "UX",
+      "nameZh": "野牛豪勇 DB",
+      "nameJa": "UX-00 ブースター バイソンバローDB",
+      "nameEn": "Bison Burrow DB (DMM Kuji Original Color)",
+      "img": "./beyblade-img/combos/UX00-bison-db-v2.webp",
+      "parts": {
+        "blade": "野牛豪勇 (BisonBurrow)",
+        "ratchet": "3-60",
+        "bit": "DB (Disc Ball)"
+      }
+    },
+    {
+      "code": "UX-00-bison-db-white",
+      "series": "UX",
+      "nameZh": "野牛豪勇 DB 金屬塗裝:白",
+      "nameJa": "UX-00 ブースター バイソンバローDB メタルコート:ホワイト",
+      "nameEn": "Bison Burrow DB Metal Coat: White",
+      "img": "./beyblade-img/combos/UX00-bison-db-white-v2.webp",
+      "parts": {
+        "blade": "野牛豪勇 (BisonBurrow)",
+        "ratchet": "3-60",
+        "bit": "DB (Disc Ball)"
+      }
+    },
+    {
+      "code": "CX-00-assist-j-corocoro",
+      "series": "CX",
+      "nameZh": "輔助戰刃 J（Jaggy）CoroCoro 限定色",
+      "nameJa": "合体コロコロ ふろく アシストブレードJ（ジャギー）コロコロ限定カラー",
+      "nameEn": "Assist Blade J (Jaggy) CoroCoro Limited Color",
+      "img": "./beyblade-img/combos/CX-00-assist-j-corocoro_977.webp",
+      "parts": {
+        "lockChip": "腕龍 (Brachio)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "J (Jaggy)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    }
+  ],
+  "parts": {
+    "blades": [
+      "蒼龍劍 (DranSword)",
+      "紅蓮鐮刀 (HellsScythe)",
+      "魔導之箭 (WizardArrow)",
+      "騎士之盾 (KnightShield)",
+      "鯊魚之刃 (SharkEdge)",
+      "雄獅之爪 (LeonClaw)",
+      "毒蛇之尾 (ViperTail)",
+      "犀牛角 (RhinoHorn)",
+      "蒼龍短劍 (DranDagger)",
+      "紅蓮鐵鍊 (HellsChain)",
+      "鳳凰之翼 (PhoenixWing)",
+      "飛龍之風 (WyvernGale)",
+      "獨角獸之刺 (UnicornSting)",
+      "獅身人面 (SphinxCowl)",
+      "暴龍咆哮 (TyrannoBeat)",
+      "鈷藍飛龍 (CobaltDragoon)",
+      "黑殼 (BlackShell)",
+      "蒼龍爆裂 (DranBuster)",
+      "紅蓮鐵鎚 (HellsHammer)",
+      "魔導神杖 (WizardRod)",
+      "雄獅冠冕 (LeonCrest)",
+      "鳳凰舵輪 (PhoenixRudder)",
+      "銀狼 (SilverWolf)",
+      "武士軍刀 (SamuraiSaber)",
+      "騎士長槍 (KnightMail)",
+      "衝擊飛龍 (ImpactDrake)",
+      "幽靈圓環 (GhostCircle)",
+      "魔像岩石 (GolemRock)",
+      "輝耀龍騎士 (LusterDragoon)",
+      "騎士重盾 2.0 (KnightShield2.0)",
+      "魔導幻箭 2.0 (WizardArrow2.0)",
+      "榮耀武神 (GloryValkyrie)",
+      "惡魔幽冥 (HellsNether)",
+      "消逝路西法 (VanishLucifer)",
+      "荷魯斯碎擊 (HorusShatter)",
+      "天國日輪 (Heaven'sRing)",
+      "暴風天馬 (StormPegasis)",
+      "凱旋巨神 (Siegsuperion)",
+      "惡魔紅鐮 2.0 (HellsScythe2.0)",
+      "蒼龍突擊 (DranStrike)",
+      "子彈獅鷲 (BulletGriffon)",
+      "野牛豪勇 (BisonBurrow)",
+      "大蛇星叢 (OrochiCluster)",
+      "古屍詛咒 (MummyCurse)",
+      "隕星龍騎士 (MeteorDragoon)",
+      "時鐘幻象 (ClockMirage)",
+      "武士魂斬 (SamuraiCalibur)",
+      "鮫鯊狂鱗 (SharkScale)",
+      "三角強襲 (TriceraPress)",
+      "天蠍長矛 (ScorpioSpear)",
+      "護城龍神 (ShelterDrake)",
+      "赫燃天鳳 (CrimsonGaruda)",
+      "巨鯨怒濤 (WhaleWave)",
+      "空力天馬 (AeroPegasus)",
+      "皓戰猛虎 (WeissTiger)",
+      "忍者闇影 (ShinobiShadow)",
+      "鳳凰翔羽 (PhoenixFeather)",
+      "蒼龍神劍 2.0 (DranSword2.0)",
+      "騎士長槍 (KnightLance)",
+      "蒼穹龍神 (CobaltDrake)",
+      "忍者刺刀 (ShinobiKnife)",
+      "武士鋼刃 (SamuraiSteel)",
+      "翼龍神翼 (PteraSwing)",
+      "猛獁獠牙 (MammothTusk)",
+      "悍熊猛爪 (BearScratch)",
+      "巨鱷碾碎 (CrocoCrunch)",
+      "暴龍咆哮 (TyrannoRoar)",
+      "三角龍刺 (TriceraSpiky)",
+      "戰羊阻截 (GoatTackle)",
+      "鮫鯊撕裂 (SharkGill)",
+      "飛龍颶風 (WyvernHover)",
+      "烈焰飛鳳S (DranzerSpiral)",
+      "銀牙烈虎S (DrigerSlash)",
+      "堅甲戰龜S (DracielShield)",
+      "暴風巨神 (StormSpriggan)",
+      "神力聖劍 (XenoXcalibur)",
+      "巨岩雄獅 (RockLeone)",
+      "暴風龍騎士 (DragoonStorm)",
+      "勝利戰神 (VictoryValkyrie)",
+      "雷霆天龍（上撃型） (LightningL-Drago(Upper))",
+      "雷霆天龍（連打型） (LightningL-Drago(Rapid))",
+      "鋼鐵人 (Ironman)",
+      "薩諾斯 (Thanos)",
+      "蜘蛛人 (Spiderman)",
+      "猛毒 (Venom)",
+      "美國隊長 (CaptainAmerica)",
+      "紅浩克 (RedHulk)",
+      "終極蜘蛛人 (MilesMorales)",
+      "綠惡魔 (GreenGoblin)",
+      "路克天行者 (LukeSkywalker)",
+      "達斯維達 (DarthVader)",
+      "曼達洛人 (TheMandalorian)",
+      "星區長吉迪恩 (MoffGideon)",
+      "歐比王肯諾比 (Obi-WanKenobi)",
+      "葛里維斯將軍 (GeneralGrievous)",
+      "丘巴卡 (Chewbacca)",
+      "風暴兵 (Stormtrooper)",
+      "古古 (Grogu)",
+      "柯博文 (OptimusPrime)",
+      "密卡登 (Megatron)",
+      "金剛王 (OptimusPrimal)",
+      "天王星 (Starscream)",
+      "大黃蜂 (Bumblebee)",
+      "震盪波 (Shockwave)",
+      "暴龍 (T-Rex)",
+      "滄龍 (Mosasaurus)",
+      "棘龍 (Spinosaurus)",
+      "風神翼龍 (Quetzalcoatlus)"
+    ],
+    "lockChips": [
+      "蒼龍 (Dran)",
+      "魔導 (Wizard)",
+      "珀爾修斯 (Perseus)",
+      "紅蓮 (Hells)",
+      "妖狐 (Fox)",
+      "天馬 (Pegasus)",
+      "冥犬 (Cerberus)",
+      "腕龍 (Brachio)",
+      "鱷魚 (Croco)",
+      "獨角 (Unicorn)",
+      "邪神 (Ragna)",
+      "騎士 (Knight)",
+      "龍王 (Bahamut)",
+      "鳳凰 (Phoenix)",
+      "帝王 (Emperor)",
+      "EVA 初號機 (EVAUnit-01)",
+      "EVA 零號機 (EVAUnit-00)",
+      "EVA 2 號機 (EVAUnit-02)",
+      "迪卡 (Tiga)",
+      "銀狼 (Wolf)",
+      "焰神 (Sol)",
+      "戰神 (Valkyrie)",
+      "基德 (Kid)",
+      "巨鯨 (Whale)",
+      "雄獅 (Leon)",
+      "戰犀 (Rhino)"
+    ],
+    "mainBlades": [
+      "勇氣 (Brave)",
+      "弧光 (Arc)",
+      "暗影 (Dark)",
+      "死神 (Reaper)",
+      "筆觸 (Brush)",
+      "爆裂 (Blast)",
+      "烈焰 (Flame)",
+      "閃焰 (Flare)",
+      "威能 (Might)",
+      "狩獵 (Hunt)",
+      "滅世 (Eclipse)",
+      "伏特 (Volt)",
+      "獠牙 (Fang)",
+      "極變 (Delta)",
+      "裂甲 (Tread)",
+      "狂怒 (Rage)",
+      "堡壘 (Fortress)",
+      "鞭打 (Whip)",
+      "閃擊 (Blitz)",
+      "武力 (Force)"
+    ],
+    "overBlades": [
+      "無 (標準 CX)",
+      "極限超越 (Over-X)",
+      "重裝超越 (Over-Heavy)",
+      "斬擊超越 (Over-Slash)",
+      "P P巔峰 (Peak)",
+      "T T堅韌 (Tough)",
+      "B B破裂 (Break)",
+      "G G守護 (Guard)",
+      "O O (O)",
+      "F F流速 (Flow)",
+      "W W加重 (Weight)"
+    ],
+    "assistBlades": [
+      "S (Slash)",
+      "R (Round)",
+      "B (Bumper)",
+      "T (Turn)",
+      "J (Jaggy)",
+      "A (Assault)",
+      "W (Wheel)",
+      "O (Odd)",
+      "Q (Quell)",
+      "K (Knuckle)",
+      "V (Vertical)",
+      "E (Erase)",
+      "H (Heavy)",
+      "F (Free)",
+      "D (Dual)",
+      "M (Massive)",
+      "C (Charge)",
+      "Z (Zillion)",
+      "G (G)"
+    ],
+    "ratchets": [
+      "0-60",
+      "0-70",
+      "0-80",
+      "1-50",
+      "1-60",
+      "1-70",
+      "1-80",
+      "2-60",
+      "2-70",
+      "2-80",
+      "3-60",
+      "3-70",
+      "3-80",
+      "3-85",
+      "4-50",
+      "4-55",
+      "4-60",
+      "4-70",
+      "4-80",
+      "5-50",
+      "5-60",
+      "5-70",
+      "5-80",
+      "6-60",
+      "6-70",
+      "6-80",
+      "7-55",
+      "7-60",
+      "7-70",
+      "7-80",
+      "8-70",
+      "8-80",
+      "9-60",
+      "9-65",
+      "9-70",
+      "9-80",
+      "M-65",
+      "M-85"
+    ],
+    "bits": [
+      "F (Flat)",
+      "T (Taper)",
+      "B (Ball)",
+      "N (Needle)",
+      "LF (Low Flat)",
+      "P (Point)",
+      "O (Orb)",
+      "S (Spike)",
+      "R (Rush)",
+      "HT (High Taper)",
+      "GF (Gear Flat)",
+      "GB (Gear Ball)",
+      "GP (Gear Point)",
+      "GN (Gear Needle)",
+      "Q (Quake)",
+      "C (Cyclone)",
+      "D (Dot)",
+      "A (Accel)",
+      "H (Hexa)",
+      "DB (Disc Ball)",
+      "G (Glide)",
+      "FB (Free Ball)",
+      "L (Level)",
+      "BS (Bound Spike)",
+      "LR (Low Rush)",
+      "UN (Under Needle)",
+      "E (Elevate)",
+      "V (Vortex)",
+      "LO (Low Orb)",
+      "W (Wedge)",
+      "K (Kick)",
+      "GR (Gear Rush)",
+      "WB (Wall Ball)",
+      "LC (Low Cyclone)",
+      "DS (Disk Spike)",
+      "FF (Free Flat)",
+      "GU (Glide Unite)",
+      "HN (High Needle)",
+      "I (Ignition)",
+      "J (Jolt)",
+      "LP (Low Point)",
+      "MO (Metal Orb)",
+      "M (Merge)",
+      "MN (Metal Needle)",
+      "MT (Metal Taper)",
+      "Nr (Narrow)",
+      "Op (Operate)",
+      "RA (Rubber Accel)",
+      "TK (Taper Kick)",
+      "TP (Taper Point)",
+      "Tr (Turbo)",
+      "U (Unite)",
+      "UF (Under Flat)",
+      "WW (Wall Wedge)",
+      "Y (Yielding)",
+      "Z (Zap)"
+    ]
+  },
+  "partImages": {
+    "blade": {
+      "蒼龍劍 (DranSword)": "./beyblade-img/blades-db/DrSw.webp",
+      "紅蓮鐮刀 (HellsScythe)": "./beyblade-img/blades-db/HlSc.webp",
+      "魔導之箭 (WizardArrow)": "./beyblade-img/blades-db/WzAr.webp",
+      "騎士之盾 (KnightShield)": "./beyblade-img/blades-db/KnSh.webp",
+      "鯊魚之刃 (SharkEdge)": "./beyblade-img/blades-db/ShEd.webp",
+      "雄獅之爪 (LeonClaw)": "./beyblade-img/blades-db/LnCl.webp",
+      "毒蛇之尾 (ViperTail)": "./beyblade-img/blades-db/VpTl.webp",
+      "犀牛角 (RhinoHorn)": "./beyblade-img/blades-db/RhHr.webp",
+      "蒼龍短劍 (DranDagger)": "./beyblade-img/blades-db/DrDg.webp",
+      "紅蓮鐵鍊 (HellsChain)": "./beyblade-img/blades-db/HlCh.webp",
+      "鳳凰之翼 (PhoenixWing)": "./beyblade-img/blades-db/PhWn.webp",
+      "飛龍之風 (WyvernGale)": "./beyblade-img/blades-db/WyGl.webp",
+      "獨角獸之刺 (UnicornSting)": "./beyblade-img/blades-db/UnSt.webp",
+      "獅身人面 (SphinxCowl)": "./beyblade-img/blades-db/SpCw.webp",
+      "暴龍咆哮 (TyrannoBeat)": "./beyblade-img/blades-db/TyBt.webp",
+      "鈷藍飛龍 (CobaltDragoon)": "./beyblade-img/blades-db/CbDg.webp",
+      "黑殼 (BlackShell)": "./beyblade-img/blades-db/BlSh.webp",
+      "蒼龍爆裂 (DranBuster)": "./beyblade-img/blades-db/DrBs.webp",
+      "紅蓮鐵鎚 (HellsHammer)": "./beyblade-img/blades-db/HlHm.webp",
+      "魔導神杖 (WizardRod)": "./beyblade-img/blades-db/WzRd.webp",
+      "雄獅冠冕 (LeonCrest)": "./beyblade-img/blades-db/LnCr.webp",
+      "鳳凰舵輪 (PhoenixRudder)": "./beyblade-img/blades-db/PhRd.webp",
+      "銀狼 (SilverWolf)": "./beyblade-img/blades-db/SlWl.webp",
+      "武士軍刀 (SamuraiSaber)": "./beyblade-img/blades-db/SmSb.webp",
+      "騎士長槍 (KnightMail)": "./beyblade-img/blades-db/KnMl.webp",
+      "衝擊飛龍 (ImpactDrake)": "./beyblade-img/blades-db/ImDr.webp",
+      "幽靈圓環 (GhostCircle)": "./beyblade-img/blades-db/GhCr.webp",
+      "魔像岩石 (GolemRock)": "./beyblade-img/blades-db/GlRc.webp",
+      "輝耀龍騎士 (LusterDragoon)": "./beyblade-img/blades-db/LuDr.webp",
+      "輝耀龍騎士": "./beyblade-img/blades-db/LuDr.webp",
+      "騎士重盾 2.0 (KnightShield2.0)": "./beyblade-img/blades-db/KnSh2.webp",
+      "騎士重盾 2.0": "./beyblade-img/blades-db/KnSh2.webp",
+      "魔導幻箭 2.0 (WizardArrow2.0)": "./beyblade-img/blades-db/WzAr2.webp",
+      "魔導幻箭 2.0": "./beyblade-img/blades-db/WzAr2.webp",
+      "榮耀武神 (GloryValkyrie)": "./beyblade-img/blades-db/GlVl.webp",
+      "榮耀武神": "./beyblade-img/blades-db/GlVl.webp",
+      "惡魔幽冥 (HellsNether)": "./beyblade-img/blades-db/HlNt_official.webp",
+      "惡魔幽冥": "./beyblade-img/blades-db/HlNt_official.webp",
+      "消逝路西法 (VanishLucifer)": "./beyblade-img/blades-db/VnLc-v2.webp",
+      "消逝路西法": "./beyblade-img/blades-db/VnLc-v2.webp",
+      "荷魯斯碎擊 (HorusShatter)": "./beyblade-img/blades-db/HrSh.webp",
+      "荷魯斯碎擊": "./beyblade-img/blades-db/HrSh.webp",
+      "天國日輪 (Heaven'sRing)": "./beyblade-img/blades-db/HvRg.webp",
+      "天國日輪": "./beyblade-img/blades-db/HvRg.webp",
+      "暴風天馬 (StormPegasis)": "./beyblade-img/blades-db/StPg.webp",
+      "暴風天馬": "./beyblade-img/blades-db/StPg.webp",
+      "凱旋巨神 (Siegsuperion)": "./beyblade-img/blades-db/SgSp-v2.webp",
+      "凱旋巨神": "./beyblade-img/blades-db/SgSp-v2.webp",
+      "惡魔紅鐮 2.0 (HellsScythe2.0)": "./beyblade-img/blades-db/HlSc2-v2.webp",
+      "惡魔紅鐮 2.0": "./beyblade-img/blades-db/HlSc2-v2.webp",
+      "蒼龍突擊 (DranStrike)": "./beyblade-img/blades-db/DrSt.webp",
+      "蒼龍突擊": "./beyblade-img/blades-db/DrSt.webp",
+      "子彈獅鷲 (BulletGriffon)": "./beyblade-img/blades-db/BlGr.webp",
+      "子彈獅鷲": "./beyblade-img/blades-db/BlGr.webp",
+      "野牛豪勇 (BisonBurrow)": "./beyblade-img/blades-db/BsBr-v2.webp",
+      "野牛豪勇": "./beyblade-img/blades-db/BsBr-v2.webp",
+      "大蛇星叢 (OrochiCluster)": "./beyblade-img/blades-db/OrCl.webp",
+      "大蛇星叢": "./beyblade-img/blades-db/OrCl.webp",
+      "古屍詛咒 (MummyCurse)": "./beyblade-img/blades-db/MmCr.webp",
+      "古屍詛咒": "./beyblade-img/blades-db/MmCr.webp",
+      "隕星龍騎士 (MeteorDragoon)": "./beyblade-img/blades-db/MtDg.webp",
+      "隕星龍騎士": "./beyblade-img/blades-db/MtDg.webp",
+      "時鐘幻象 (ClockMirage)": "./beyblade-img/blades-db/ClMr.webp",
+      "時鐘幻象": "./beyblade-img/blades-db/ClMr.webp",
+      "武士魂斬 (SamuraiCalibur)": "./beyblade-img/blades-db/SmCl.webp",
+      "武士魂斬": "./beyblade-img/blades-db/SmCl.webp",
+      "鮫鯊狂鱗 (SharkScale)": "./beyblade-img/blades-db/ShSc.webp",
+      "鮫鯊狂鱗": "./beyblade-img/blades-db/ShSc.webp",
+      "三角強襲 (TriceraPress)": "./beyblade-img/blades-db/TrPr.webp",
+      "三角強襲": "./beyblade-img/blades-db/TrPr.webp",
+      "天蠍長矛 (ScorpioSpear)": "./beyblade-img/blades-db/ScSp.webp",
+      "天蠍長矛": "./beyblade-img/blades-db/ScSp.webp",
+      "護城龍神 (ShelterDrake)": "./beyblade-img/blades-db/ShDr.webp",
+      "護城龍神": "./beyblade-img/blades-db/ShDr.webp",
+      "魔像奇岩 (GolemRock)": "./beyblade-img/blades-db/GlRc.webp",
+      "魔像奇岩": "./beyblade-img/blades-db/GlRc.webp",
+      "幽靈元魂 (GhostCircle)": "./beyblade-img/blades-db/GhCr.webp",
+      "幽靈元魂": "./beyblade-img/blades-db/GhCr.webp",
+      "衝擊龍神 (ImpactDrake)": "./beyblade-img/blades-db/ImDr.webp",
+      "衝擊龍神": "./beyblade-img/blades-db/ImDr.webp",
+      "騎士圓甲 (KnightMail)": "./beyblade-img/blades-db/KnMl.webp",
+      "騎士圓甲": "./beyblade-img/blades-db/KnMl.webp",
+      "武士星劍 (SamuraiSaber)": "./beyblade-img/blades-db/SmSb.webp",
+      "武士星劍": "./beyblade-img/blades-db/SmSb.webp",
+      "赫燃天鳳 (CrimsonGaruda)": "./beyblade-img/blades-db/CrGr.webp",
+      "赫燃天鳳": "./beyblade-img/blades-db/CrGr.webp",
+      "霜輝銀狼 (SilverWolf)": "./beyblade-img/blades-db/SlWl.webp",
+      "霜輝銀狼": "./beyblade-img/blades-db/SlWl.webp",
+      "巨鯨怒濤 (WhaleWave)": "./beyblade-img/blades-db/WhWv.webp",
+      "巨鯨怒濤": "./beyblade-img/blades-db/WhWv.webp",
+      "空力天馬 (AeroPegasus)": "./beyblade-img/blades-db/ArPg.webp",
+      "空力天馬": "./beyblade-img/blades-db/ArPg.webp",
+      "雄獅巔峰 (LeonCrest)": "./beyblade-img/blades-db/LnCr.webp",
+      "雄獅巔峰": "./beyblade-img/blades-db/LnCr.webp",
+      "鳳凰尾翼 (PhoenixRudder)": "./beyblade-img/blades-db/PhRd.webp",
+      "鳳凰尾翼": "./beyblade-img/blades-db/PhRd.webp",
+      "玄冥戰甲 (BlackShell)": "./beyblade-img/blades-db/BlSh.webp",
+      "玄冥戰甲": "./beyblade-img/blades-db/BlSh.webp",
+      "蒼穹龍騎士 (CobaltDragoon)": "./beyblade-img/blades-db/CbDg.webp",
+      "蒼穹龍騎士": "./beyblade-img/blades-db/CbDg.webp",
+      "皓戰猛虎 (WeissTiger)": "./beyblade-img/blades-db/WsTg.webp",
+      "皓戰猛虎": "./beyblade-img/blades-db/WsTg.webp",
+      "忍者闇影 (ShinobiShadow)": "./beyblade-img/blades-db/ShSh.webp",
+      "忍者闇影": "./beyblade-img/blades-db/ShSh.webp",
+      "暴龍霸擊 (TyrannoBeat)": "./beyblade-img/blades-db/TyBt.webp",
+      "暴龍霸擊": "./beyblade-img/blades-db/TyBt.webp",
+      "魔導神杖": "./beyblade-img/blades-db/WzRd.webp",
+      "惡魔戰鎚 (HellsHammer)": "./beyblade-img/blades-db/HlHm.webp",
+      "惡魔戰鎚": "./beyblade-img/blades-db/HlHm.webp",
+      "蒼龍爆刃 (DranBuster)": "./beyblade-img/blades-db/DrBs.webp",
+      "蒼龍爆刃": "./beyblade-img/blades-db/DrBs.webp",
+      "幻神護甲 (SphinxCowl)": "./beyblade-img/blades-db/SpCw.webp",
+      "幻神護甲": "./beyblade-img/blades-db/SpCw.webp",
+      "獨角刺心 (UnicornSting)": "./beyblade-img/blades-db/UnSt.webp",
+      "獨角刺心": "./beyblade-img/blades-db/UnSt.webp",
+      "飛龍旋翼 (WyvernGale)": "./beyblade-img/blades-db/WyGl.webp",
+      "飛龍旋翼": "./beyblade-img/blades-db/WyGl.webp",
+      "鳳凰飛翼 (PhoenixWing)": "./beyblade-img/blades-db/PhWn.webp",
+      "鳳凰飛翼": "./beyblade-img/blades-db/PhWn.webp",
+      "鳳凰翔羽 (PhoenixFeather)": "./beyblade-img/blades-db/PhFt.webp",
+      "鳳凰翔羽": "./beyblade-img/blades-db/PhFt.webp",
+      "蒼龍利刃 (DranDagger)": "./beyblade-img/blades-db/DrDg.webp",
+      "蒼龍利刃": "./beyblade-img/blades-db/DrDg.webp",
+      "蒼龍神劍 (DranSword)": "./beyblade-img/blades-db/DrSw.webp",
+      "蒼龍神劍": "./beyblade-img/blades-db/DrSw.webp",
+      "蒼龍神劍 2.0 (DranSword2.0)": "./beyblade-img/blades-db/DrSw2.webp",
+      "蒼龍神劍 2.0": "./beyblade-img/blades-db/DrSw2.webp",
+      "惡魔鎖鏈 (HellsChain)": "./beyblade-img/blades-db/HlCh.webp",
+      "惡魔鎖鏈": "./beyblade-img/blades-db/HlCh.webp",
+      "惡魔紅鐮 (HellsScythe)": "./beyblade-img/blades-db/HlSc.webp",
+      "惡魔紅鐮": "./beyblade-img/blades-db/HlSc.webp",
+      "魔導幻箭 (WizardArrow)": "./beyblade-img/blades-db/WzAr.webp",
+      "魔導幻箭": "./beyblade-img/blades-db/WzAr.webp",
+      "騎士重盾 (KnightShield)": "./beyblade-img/blades-db/KnSh.webp",
+      "騎士重盾": "./beyblade-img/blades-db/KnSh.webp",
+      "騎士長槍 (KnightLance)": "./beyblade-img/blades-db/KnLn.webp",
+      "騎士長槍": "./beyblade-img/blades-db/KnLn.webp",
+      "戰犀號角 (RhinoHorn)": "./beyblade-img/blades-db/RhHr.webp",
+      "戰犀號角": "./beyblade-img/blades-db/RhHr.webp",
+      "鮫鯊鋒鰭 (SharkEdge)": "./beyblade-img/blades-db/ShEd.webp",
+      "鮫鯊鋒鰭": "./beyblade-img/blades-db/ShEd.webp",
+      "雄獅獵爪 (LeonClaw)": "./beyblade-img/blades-db/LnCl.webp",
+      "雄獅獵爪": "./beyblade-img/blades-db/LnCl.webp",
+      "王蛇鞭尾 (ViperTail)": "./beyblade-img/blades-db/VpTl.webp",
+      "王蛇鞭尾": "./beyblade-img/blades-db/VpTl.webp",
+      "蒼穹龍神 (CobaltDrake)": "./beyblade-img/blades-db/CbDr.webp",
+      "蒼穹龍神": "./beyblade-img/blades-db/CbDr.webp",
+      "忍者刺刀 (ShinobiKnife)": "./beyblade-img/blades-db/ShKn.webp",
+      "忍者刺刀": "./beyblade-img/blades-db/ShKn.webp",
+      "武士鋼刃 (SamuraiSteel)": "./beyblade-img/blades-db/SmSt.webp",
+      "武士鋼刃": "./beyblade-img/blades-db/SmSt.webp",
+      "翼龍神翼 (PteraSwing)": "./beyblade-img/blades-db/PtSw.webp",
+      "翼龍神翼": "./beyblade-img/blades-db/PtSw.webp",
+      "猛獁獠牙 (MammothTusk)": "./beyblade-img/blades-db/MmTs.webp",
+      "猛獁獠牙": "./beyblade-img/blades-db/MmTs.webp",
+      "悍熊猛爪 (BearScratch)": "./beyblade-img/blades-db/BrSc.webp",
+      "悍熊猛爪": "./beyblade-img/blades-db/BrSc.webp",
+      "巨鱷碾碎 (CrocoCrunch)": "./beyblade-img/blades-db/CrCr.webp",
+      "巨鱷碾碎": "./beyblade-img/blades-db/CrCr.webp",
+      "暴龍咆哮 (TyrannoRoar)": "./beyblade-img/blades-db/TyRr.webp",
+      "暴龍咆哮": "./beyblade-img/blades-db/TyRr.webp",
+      "三角龍刺 (TriceraSpiky)": "./beyblade-img/blades-db/TrSp.webp",
+      "三角龍刺": "./beyblade-img/blades-db/TrSp.webp",
+      "戰羊阻截 (GoatTackle)": "./beyblade-img/blades-db/GtTc.webp",
+      "戰羊阻截": "./beyblade-img/blades-db/GtTc.webp",
+      "鮫鯊撕裂 (SharkGill)": "./beyblade-img/blades-db/ShGl.webp",
+      "鮫鯊撕裂": "./beyblade-img/blades-db/ShGl.webp",
+      "飛龍颶風 (WyvernHover)": "./beyblade-img/blades-db/WyHv.webp",
+      "飛龍颶風": "./beyblade-img/blades-db/WyHv.webp",
+      "烈焰飛鳳S (DranzerSpiral)": "./beyblade-img/blades-db/DrSp.webp",
+      "烈焰飛鳳S": "./beyblade-img/blades-db/DrSp.webp",
+      "銀牙烈虎S (DrigerSlash)": "./beyblade-img/blades-db/DrSl.webp",
+      "銀牙烈虎S": "./beyblade-img/blades-db/DrSl.webp",
+      "堅甲戰龜S (DracielShield)": "./beyblade-img/blades-db/DrSh.webp",
+      "堅甲戰龜S": "./beyblade-img/blades-db/DrSh.webp",
+      "暴風巨神 (StormSpriggan)": "./beyblade-img/blades-db/S2.webp",
+      "暴風巨神": "./beyblade-img/blades-db/S2.webp",
+      "神力聖劍 (XenoXcalibur)": "./beyblade-img/blades-db/XnXc.webp",
+      "神力聖劍": "./beyblade-img/blades-db/XnXc.webp",
+      "巨岩雄獅 (RockLeone)": "./beyblade-img/blades-db/RkLn.webp",
+      "巨岩雄獅": "./beyblade-img/blades-db/RkLn.webp",
+      "暴風龍騎士 (DragoonStorm)": "./beyblade-img/blades-db/DgSt.webp",
+      "暴風龍騎士": "./beyblade-img/blades-db/DgSt.webp",
+      "勝利戰神 (VictoryValkyrie)": "./beyblade-img/blades-db/V2.webp",
+      "勝利戰神": "./beyblade-img/blades-db/V2.webp",
+      "雷霆天龍（上撃型） (LightningL-Drago(Upper))": "./beyblade-img/blades-db/LtLdU.webp",
+      "雷霆天龍（上撃型）": "./beyblade-img/blades-db/LtLdU.webp",
+      "雷霆天龍（連打型） (LightningL-Drago(Rapid))": "./beyblade-img/blades-db/LtLdR.webp",
+      "雷霆天龍（連打型）": "./beyblade-img/blades-db/LtLdR.webp",
+      "鋼鐵人 (Ironman)": "./beyblade-img/blades-db/Iron.webp",
+      "鋼鐵人": "./beyblade-img/blades-db/Iron.webp",
+      "薩諾斯 (Thanos)": "./beyblade-img/blades-db/Than.webp",
+      "薩諾斯": "./beyblade-img/blades-db/Than.webp",
+      "蜘蛛人 (Spiderman)": "./beyblade-img/blades-db/Spid.webp",
+      "蜘蛛人": "./beyblade-img/blades-db/Spid.webp",
+      "猛毒 (Venom)": "./beyblade-img/blades-db/Veno.webp",
+      "猛毒": "./beyblade-img/blades-db/Veno.webp",
+      "美國隊長 (CaptainAmerica)": "./beyblade-img/blades-db/Capt.webp",
+      "美國隊長": "./beyblade-img/blades-db/Capt.webp",
+      "紅浩克 (RedHulk)": "./beyblade-img/blades-db/Redh.webp",
+      "紅浩克": "./beyblade-img/blades-db/Redh.webp",
+      "終極蜘蛛人 (MilesMorales)": "./beyblade-img/blades-db/Mile.webp",
+      "終極蜘蛛人": "./beyblade-img/blades-db/Mile.webp",
+      "綠惡魔 (GreenGoblin)": "./beyblade-img/blades-db/Gree.webp",
+      "綠惡魔": "./beyblade-img/blades-db/Gree.webp",
+      "路克天行者 (LukeSkywalker)": "./beyblade-img/blades-db/Luke.webp",
+      "路克天行者": "./beyblade-img/blades-db/Luke.webp",
+      "達斯維達 (DarthVader)": "./beyblade-img/blades-db/Dart.webp",
+      "達斯維達": "./beyblade-img/blades-db/Dart.webp",
+      "曼達洛人 (TheMandalorian)": "./beyblade-img/blades-db/Mand.webp",
+      "曼達洛人": "./beyblade-img/blades-db/Mand.webp",
+      "星區長吉迪恩 (MoffGideon)": "./beyblade-img/blades-db/Moff.webp",
+      "星區長吉迪恩": "./beyblade-img/blades-db/Moff.webp",
+      "歐比王肯諾比 (Obi-WanKenobi)": "./beyblade-img/blades-db/Obiw.webp",
+      "歐比王肯諾比": "./beyblade-img/blades-db/Obiw.webp",
+      "葛里維斯將軍 (GeneralGrievous)": "./beyblade-img/blades-db/Gene.webp",
+      "葛里維斯將軍": "./beyblade-img/blades-db/Gene.webp",
+      "丘巴卡 (Chewbacca)": "./beyblade-img/blades-db/Chew.webp",
+      "丘巴卡": "./beyblade-img/blades-db/Chew.webp",
+      "風暴兵 (Stormtrooper)": "./beyblade-img/blades-db/Stor.webp",
+      "風暴兵": "./beyblade-img/blades-db/Stor.webp",
+      "古古 (Grogu)": "./beyblade-img/blades-db/Grog.webp",
+      "古古": "./beyblade-img/blades-db/Grog.webp",
+      "柯博文 (OptimusPrime)": "./beyblade-img/blades-db/Opme.webp",
+      "柯博文": "./beyblade-img/blades-db/Opme.webp",
+      "密卡登 (Megatron)": "./beyblade-img/blades-db/Mega.webp",
+      "密卡登": "./beyblade-img/blades-db/Mega.webp",
+      "金剛王 (OptimusPrimal)": "./beyblade-img/blades-db/Opal.webp",
+      "金剛王": "./beyblade-img/blades-db/Opal.webp",
+      "天王星 (Starscream)": "./beyblade-img/blades-db/Star.webp",
+      "天王星": "./beyblade-img/blades-db/Star.webp",
+      "大黃蜂 (Bumblebee)": "./beyblade-img/blades-db/Bumb.webp",
+      "大黃蜂": "./beyblade-img/blades-db/Bumb.webp",
+      "震盪波 (Shockwave)": "./beyblade-img/blades-db/Shoc.webp",
+      "震盪波": "./beyblade-img/blades-db/Shoc.webp",
+      "暴龍 (T-Rex)": "./beyblade-img/blades-db/Trex.webp",
+      "暴龍": "./beyblade-img/blades-db/Trex.webp",
+      "滄龍 (Mosasaurus)": "./beyblade-img/blades-db/Mosa.webp",
+      "滄龍": "./beyblade-img/blades-db/Mosa.webp",
+      "棘龍 (Spinosaurus)": "./beyblade-img/blades-db/Spno.webp",
+      "棘龍": "./beyblade-img/blades-db/Spno.webp",
+      "風神翼龍 (Quetzalcoatlus)": "./beyblade-img/blades-db/Qtzl.webp",
+      "風神翼龍": "./beyblade-img/blades-db/Qtzl.webp"
+    },
+    "lockChip": {
+      "蒼龍 (Dran)": "./beyblade-img/blades-cx/chip-Dr-black.webp",
+      "魔導 (Wizard)": "./beyblade-img/blades-cx/chip-Wz.webp",
+      "珀爾修斯 (Perseus)": "./beyblade-img/blades-cx/chip-Pr.webp",
+      "紅蓮 (Hells)": "./beyblade-img/blades-cx/chip-Hl.webp",
+      "妖狐 (Fox)": "./beyblade-img/blades-cx/chip-Fx.webp",
+      "天馬 (Pegasus)": "./beyblade-img/blades-cx/chip-Pg.webp",
+      "冥犬 (Cerberus)": "./beyblade-img/blades-cx/chip-Cr.webp",
+      "腕龍 (Brachio)": "./beyblade-img/blades-cx/chip-Br.webp",
+      "鱷魚 (Croco)": "./beyblade-img/blades-cx/chip-Co.webp",
+      "獨角 (Unicorn)": "./beyblade-img/blades-cx/chip-Un.webp",
+      "邪神 (Ragna)": "./beyblade-img/blades-cx/chip-Rg.webp",
+      "騎士 (Knight)": "./beyblade-img/blades-cx/chip-Kn.webp",
+      "龍王 (Bahamut)": "./beyblade-img/blades-cx/chip-Bh.webp",
+      "鳳凰 (Phoenix)": "./beyblade-img/blades-cx/chip-Ph-cx20.webp",
+      "帝王 (Emperor)": "./beyblade-img/blades-cx/chip-Em.webp",
+      "EVA 初號機 (EVAUnit-01)": "./beyblade-img/blades-cx/chip-Ev-02.webp",
+      "EVA 零號機 (EVAUnit-00)": "./beyblade-img/blades-cx/chip-Ev-01.webp",
+      "EVA 2 號機 (EVAUnit-02)": "./beyblade-img/blades-cx/chip-Eva02.webp",
+      "迪卡 (Tiga)": "./beyblade-img/blades-cx/chip-Tg.webp",
+      "銀狼 (Wolf)": "./beyblade-img/blades-cx/chip-Wl.webp",
+      "焰神 (Sol)": "./beyblade-img/blades-cx/chip-Sl.webp",
+      "戰神 (Valkyrie)": "./beyblade-img/blades-cx/chip-Vl.webp",
+      "基德 (Kid)": "./beyblade-img/blades-cx/chip-Kd.webp",
+      "魔犬 (Cerberus)": "./beyblade-img/blades-cx/chip-Cr.webp",
+      "巨鯨 (Whale)": "./beyblade-img/blades-cx/chip-Wh.webp",
+      "雄獅 (Leon)": "./beyblade-img/blades-cx/chip-Ln.webp",
+      "極狐 (Fox)": "./beyblade-img/blades-cx/chip-Fx.webp",
+      "惡魔 (Hells)": "./beyblade-img/blades-cx/chip-Hl.webp",
+      "戰犀 (Rhino)": "./beyblade-img/blades-cx/chip-Rh.webp",
+      "英仙 (Perseus)": "./beyblade-img/blades-cx/chip-Pr.webp"
+    },
+    "mainBlade": {
+      "勇氣 (Brave)": "./beyblade-img/blades-cx/main-Br.webp",
+      "弧光 (Arc)": "./beyblade-img/blades-cx/main-Ar.webp",
+      "暗影 (Dark)": "./beyblade-img/blades-cx/main-Dr.webp",
+      "死神 (Reaper)": "./beyblade-img/blades-cx/main-Rp.webp",
+      "筆觸 (Brush)": "./beyblade-img/blades-cx/main-Bs.webp",
+      "爆裂 (Blast)": "./beyblade-img/blades-cx/main-Bl.webp",
+      "烈焰 (Flame)": "./beyblade-img/blades-cx/main-Fl.webp",
+      "閃焰 (Flare)": "./beyblade-img/blades-cx/main-Fr.webp",
+      "威能 (Might)": "./beyblade-img/blades-cx/main-Mg.webp",
+      "狩獵 (Hunt)": "./beyblade-img/blades-cx/main-Hn.webp",
+      "滅世 (Eclipse)": "./beyblade-img/blades-cx/main-Ec.webp",
+      "爆擊 (Blast)": "./beyblade-img/blades-cx/main-Bl.webp",
+      "伏特 (Volt)": "./beyblade-img/blades-cx/main-Vl.webp",
+      "獠牙 (Fang)": "./beyblade-img/blades-cx/main-Fn.webp",
+      "九尾 (Brush)": "./beyblade-img/blades-cx/main-Bs.webp",
+      "獵魂 (Reaper)": "./beyblade-img/blades-cx/main-Rp.webp",
+      "幽冥 (Dark)": "./beyblade-img/blades-cx/main-Dr.webp",
+      "至尊 (Arc)": "./beyblade-img/blades-cx/main-Ar.webp",
+      "極變 (Delta)": "./beyblade-img/blades-cx/metal-Dl.webp",
+      "裂甲 (Tread)": "./beyblade-img/blades-cx/metal-Tr-v2.webp",
+      "狂怒 (Rage)": "./beyblade-img/blades-cx/metal-Rg.webp",
+      "堡壘 (Fortress)": "./beyblade-img/blades-cx/metal-Fr.webp",
+      "鞭打 (Whip)": "./beyblade-img/blades-cx/metal-Wh.webp",
+      "閃擊 (Blitz)": "./beyblade-img/blades-cx/metal-Bl.webp",
+      "武力 (Force)": "./beyblade-img/blades-cx/metal-Fc.webp"
+    },
+    "overBlade": {
+      "P P巔峰 (Peak)": "./beyblade-img/blades-cx/over-P.webp",
+      "T T堅韌 (Tough)": "./beyblade-img/blades-cx/over-T.webp",
+      "B B破裂 (Break)": "./beyblade-img/blades-cx/over-B.webp",
+      "G G守護 (Guard)": "./beyblade-img/blades-cx/over-G.webp",
+      "O O (O)": "./beyblade-img/blades-cx/over-O.webp",
+      "F F流速 (Flow)": "./beyblade-img/blades-cx/over-F.webp",
+      "W W加重 (Weight)": "./beyblade-img/blades-cx/over-W.webp"
+    },
+    "assistBlade": {
+      "S (Slash)": "./beyblade-img/blades-cx/assist-S.webp",
+      "R (Round)": "./beyblade-img/blades-cx/assist-R.webp",
+      "B (Bumper)": "./beyblade-img/blades-cx/assist-B.webp",
+      "T (Turn)": "./beyblade-img/blades-cx/assist-T.webp",
+      "J (Jaggy)": "./beyblade-img/blades-cx/assist-J.webp",
+      "A (Assault)": "./beyblade-img/blades-cx/assist-A.webp",
+      "W (Wheel)": "./beyblade-img/blades-cx/assist-W.webp",
+      "O (Odd)": "./beyblade-img/blades-cx/assist-O.webp",
+      "Q (Quell)": "./beyblade-img/blades-cx/assist-Q.webp",
+      "K (Knuckle)": "./beyblade-img/blades-cx/assist-K.webp",
+      "V (Vertical)": "./beyblade-img/blades-cx/assist-V.webp",
+      "E (Erase)": "./beyblade-img/blades-cx/assist-E.webp",
+      "H (Heavy)": "./beyblade-img/blades-cx/assist-H.webp",
+      "F (Free)": "./beyblade-img/blades-cx/assist-F.webp",
+      "D (Dual)": "./beyblade-img/blades-cx/assist-D.webp",
+      "M (Massive)": "./beyblade-img/blades-cx/assist-M.webp",
+      "C (Charge)": "./beyblade-img/blades-cx/assist-C.webp",
+      "Z (Zillion)": "./beyblade-img/blades-cx/assist-Z.webp",
+      "G (G)": "./beyblade-img/blades-cx/assist-G-v2.webp"
+    },
+    "ratchet": {
+      "0-60": "./beyblade-img/ratchets/0-60.webp",
+      "0-70": "./beyblade-img/ratchets/0-70.webp",
+      "0-80": "./beyblade-img/ratchets/0-80.webp",
+      "1-50": "./beyblade-img/ratchets/1-50.webp",
+      "1-60": "./beyblade-img/ratchets/1-60.webp",
+      "1-70": "./beyblade-img/ratchets/1-70.webp",
+      "1-80": "./beyblade-img/ratchets/1-80.webp",
+      "2-60": "./beyblade-img/ratchets/2-60.webp",
+      "2-70": "./beyblade-img/ratchets/2-70.webp",
+      "2-80": "./beyblade-img/ratchets/2-80.webp",
+      "3-60": "./beyblade-img/ratchets/3-60.webp",
+      "3-70": "./beyblade-img/ratchets/3-70.webp",
+      "3-80": "./beyblade-img/ratchets/3-80.webp",
+      "3-85": "./beyblade-img/ratchets/3-85.webp",
+      "4-50": "./beyblade-img/ratchets/4-50.webp",
+      "4-55": "./beyblade-img/ratchets/4-55.webp",
+      "4-60": "./beyblade-img/ratchets/4-60.webp",
+      "4-70": "./beyblade-img/ratchets/4-70.webp",
+      "4-80": "./beyblade-img/ratchets/4-80.webp",
+      "5-50": "./beyblade-img/ratchets/5-50.webp",
+      "5-60": "./beyblade-img/ratchets/5-60.webp",
+      "5-70": "./beyblade-img/ratchets/5-70.webp",
+      "5-80": "./beyblade-img/ratchets/5-80.webp",
+      "6-60": "./beyblade-img/ratchets/6-60.webp",
+      "6-70": "./beyblade-img/ratchets/6-70.webp",
+      "6-80": "./beyblade-img/ratchets/6-80.webp",
+      "7-55": "./beyblade-img/ratchets/7-55.webp",
+      "7-60": "./beyblade-img/ratchets/7-60.webp",
+      "7-70": "./beyblade-img/ratchets/7-70.webp",
+      "7-80": "./beyblade-img/ratchets/7-80.webp",
+      "8-70": "./beyblade-img/ratchets/8-70.webp",
+      "8-80": "./beyblade-img/ratchets/8-80-v2.webp",
+      "9-60": "./beyblade-img/ratchets/9-60.webp",
+      "9-65": "./beyblade-img/ratchets/9-65.webp",
+      "9-70": "./beyblade-img/ratchets/9-70.webp",
+      "9-80": "./beyblade-img/ratchets/9-80.webp",
+      "M-65": "./beyblade-img/ratchets/M-65.webp",
+      "M-85": "./beyblade-img/ratchets/M-85.webp"
+    },
+    "bit": {
+      "F (Flat)": "./beyblade-img/bits/F.webp",
+      "T (Taper)": "./beyblade-img/bits/T.webp",
+      "B (Ball)": "./beyblade-img/bits/B.webp",
+      "N (Needle)": "./beyblade-img/bits/N.webp",
+      "LF (Low Flat)": "./beyblade-img/bits/LF.webp",
+      "P (Point)": "./beyblade-img/bits/P.webp",
+      "O (Orb)": "./beyblade-img/bits/O.webp",
+      "S (Spike)": "./beyblade-img/bits/S.webp",
+      "R (Rush)": "./beyblade-img/bits/R.webp",
+      "HT (High Taper)": "./beyblade-img/bits/HT.webp",
+      "GF (Gear Flat)": "./beyblade-img/bits/GF.webp",
+      "GB (Gear Ball)": "./beyblade-img/bits/GB.webp",
+      "GP (Gear Point)": "./beyblade-img/bits/GP.webp",
+      "GN (Gear Needle)": "./beyblade-img/bits/GN.webp",
+      "Q (Quake)": "./beyblade-img/bits/Q.webp",
+      "C (Cyclone)": "./beyblade-img/bits/C.webp",
+      "D (Dot)": "./beyblade-img/bits/D.webp",
+      "A (Accel)": "./beyblade-img/bits/A.webp",
+      "H (Hexa)": "./beyblade-img/bits/H.webp",
+      "DB (Disc Ball)": "./beyblade-img/bits/DB.webp",
+      "G (Glide)": "./beyblade-img/bits/G.webp",
+      "FB (Free Ball)": "./beyblade-img/bits/FB.webp",
+      "L (Level)": "./beyblade-img/bits/L.webp",
+      "BS (Bound Spike)": "./beyblade-img/bits/BS.webp",
+      "LR (Low Rush)": "./beyblade-img/bits/LR.webp",
+      "UN (Under Needle)": "./beyblade-img/bits/UN.webp",
+      "E (Elevate)": "./beyblade-img/bits/E.webp",
+      "V (Vortex)": "./beyblade-img/bits/V.webp",
+      "LO (Low Orb)": "./beyblade-img/bits/LO.webp",
+      "W (Wedge)": "./beyblade-img/bits/W.webp",
+      "K (Kick)": "./beyblade-img/bits/K.webp",
+      "GR (Gear Rush)": "./beyblade-img/bits/GR.webp",
+      "WB (Wall Ball)": "./beyblade-img/bits/WB.webp",
+      "LC (Low Cyclone)": "./beyblade-img/bits/LC_z5m.webp",
+      "DB (Disk Ball)": "./beyblade-img/bits/DB.webp",
+      "DS (Disk Spike)": "./beyblade-img/bits/DS.webp",
+      "FF (Free Flat)": "./beyblade-img/bits/FF.webp",
+      "GB (Glide Ball)": "./beyblade-img/bits/GB.webp",
+      "GF (Glide Flat)": "./beyblade-img/bits/GF.webp",
+      "GP (Glide Point)": "./beyblade-img/bits/GP.webp",
+      "GR (Glide Rush)": "./beyblade-img/bits/GR.webp",
+      "GU (Glide Unite)": "./beyblade-img/bits/GU.webp",
+      "HN (High Needle)": "./beyblade-img/bits/HN.webp",
+      "I (Ignition)": "./beyblade-img/bits/I.webp",
+      "J (Jolt)": "./beyblade-img/bits/J.webp",
+      "LP (Low Point)": "./beyblade-img/bits/LP.webp",
+      "MO (Metal Orb)": "./beyblade-img/bits/MO.webp",
+      "M (Merge)": "./beyblade-img/bits/M.webp",
+      "MN (Metal Needle)": "./beyblade-img/bits/MN.webp",
+      "MT (Metal Taper)": "./beyblade-img/bits/MT.webp",
+      "Nr (Narrow)": "./beyblade-img/bits/Nr.webp",
+      "Op (Operate)": "./beyblade-img/bits/Op.webp",
+      "RA (Rubber Accel)": "./beyblade-img/bits/RA.webp",
+      "TK (Taper Kick)": "./beyblade-img/bits/TK.webp",
+      "TP (Taper Point)": "./beyblade-img/bits/TP.webp",
+      "Tr (Turbo)": "./beyblade-img/bits/Tr.webp",
+      "U (Unite)": "./beyblade-img/bits/U.webp",
+      "UF (Under Flat)": "./beyblade-img/bits/UF.webp",
+      "WW (Wall Wedge)": "./beyblade-img/bits/WW.webp",
+      "Y (Yielding)": "./beyblade-img/bits/Y.webp",
+      "Z (Zap)": "./beyblade-img/bits/Z.webp"
+    }
+  }
+}
