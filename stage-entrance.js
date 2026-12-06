@@ -8,6 +8,7 @@
   const STEP_DURATIONS = { 0: 2100, 1: 2200, 2: 2200, 3: 2200 }; // 0: Profile STANDBY -> 1..3: Blades 01..03 -> 4: Profile LOCKED
 
   let catalog = [];
+  let catalogParts = { ratchets: [], bits: [] };
   let assetPrefix = './';
   let catalogLoaded = false;
 
@@ -92,6 +93,10 @@
         const products = Array.isArray(data?.products) ? data.products : [];
         if (products.length) {
           catalog = products.filter((p) => p && p.code && p.img);
+          catalogParts = {
+            ratchets: Array.isArray(data?.parts?.ratchets) ? data.parts.ratchets : [],
+            bits: Array.isArray(data?.parts?.bits) ? data.parts.bits : [],
+          };
           assetPrefix = c.prefix;
           catalogLoaded = true;
           return catalog;
@@ -139,15 +144,43 @@
     return null;
   }
 
-  function getRoomLoadoutForPlayer(playerName) {
+  function getRoomLoadoutMetaForPlayer(playerName) {
     const map = typeof window !== 'undefined' ? window.__mmRoomLoadouts : null;
     if (!map || typeof map !== 'object') return null;
-    const item = map[normKey(playerName)];
+    return map[normKey(playerName)] || null;
+  }
+
+  function getRoomLoadoutForPlayer(playerName) {
+    const item = getRoomLoadoutMetaForPlayer(playerName);
     if (!item) return null;
     const beys = Array.isArray(item.beys) && item.beys.length
       ? item.beys
       : (item.product_code || item.parts ? [item] : []);
     return beys.length ? beys : null;
+  }
+
+  function resizeImageToDataUrl(file, maxSize = 160) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('讀取圖片失敗'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('圖片格式不支援'));
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = maxSize;
+          canvas.height = maxSize;
+          const ctx = canvas.getContext('2d');
+          const s = Math.min(img.width, img.height);
+          const sx = (img.width - s) / 2;
+          const sy = (img.height - s) / 2;
+          ctx.drawImage(img, sx, sy, s, s, 0, 0, maxSize, maxSize);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   function buildBladeViewFromRoomEntry(entry) {
@@ -177,34 +210,83 @@
     const name = String(nameInput?.value || (side === 1 ? 'Blader 1' : 'Blader 2')).trim() || `Blader ${side}`;
     const score = Number(scoreEl?.textContent || 0) || 0;
     const saved = loadSavedDecks()[name] || {};
+    const roomMeta = getRoomLoadoutMetaForPlayer(name);
     const roomBeys = getRoomLoadoutForPlayer(name);
     const inRoom = Boolean(typeof window !== 'undefined' && window.__mmRoomConnected);
 
     let blades = [];
     let source = 'demo';
 
-    if (roomBeys && roomBeys.length) {
+    if (Array.isArray(saved.beys) && saved.beys.length === 3 && saved.manualOverride) {
+      source = 'manual';
+      blades = saved.beys.map((entry, idx) => {
+        const prod = findBladeByCodeOrName(entry.code, '', idx + (side === 1 ? 0 : 5));
+        const ratchet = entry.ratchet || prod?.parts?.ratchet || '';
+        const bitRaw = entry.bit || prod?.parts?.bit || '';
+        const bitShort = String(bitRaw).split(' ')[0];
+        const type = guessBladeType(prod, bitRaw);
+        const fullName = prod?.nameZh || prod?.nameEn || entry.code || '未命名陀螺';
+        return {
+          empty: false,
+          code: prod?.code || entry.code,
+          fullName,
+          shortName: String(fullName).split(' ')[0],
+          ratchet,
+          bit: bitRaw,
+          combo: [ratchet, bitShort].filter(Boolean).join(' '),
+          img: resolveImgUrl(prod?.img || ''),
+          type,
+        };
+      });
+    } else if (roomBeys && roomBeys.length) {
       source = 'room';
       for (let i = 0; i < 3; i++) {
         if (roomBeys[i]) {
-          blades.push(buildBladeViewFromRoomEntry(roomBeys[i]));
+          const v = buildBladeViewFromRoomEntry(roomBeys[i]);
+          v.ratchet = roomBeys[i].parts?.ratchet || '';
+          v.bit = roomBeys[i].parts?.bit || '';
+          blades.push(v);
         } else {
-          blades.push({ empty: true, code: `SLOT ${i + 1}`, fullName: '未配置', shortName: '未配置', combo: '', img: '', type: { key: 'atk', label: '待定', short: '--' } });
+          blades.push({ empty: true, code: `SLOT ${i + 1}`, fullName: '未配置', shortName: '未配置', ratchet: '', bit: '', combo: '', img: '', type: { key: 'atk', label: '待定', short: '--' } });
         }
       }
+    } else if (Array.isArray(saved.beys) && saved.beys.length === 3) {
+      source = 'manual';
+      blades = saved.beys.map((entry, idx) => {
+        const prod = findBladeByCodeOrName(entry.code, '', idx + (side === 1 ? 0 : 5));
+        const ratchet = entry.ratchet || prod?.parts?.ratchet || '';
+        const bitRaw = entry.bit || prod?.parts?.bit || '';
+        const bitShort = String(bitRaw).split(' ')[0];
+        const type = guessBladeType(prod, bitRaw);
+        const fullName = prod?.nameZh || prod?.nameEn || entry.code || '未命名陀螺';
+        return {
+          empty: false,
+          code: prod?.code || entry.code,
+          fullName,
+          shortName: String(fullName).split(' ')[0],
+          ratchet,
+          bit: bitRaw,
+          combo: [ratchet, bitShort].filter(Boolean).join(' '),
+          img: resolveImgUrl(prod?.img || ''),
+          type,
+        };
+      });
     } else if (Array.isArray(saved.codes) && saved.codes.length === 3) {
       source = 'manual';
       blades = saved.codes.map((c, idx) => {
         const prod = findBladeByCodeOrName(c, '', idx + (side === 1 ? 0 : 5));
         const type = guessBladeType(prod);
         const ratchet = prod?.parts?.ratchet || '';
-        const bitShort = String(prod?.parts?.bit || '').split(' ')[0];
+        const bitRaw = prod?.parts?.bit || '';
+        const bitShort = String(bitRaw).split(' ')[0];
         const fullName = prod?.nameZh || prod?.nameEn || c;
         return {
           empty: false,
           code: prod?.code || c,
           fullName,
           shortName: String(fullName).split(' ')[0],
+          ratchet,
+          bit: bitRaw,
           combo: [ratchet, bitShort].filter(Boolean).join(' '),
           img: resolveImgUrl(prod?.img || ''),
           type,
@@ -217,6 +299,8 @@
         code: `SLOT ${i + 1}`,
         fullName: '待選手於房間選陀螺',
         shortName: '待選陀螺',
+        ratchet: '',
+        bit: '',
         combo: '',
         img: '',
         type: { key: 'atk', label: '待定', short: 'WAIT' },
@@ -228,13 +312,16 @@
         const prod = findBladeByCodeOrName(c, '', idx + (side === 1 ? 0 : 5));
         const type = guessBladeType(prod);
         const ratchet = prod?.parts?.ratchet || '';
-        const bitShort = String(prod?.parts?.bit || '').split(' ')[0];
+        const bitRaw = prod?.parts?.bit || '';
+        const bitShort = String(bitRaw).split(' ')[0];
         const fullName = prod?.nameZh || prod?.nameEn || c;
         return {
           empty: false,
           code: prod?.code || c,
           fullName,
           shortName: String(fullName).split(' ')[0],
+          ratchet,
+          bit: bitRaw,
           combo: [ratchet, bitShort].filter(Boolean).join(' '),
           img: resolveImgUrl(prod?.img || ''),
           type,
@@ -243,6 +330,8 @@
     }
 
     const activeIdx = Math.max(0, Math.min(2, Number(ui.activeBey[side]) || 0));
+    const roomQuote = roomMeta?.quote || roomMeta?.parts?.quote || '';
+    const roomAvatar = roomMeta?.avatar || roomMeta?.parts?.avatar || '';
     return {
       side,
       name,
@@ -250,8 +339,8 @@
       source,
       activeIdx,
       activeBlade: blades[activeIdx] || blades[0],
-      quote: saved.quote || (side === 1 ? '「全力出擊！」' : '「決勝一擊！」'),
-      avatar: saved.avatar || '',
+      quote: saved.quote || roomQuote || (side === 1 ? '「全力出擊！」' : '「決勝一擊！」'),
+      avatar: saved.avatar || roomAvatar || '',
       codes: blades.map((b) => (b.empty ? '' : b.code)),
       blades,
     };
@@ -336,38 +425,12 @@
   }
 
   function renderInlineScoreboardDecks() {
-    [1, 2].forEach((side) => {
-      const host = document.getElementById(side === 1 ? 'p1-stage-deck' : 'p2-stage-deck');
-      const syncSlot = document.getElementById(side === 1 ? 'p1-room-sync-slot' : 'p2-room-sync-slot');
-      const avEl = document.getElementById(side === 1 ? 'inline-avatar-p1' : 'inline-avatar-p2');
-      const p = getPlayerInfo(side);
-      if (syncSlot) syncSlot.innerHTML = sourceBadgeHtml(p);
-      if (avEl) {
-        avEl.textContent = (p.name || 'B').slice(0, 1).toUpperCase();
-      }
-      if (!host) return;
-      host.innerHTML = p.blades.map((b, idx) => {
-        const isSel = idx === p.activeIdx;
-        if (b.empty) {
-          return `
-            <div class="stage-inline-card is-empty" data-inline-edit="1" title="選手尚未於房間選擇陀螺，點擊可手動代選">
-              <div class="deck-mini-top"><span>#${idx + 1}</span><span>--</span></div>
-              <div style="font-size:26px;color:#64748b;margin:auto 0">?</div>
-              <div class="stage-inline-name" style="color:#94a3b8">待選陀螺</div>
-            </div>`;
-        }
-        return `
-          <div class="stage-inline-card ${isSel ? 'is-selected-bey' : ''}" data-inline-pick-side="${side}" data-inline-pick-idx="${idx}" title="點擊設為本局出戰陀螺（${escapeHtml(b.fullName)}）">
-            <div class="deck-mini-top">
-              <span>#${idx + 1}</span>
-              ${isSel ? '<span class="active-bey-badge">⚡出戰</span>' : `<span class="type-badge ${b.type.key}">${b.type.short}</span>`}
-            </div>
-            ${b.img ? `<img class="stage-inline-img" src="${escapeHtml(b.img)}" alt="${escapeHtml(b.shortName)}">` : '<span style="font-size:32px">🌀</span>'}
-            <div class="stage-inline-name">${escapeHtml(b.shortName)}</div>
-            <div class="stage-inline-combo">${escapeHtml(b.combo || b.code)}</div>
-          </div>`;
-      }).join('');
-    });
+    const mount = document.getElementById('inline-climax-mount');
+    const p1 = getPlayerInfo(1);
+    const p2 = getPlayerInfo(2);
+    if (mount) {
+      mount.innerHTML = renderClimaxBoard(p1, p2);
+    }
     const cs1 = document.getElementById('climax-score-p1');
     const cs2 = document.getElementById('climax-score-p2');
     const s1 = document.getElementById('score-p1');
@@ -517,7 +580,7 @@
                 <span class="climax-finalist-tag">PLAYER ${p.side}</span>
                 ${sourceBadgeHtml(p)}
               </div>
-              <div class="climax-player-name">${escapeHtml(p.name)}</div>
+              <div class="climax-player-name" data-inline-rename="${p.side}" title="點擊直接更改選手名稱">${escapeHtml(p.name)}</div>
             </div>
           </div>
           <div class="climax-deck-row">${cards}</div>
@@ -731,45 +794,197 @@
       </div>`;
   }
 
+  function openSingleBladeZoomEditor(side, idx) {
+    ensureDom();
+    if (!ui.editor) return;
+    clearStepTimer();
+    const cleanSide = Number(side) === 2 ? 2 : 1;
+    const cleanIdx = Math.max(0, Math.min(2, Number(idx) || 0));
+    const p = getPlayerInfo(cleanSide);
+    const curBlade = p.blades[cleanIdx] || {};
+    const fallbackCode = (cleanSide === 1 ? DEFAULT_P1_CODES : DEFAULT_P2_CODES)[cleanIdx];
+    let selCode = curBlade.empty ? fallbackCode : (curBlade.code || fallbackCode);
+    const initProd = findBladeByCodeOrName(selCode) || catalog[0];
+    let selRatchet = curBlade.ratchet || initProd?.parts?.ratchet || catalogParts.ratchets[0] || '';
+    let selBit = curBlade.bit || initProd?.parts?.bit || catalogParts.bits[0] || '';
+
+    const bladeOptsHtml = (code) =>
+      catalog.map((item) => {
+        const sel = item.code === code ? 'selected' : '';
+        return `<option value="${escapeHtml(item.code)}" ${sel}>${escapeHtml(item.code)} · ${escapeHtml(String(item.nameZh || item.nameEn).split(' ')[0])}</option>`;
+      }).join('');
+    const partOptsHtml = (list, val) => {
+      const opts = list.includes(val) || !val ? list : [val, ...list];
+      return opts.map((v) => `<option value="${escapeHtml(v)}"${v === val ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('');
+    };
+
+    const renderZoomBody = () => {
+      const prod = findBladeByCodeOrName(selCode) || catalog[0];
+      const imgUrl = resolveImgUrl(prod?.img || '');
+      const fullName = prod?.nameZh || prod?.nameEn || selCode;
+      const bitShort = String(selBit).split(' ')[0];
+      const combo = [selRatchet, bitShort].filter(Boolean).join(' ');
+      const type = guessBladeType(prod, selBit);
+      const isActive = cleanIdx === p.activeIdx;
+
+      ui.editor.innerHTML = `
+        <div class="blade-zoom-card">
+          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:13px;font-weight:900;color:${cleanSide === 1 ? '#7dd3fc' : '#fde047'}">${escapeHtml(p.name)} · #${cleanIdx + 1} BLADE</span>
+              ${isActive ? '<span class="active-bey-badge">⚡ 出戰中</span>' : ''}
+            </div>
+            <button type="button" class="stage-ctrl-btn" id="bz-close">✕</button>
+          </div>
+          <div class="blade-zoom-hero">
+            ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(fullName)}">` : '<span style="font-size:72px">🌀</span>'}
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:1.35rem;font-weight:900;color:#fff">${escapeHtml(String(fullName).split(' ')[0])}</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px">
+              <span class="reveal-code-pill">${escapeHtml(prod?.code || selCode)}</span>
+              <span class="combo-parts-pill" style="margin:0;font-size:13px">${escapeHtml(combo)}</span>
+              <span class="type-badge ${type.key}">${type.label}</span>
+            </div>
+          </div>
+          <div class="blade-zoom-form">
+            <label class="stage-editor-field">
+              <span>上蓋（Blade）</span>
+              <select id="bz-blade">${bladeOptsHtml(selCode)}</select>
+            </label>
+            <div class="blade-zoom-subrow">
+              <label class="stage-editor-field">
+                <span>棘輪（Ratchet）</span>
+                <select id="bz-ratchet">${partOptsHtml(catalogParts.ratchets, selRatchet)}</select>
+              </label>
+              <label class="stage-editor-field">
+                <span>軸心（Bit）</span>
+                <select id="bz-bit">${partOptsHtml(catalogParts.bits, selBit)}</select>
+              </label>
+            </div>
+          </div>
+          <div style="width:100%;display:flex;justify-content:space-between;gap:10px;margin-top:4px">
+            <button type="button" class="stage-ctrl-btn is-accent" id="bz-set-active" style="flex:1;justify-content:center">⚡ 儲存並設為出戰</button>
+            <button type="button" class="stage-tab-btn active" id="bz-save" style="flex:1;justify-content:center">✓ 儲存配件</button>
+          </div>
+        </div>`;
+
+      const commitSlot = (makeActive) => {
+        const nextBeys = [0, 1, 2].map((i) => {
+          if (i === cleanIdx) return { code: selCode, ratchet: selRatchet, bit: selBit };
+          const b = p.blades[i] || {};
+          const fb = (cleanSide === 1 ? DEFAULT_P1_CODES : DEFAULT_P2_CODES)[i];
+          const c = b.empty ? fb : (b.code || fb);
+          const pr = findBladeByCodeOrName(c);
+          return { code: c, ratchet: b.ratchet || pr?.parts?.ratchet || '', bit: b.bit || pr?.parts?.bit || '' };
+        });
+        savePlayerDeck(p.name, {
+          quote: p.quote,
+          avatar: p.avatar || '',
+          beys: nextBeys,
+          codes: nextBeys.map((x) => x.code),
+          manualOverride: true,
+        });
+        ui.editor.hidden = true;
+        if (makeActive) {
+          selectActiveBey(cleanSide, cleanIdx, { playSfx: true });
+        } else {
+          playLockInSfx();
+          renderInlineScoreboardDecks();
+          renderLiveActiveBeyHuds();
+          broadcastActiveBeys();
+          if (ui.open) renderStage();
+        }
+      };
+
+      ui.editor.querySelector('#bz-close')?.addEventListener('click', () => { ui.editor.hidden = true; });
+      ui.editor.querySelector('#bz-blade')?.addEventListener('change', (ev) => {
+        selCode = ev.target.value;
+        const np = findBladeByCodeOrName(selCode);
+        if (np?.parts) {
+          if (np.parts.ratchet) selRatchet = np.parts.ratchet;
+          if (np.parts.bit) selBit = np.parts.bit;
+        }
+        renderZoomBody();
+      });
+      ui.editor.querySelector('#bz-ratchet')?.addEventListener('change', (ev) => {
+        selRatchet = ev.target.value;
+        renderZoomBody();
+      });
+      ui.editor.querySelector('#bz-bit')?.addEventListener('change', (ev) => {
+        selBit = ev.target.value;
+        renderZoomBody();
+      });
+      ui.editor.querySelector('#bz-set-active')?.addEventListener('click', () => commitSlot(true));
+      ui.editor.querySelector('#bz-save')?.addEventListener('click', () => commitSlot(false));
+    };
+
+    ui.editor.hidden = false;
+    renderZoomBody();
+  }
+
   function openDeckEditor() {
     if (!ui.editor) return;
     clearStepTimer();
     const p1 = getPlayerInfo(1);
     const p2 = getPlayerInfo(2);
-    const optionsHtml = (selectedCode) =>
+    const draftAvatars = { 1: p1.avatar || '', 2: p2.avatar || '' };
+
+    const bladeOptsHtml = (selectedCode) =>
       catalog.map((p) => {
         const sel = p.code === selectedCode ? 'selected' : '';
-        return `<option value="${escapeHtml(p.code)}" ${sel}>${escapeHtml(p.code)} · ${escapeHtml(p.nameZh || p.nameEn)}</option>`;
+        return `<option value="${escapeHtml(p.code)}" ${sel}>${escapeHtml(p.code)} · ${escapeHtml(String(p.nameZh || p.nameEn).split(' ')[0])}</option>`;
       }).join('');
 
-    const colHtml = (p) => `
-      <div class="stage-editor-col">
-        <div style="font-size:15px;font-weight:900;color:${p.side === 1 ? '#7dd3fc' : '#fde047'}">PLAYER ${p.side} · ${escapeHtml(p.name)}</div>
-        <label class="stage-editor-field">
-          <span>登場台詞</span>
-          <input type="text" id="stage-edit-quote-${p.side}" value="${escapeHtml(p.quote)}" maxlength="40">
-        </label>
-        <label class="stage-editor-field">
-          <span>#1 BATTLE BLADE</span>
-          <select id="stage-edit-b-${p.side}-0">${optionsHtml(p.codes[0] || DEFAULT_P1_CODES[0])}</select>
-        </label>
-        <label class="stage-editor-field">
-          <span>#2 BATTLE BLADE</span>
-          <select id="stage-edit-b-${p.side}-1">${optionsHtml(p.codes[1] || DEFAULT_P1_CODES[1])}</select>
-        </label>
-        <label class="stage-editor-field">
-          <span>#3 BATTLE BLADE</span>
-          <select id="stage-edit-b-${p.side}-2">${optionsHtml(p.codes[2] || DEFAULT_P1_CODES[2])}</select>
-        </label>
-      </div>`;
+    const partOptsHtml = (list, selectedVal) => {
+      const opts = list.includes(selectedVal) || !selectedVal ? list : [selectedVal, ...list];
+      return opts.map((v) => `<option value="${escapeHtml(v)}"${v === selectedVal ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('');
+    };
+
+    const colHtml = (p) => {
+      const avInit = escapeHtml((p.name || 'B').slice(0, 1).toUpperCase());
+      const avContent = p.avatar ? `<img src="${escapeHtml(p.avatar)}" alt="">` : avInit;
+      const slots = [0, 1, 2].map((i) => {
+        const b = p.blades[i] || {};
+        const fallbackCode = (p.side === 1 ? DEFAULT_P1_CODES : DEFAULT_P2_CODES)[i];
+        const code = b.empty ? fallbackCode : (b.code || fallbackCode);
+        const prod = findBladeByCodeOrName(code);
+        const curRatchet = b.ratchet || prod?.parts?.ratchet || catalogParts.ratchets[0] || '';
+        const curBit = b.bit || prod?.parts?.bit || catalogParts.bits[0] || '';
+        return `
+          <div class="stage-editor-field">
+            <span>#${i + 1} 陀螺（上蓋 / 棘輪 / 軸心）</span>
+            <div class="stage-editor-parts-row">
+              <select id="stage-edit-b-${p.side}-${i}" data-ed-blade-side="${p.side}" data-ed-blade-idx="${i}">${bladeOptsHtml(code)}</select>
+              <select id="stage-edit-r-${p.side}-${i}">${partOptsHtml(catalogParts.ratchets, curRatchet)}</select>
+              <select id="stage-edit-t-${p.side}-${i}">${partOptsHtml(catalogParts.bits, curBit)}</select>
+            </div>
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="stage-editor-col">
+          <div style="font-size:15px;font-weight:900;color:${p.side === 1 ? '#7dd3fc' : '#fde047'}">PLAYER ${p.side} · ${escapeHtml(p.name)}</div>
+          <div class="stage-editor-avatar-row">
+            <div class="stage-editor-avatar-preview" id="stage-ed-av-prev-${p.side}">${avContent}</div>
+            <div style="display:flex;flex-direction:column;gap:5px;flex:1;min-width:0">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <label class="deck-mini-btn" style="cursor:pointer">📷 上傳頭像<input type="file" accept="image/*" id="stage-ed-av-file-${p.side}" hidden></label>
+                <button type="button" class="deck-mini-btn" id="stage-ed-av-clear-${p.side}">清除頭像</button>
+              </div>
+              <input type="text" id="stage-edit-quote-${p.side}" value="${escapeHtml(p.quote)}" maxlength="40" placeholder="登場台詞（例如：全力出擊！）" style="width:100%;box-sizing:border-box;padding:6px 9px;border-radius:9px;border:1px solid rgba(255,255,255,0.2);background:#070b16;color:#f8fafc;font-size:12.5px">
+            </div>
+          </div>
+          ${slots}
+        </div>`;
+    };
 
     ui.editor.innerHTML = `
       <div class="stage-editor-card">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong style="font-size:18px">⚙ 編輯 3on3 陣容與登場台詞</strong>
+          <strong style="font-size:17px">⚙ 編輯 3on3 陀螺配件、頭像與登場台詞</strong>
           <button type="button" class="stage-ctrl-btn" id="stage-editor-cancel">✕</button>
         </div>
-        <p style="font-size:12px;color:#94a3b8;margin:0">若選手已在 MatchMaster 房間內登記陀螺配置，舞台與錄影 HUD 會優先自動讀取房間陣容；此處可隨時手動代選或改台詞。</p>
         <div class="stage-editor-grid">
           ${colHtml(p1)}
           ${colHtml(p2)}
@@ -781,14 +996,62 @@
       </div>`;
     ui.editor.hidden = false;
 
+    // Auto-update Ratchet & Bit when changing Blade (user can still customize Ratchet/Bit freely after!)
+    ui.editor.querySelectorAll('[data-ed-blade-side]').forEach((sel) => {
+      sel.addEventListener('change', () => {
+        const s = sel.dataset.edBladeSide;
+        const idx = sel.dataset.edBladeIdx;
+        const prod = findBladeByCodeOrName(sel.value);
+        if (prod?.parts) {
+          const rEl = ui.editor.querySelector(`#stage-edit-r-${s}-${idx}`);
+          const tEl = ui.editor.querySelector(`#stage-edit-t-${s}-${idx}`);
+          if (rEl && prod.parts.ratchet) rEl.value = prod.parts.ratchet;
+          if (tEl && prod.parts.bit) tEl.value = prod.parts.bit;
+        }
+      });
+    });
+
+    // Avatar upload & clear
+    [1, 2].forEach((side) => {
+      const fileInput = ui.editor.querySelector(`#stage-ed-av-file-${side}`);
+      const prevEl = ui.editor.querySelector(`#stage-ed-av-prev-${side}`);
+      const clearBtn = ui.editor.querySelector(`#stage-ed-av-clear-${side}`);
+      fileInput?.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        try {
+          const dataUrl = await resizeImageToDataUrl(file, 160);
+          draftAvatars[side] = dataUrl;
+          if (prevEl) prevEl.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="">`;
+        } catch (err) {
+          alert(err?.message || '頭像讀取失敗');
+        }
+      });
+      clearBtn?.addEventListener('click', () => {
+        draftAvatars[side] = '';
+        const p = side === 1 ? p1 : p2;
+        if (prevEl) prevEl.textContent = (p.name || 'B').slice(0, 1).toUpperCase();
+      });
+    });
+
     const closeEd = () => { ui.editor.hidden = true; };
     ui.editor.querySelector('#stage-editor-cancel')?.addEventListener('click', closeEd);
     ui.editor.querySelector('#stage-editor-cancel-2')?.addEventListener('click', closeEd);
     ui.editor.querySelector('#stage-editor-save')?.addEventListener('click', () => {
       [p1, p2].forEach((p) => {
         const quote = ui.editor.querySelector(`#stage-edit-quote-${p.side}`)?.value?.trim() || p.quote;
-        const codes = [0, 1, 2].map((i) => ui.editor.querySelector(`#stage-edit-b-${p.side}-${i}`)?.value || p.codes[i]);
-        savePlayerDeck(p.name, { quote, codes, avatar: p.avatar || '' });
+        const beys = [0, 1, 2].map((i) => ({
+          code: ui.editor.querySelector(`#stage-edit-b-${p.side}-${i}`)?.value || p.codes[i],
+          ratchet: ui.editor.querySelector(`#stage-edit-r-${p.side}-${i}`)?.value || '',
+          bit: ui.editor.querySelector(`#stage-edit-t-${p.side}-${i}`)?.value || '',
+        }));
+        savePlayerDeck(p.name, {
+          quote,
+          avatar: draftAvatars[p.side] || '',
+          beys,
+          codes: beys.map((x) => x.code),
+          manualOverride: true,
+        });
       });
       closeEd();
       renderInlineScoreboardDecks();
@@ -904,6 +1167,57 @@
   });
 
   document.addEventListener('click', (e) => {
+    const moreMenu = document.getElementById('header-more-menu');
+    if (moreMenu && moreMenu.open) {
+      if (!e.target.closest('#header-more-menu')) {
+        moreMenu.open = false;
+      } else if (e.target.closest('.header-more-popover button')) {
+        setTimeout(() => { moreMenu.open = false; }, 0);
+      }
+    }
+
+    // Handle clicks inside the inline Climax Board (#inline-climax-mount)
+    if (e.target.closest('#inline-climax-mount')) {
+      const renameEl = e.target.closest('[data-inline-rename]');
+      if (renameEl) {
+        e.stopPropagation();
+        const side = Number(renameEl.dataset.inlineRename) === 2 ? 2 : 1;
+        const input = document.getElementById(side === 1 ? 'name-p1' : 'name-p2');
+        const cur = (input?.value || `Blader ${side}`).trim();
+        const next = window.prompt(`修改 Player ${side} 選手名稱：`, cur);
+        if (next !== null && next.trim() && input) {
+          input.value = next.trim().slice(0, 16);
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          renderInlineScoreboardDecks();
+          renderLiveActiveBeyHuds();
+        }
+        return;
+      }
+      const pick = e.target.closest('[data-pick-active-side]');
+      if (pick) {
+        ensureCatalog().then(() => openSingleBladeZoomEditor(pick.dataset.pickActiveSide, pick.dataset.pickActiveIdx));
+        return;
+      }
+      const launchEnt = e.target.closest('[data-launch-entrance]');
+      if (launchEnt) {
+        openStageOverlay('entrance').then(() => {
+          ui.activePlayer = Number(launchEnt.dataset.launchEntrance) === 2 ? 2 : 1;
+          ui.step = 0;
+          renderStage();
+        });
+        return;
+      }
+      if (e.target.closest('[data-start-battle-rec]')) {
+        launchBattleAndRecord();
+        return;
+      }
+      if (e.target.closest('[data-open-editor]')) {
+        ensureDom();
+        ensureCatalog().then(() => openDeckEditor());
+        return;
+      }
+    }
     const inlinePick = e.target.closest('[data-inline-pick-side]');
     if (inlinePick) {
       selectActiveBey(inlinePick.dataset.inlinePickSide, inlinePick.dataset.inlinePickIdx);
@@ -942,6 +1256,13 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const moreMenu = document.getElementById('header-more-menu');
+      if (moreMenu && moreMenu.open) {
+        moreMenu.open = false;
+        return;
+      }
+    }
     if (!ui.open) return;
     if (ui.editor && !ui.editor.hidden) {
       if (e.key === 'Escape') ui.editor.hidden = true;
@@ -1004,7 +1325,7 @@
       const cs2 = document.getElementById('climax-score-p2');
       if (cs1 && cs1.textContent !== s1) cs1.textContent = s1;
       if (cs2 && cs2.textContent !== s2) cs2.textContent = s2;
-      const sig = `${n1}|${n2}`;
+      const sig = `${n1}|${n2}|${s1}|${s2}`;
       if (sig !== lastSig) {
         lastSig = sig;
         renderInlineScoreboardDecks();

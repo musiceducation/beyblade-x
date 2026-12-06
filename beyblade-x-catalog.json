@@ -2759,12 +2759,12 @@
     {
       "code": "UX-00-bxg19",
       "series": "UX",
-      "nameZh": "開球套組 FC 巴塞隆納 Ver. 3-70H",
+      "nameZh": "蒼龍爆裂 3-70H FC 巴塞隆納 Ver.",
       "nameJa": "UX-00 【B4ストア限定】 セット ベイキックオフセット FCバルセロナVer.",
       "nameEn": "Bey Kick-Off Set FC Barcelona Ver.",
       "img": "./beyblade-img/combos/BXG19_wnw.webp",
       "parts": {
-        "blade": "開球套組 FC 巴塞隆納 Ver. (BeyKick-OffSetFCBarcelonaVer.)",
+        "blade": "蒼龍爆裂 (DranBuster)",
         "ratchet": "3-70",
         "bit": "H (Hexa)"
       }
@@ -3557,6 +3557,115 @@
         "ratchet": "3-60",
         "bit": "F (Flat)"
       }
+    },
+    {
+      "code": "CX-04",
+      "series": "CX",
+      "nameZh": "紅蓮死神 T4-70K",
+      "nameJa": "ヘルズリーパー T4-70K",
+      "parts": {
+        "lockChip": "紅蓮 (Hells)",
+        "mainBlade": "死神 (Reaper)",
+        "overBlade": "",
+        "assistBlade": "T (Turn)",
+        "ratchet": "4-70",
+        "bit": "K (Kick)"
+      },
+      "nameEn": "Battle Entry Set C",
+      "img": "./beyblade-img/combos/CX-04.webp"
+    },
+    {
+      "code": "CX-05",
+      "series": "CX",
+      "nameZh": "妖狐筆觸 J9-70GR",
+      "nameJa": "フォックスブラッシュ J9-70GR",
+      "parts": {
+        "lockChip": "妖狐 (Fox)",
+        "mainBlade": "筆觸 (Brush)",
+        "overBlade": "",
+        "assistBlade": "J (Jaggy)",
+        "ratchet": "9-70",
+        "bit": "GR (Gear Rush)"
+      },
+      "nameEn": "Random Booster Vol.6",
+      "img": "./beyblade-img/combos/CX05.webp"
+    },
+    {
+      "code": "CX-06",
+      "series": "CX",
+      "nameZh": "天馬爆裂 A5-60T",
+      "nameJa": "ペガサスブラスト A5-60T",
+      "parts": {
+        "lockChip": "天馬 (Pegasus)",
+        "mainBlade": "爆裂 (Blast)",
+        "overBlade": "",
+        "assistBlade": "A (Assault)",
+        "ratchet": "5-60",
+        "bit": "T (Taper)"
+      },
+      "nameEn": "Fox Brush Select",
+      "img": "./beyblade-img/combos/CX06.webp"
+    },
+    {
+      "code": "CX-11",
+      "series": "CX",
+      "nameZh": "帝王威能改造組",
+      "nameJa": "CX-11 エンペラーマイトデッキセット",
+      "nameEn": "Emperor Might Deck Set",
+      "img": "./beyblade-img/combos/CX11.webp",
+      "parts": {
+        "lockChip": "帝王 (Emperor)",
+        "mainBlade": "威能 (Might)",
+        "overBlade": "",
+        "assistBlade": "H (Heavy)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "CX-16",
+      "series": "CX",
+      "nameZh": "CX-16 極限衝擊對戰組C",
+      "nameJa": "CX-16 スタートダッシュセットC",
+      "nameEn": "Start Dash Set C",
+      "img": "./beyblade-img/combos/CX-16.webp",
+      "parts": {
+        "lockChip": "龍王 (Bahamut)",
+        "mainBlade": "閃擊 (Blitz)",
+        "overBlade": "B B破裂 (Break)",
+        "assistBlade": "K (Knuckle)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "CX-00-eva",
+      "series": "CX",
+      "nameZh": "CX-00 福音戰士改造組",
+      "nameJa": "CX-00 セット エヴァンゲリオンデッキセット",
+      "nameEn": "Evangelion Deck Set",
+      "img": "./beyblade-img/combos/CX00-eva-unit01-top.webp",
+      "parts": {
+        "lockChip": "EVA 初號機 (EVAUnit-01)",
+        "mainBlade": "閃焰 (Flare)",
+        "overBlade": "",
+        "assistBlade": "O (Odd)",
+        "ratchet": "3-60",
+        "bit": "F (Flat)"
+      }
+    },
+    {
+      "code": "BXG-07",
+      "series": "BX",
+      "nameZh": "BXG-07 隨機強化組 雷霆天龍 1-60F",
+      "nameJa": "BX-00 ランダムブースター ライトニングエルドラゴ1-60F",
+      "nameEn": "Random Booster Lightning L-Drago 1-60F",
+      "img": "./beyblade-img/combos/BXG07-v2.webp",
+      "parts": {
+        "blade": "雷霆天龍（上撃型） (LightningL-Drago(Upper))",
+        "ratchet": "1-60",
+        "bit": "F (Flat)"
+      }
     }
   ],
   "parts": {
@@ -3668,7 +3777,9 @@
       "暴龍 (T-Rex)",
       "滄龍 (Mosasaurus)",
       "棘龍 (Spinosaurus)",
-      "風神翼龍 (Quetzalcoatlus)"
+      "風神翼龍 (Quetzalcoatlus)",
+      "惡魔勇氣",
+      "雷霆天龍"
     ],
     "lockChips": [
       "蒼龍 (Dran)",

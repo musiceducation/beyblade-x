@@ -79,6 +79,15 @@
         <h1>BEYBATTLE</h1>
       </div>
     </div>
+
+    <nav class="app-nav" aria-label="主界面">
+      <button type="button" class="app-nav-btn active" data-view="battle">⚔ 對戰計分</button>
+      <button type="button" class="app-nav-btn" data-view="tournament">📋 選手 · 賽程</button>
+      <button type="button" class="app-nav-btn" data-view="camera">📷 鏡頭</button>
+      <button type="button" class="app-nav-btn" data-view="log">📝 戰報</button>
+      <button type="button" class="app-nav-btn" data-view="replay">🎬 回放</button>
+    </nav>
+
     <div class="header-controls">
       <select id="session-select" class="session-select" aria-label="比賽場次" hidden>
         <option value="junior" selected>A 組</option>
@@ -91,47 +100,74 @@
         <option value="semi">準決賽</option>
         <option value="final">決賽</option>
       </select>
-      <label class="header-broadcast" title="OBS / 雲端廣播狀態">
-        <select id="broadcast-status-select" class="session-select session-select--compact" aria-label="廣播狀態">
-          <option value="live">進行中</option>
-          <option value="break">休息</option>
-          <option value="delay">延遲</option>
-        </select>
-        <input id="broadcast-message-input" class="broadcast-message-input" type="text" placeholder="廣播訊息（選填）" maxlength="200">
-      </label>
-      <label class="header-station" title="計分台名稱">
-        <input id="station-name-input" class="station-name-input" type="text" placeholder="台 1" maxlength="40" aria-label="計分台名稱">
-      </label>
-      <select id="layout-mode-select" class="session-select session-select--compact layout-mode-select" aria-label="畫面比例模式" title="切換顯示比例預設">
-        <option value="auto">🖥 自動版面</option>
-        <option value="compact">📱 手機精簡版</option>
-        <option value="ipad">📲 iPad 觸控版</option>
-        <option value="desktop">💻 電腦標準版</option>
-        <option value="hdmi-1080">📺 1920×1080 FHD</option>
-        <option value="hdmi-2k">🖥 2560×1440 2K</option>
-        <option value="hdmi-4k">🏟 3840×2160 4K</option>
-      </select>
-      <div class="header-audio-pills" aria-label="語音與錄影快速開關">
-        <label class="header-toggle-pill" title="3-2-1 Go Shoot 語音音效">
-          <input type="checkbox" id="voice-countdown" checked> <span>🔊 321</span>
-        </label>
-        <label class="header-toggle-pill" title="得分語音播報">
-          <input type="checkbox" id="voice-finish" checked> <span>🗣 語音</span>
-        </label>
-        <label class="header-toggle-pill" title="3-2-1 倒數結束後自動開始錄影">
-          <input type="checkbox" id="auto-record-on-launch" checked> <span>⏺ 自動錄</span>
-        </label>
-        <label class="header-toggle-pill" title="背景音樂 (B)">
-          <input type="checkbox" id="arena-bgm-quick" checked> <span>🎵 BGM <kbd class="key-hint">B</kbd></span>
-        </label>
-      </div>
-      <button id="btn-fullscreen" class="btn btn-ghost" title="全螢幕 (F)">⛶ <kbd class="key-hint">F</kbd></button>
-      <button id="btn-shortcuts-help" class="btn btn-ghost" type="button" title="全部快捷鍵 (?)">? <kbd class="key-hint">?</kbd></button>
-      <button id="btn-event-checklist" class="btn btn-ghost" type="button" title="開賽檢查" hidden>✅</button>
-      <button id="btn-admin-settings" class="btn btn-ghost" type="button" title="管理設定">⚙</button>
-      <button id="btn-platform-room" class="btn btn-ghost" type="button" title="連接雲端房">☁</button>
+
+      <button type="button" class="header-action-pill" data-inline-edit="1" title="編輯雙方 3on3 陣容、頭像與台詞">⚙ 陣容</button>
+      <button id="btn-swap-scoreboard" class="header-action-pill" type="button" title="紅藍換位並同步 MatchMaster (S)">⇄ 換位</button>
+      <button id="btn-next-battle" class="header-action-pill" type="button" title="進入下一局 (N)">下一局</button>
+      <button id="btn-fullscreen" class="header-action-pill header-icon-pill" title="全螢幕 (F)">⛶</button>
       <span id="platform-room-badge" class="platform-room-badge" hidden></span>
-      <button id="btn-reset-match" class="btn btn-ghost" type="button">重置</button>
+
+      <details class="header-more-menu" id="header-more-menu">
+        <summary class="header-action-pill" title="更多工具、音效開關與設定">⋯ 更多</summary>
+        <div class="header-more-popover">
+          <div class="header-more-section">
+            <span class="header-more-label">快捷控制</span>
+            <div class="header-more-grid">
+              <button id="btn-manual-record" class="header-action-pill btn-manual-record" type="button" aria-pressed="false" title="手動錄影 (V)">⏺ 錄影 <kbd class="key-hint">V</kbd></button>
+              <button id="btn-argue-replay" class="header-action-pill" type="button" title="重播 (R)">↺ 重播 <kbd class="key-hint">R</kbd></button>
+              <button id="btn-undo-finish" class="header-action-pill" type="button" disabled title="撤銷 (Z)">↩ 撤銷 <kbd class="key-hint">Z</kbd></button>
+              <button id="btn-reset-match" class="header-action-pill" type="button">重置比分</button>
+            </div>
+          </div>
+
+          <div class="header-more-section">
+            <span class="header-more-label">音效與錄影開關</span>
+            <div class="header-more-grid">
+              <label class="header-toggle-pill" title="3-2-1 Go Shoot 語音音效">
+                <input type="checkbox" id="voice-countdown" checked> <span>🔊 321</span>
+              </label>
+              <label class="header-toggle-pill" title="得分語音播報">
+                <input type="checkbox" id="voice-finish" checked> <span>🗣 語音</span>
+              </label>
+              <label class="header-toggle-pill" title="3-2-1 倒數結束後自動開始錄影">
+                <input type="checkbox" id="auto-record-on-launch" checked> <span>⏺ 自動錄</span>
+              </label>
+              <label class="header-toggle-pill" title="背景音樂 (B)">
+                <input type="checkbox" id="arena-bgm-quick" checked> <span>🎵 BGM</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="header-more-section">
+            <span class="header-more-label">顯示與廣播</span>
+            <select id="layout-mode-select" class="session-select session-select--compact layout-mode-select" aria-label="畫面比例模式" title="切換顯示比例預設">
+              <option value="auto">🖥 自動版面</option>
+              <option value="compact">📱 手機精簡版</option>
+              <option value="ipad">📲 iPad 觸控版</option>
+              <option value="desktop">💻 電腦標準版</option>
+              <option value="hdmi-1080">📺 1920×1080 FHD</option>
+              <option value="hdmi-2k">🖥 2560×1440 2K</option>
+              <option value="hdmi-4k">🏟 3840×2160 4K</option>
+            </select>
+            <div class="header-more-row">
+              <select id="broadcast-status-select" class="session-select session-select--compact" aria-label="廣播狀態">
+                <option value="live">進行中</option>
+                <option value="break">休息</option>
+                <option value="delay">延遲</option>
+              </select>
+              <input id="station-name-input" class="station-name-input" type="text" placeholder="台 1" maxlength="40" aria-label="計分台名稱">
+            </div>
+            <input id="broadcast-message-input" class="broadcast-message-input" type="text" placeholder="廣播訊息（選填）" maxlength="200">
+          </div>
+
+          <div class="header-more-section header-more-footer">
+            <button id="btn-platform-room" class="header-action-pill" type="button" title="連接雲端房">☁ 雲端房</button>
+            <button id="btn-admin-settings" class="header-action-pill" type="button" title="管理設定">⚙ 設定</button>
+            <button id="btn-shortcuts-help" class="header-action-pill" type="button" title="全部快捷鍵 (?)">? 快捷鍵</button>
+            <button id="btn-event-checklist" class="header-action-pill" type="button" title="開賽檢查" hidden>✅</button>
+          </div>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -169,16 +205,9 @@
     </form>
   </details>
 
-  <nav class="app-nav" aria-label="主界面">
-    <button type="button" class="app-nav-btn active" data-view="battle">⚔ 對戰計分</button>
-    <button type="button" class="app-nav-btn" data-view="tournament">📋 選手 · 賽程</button>
-    <button type="button" class="app-nav-btn" data-view="camera">📷 鏡頭</button>
-    <button type="button" class="app-nav-btn" data-view="log">📝 戰報</button>
-    <button type="button" class="app-nav-btn" data-view="replay">🎬 戰鬥回放</button>
-  </nav>
-
   <main class="arena-layout">
     <div id="view-battle" class="app-view active">
+    <div id="inline-climax-mount" class="inline-climax-mount"></div>
     <!-- Scoreboard -->
     <section class="scoreboard" aria-label="Scoreboard">
       <div class="broadcast-rail broadcast-rail-red" id="broadcast-rail-p1" aria-hidden="true"></div>
@@ -186,11 +215,6 @@
       <article class="player-card player-red" data-player="1">
         <div class="player-header">
           <input type="text" id="name-p1" class="player-name" value="Blader 1" maxlength="16" aria-label="Player 1 name">
-          <div class="stage-card-head-actions">
-            <span id="p1-room-sync-slot"></span>
-            <button type="button" class="deck-mini-btn" data-inline-entrance="1" title="播放紅方 3on3 選手進場動畫">🎬 進場</button>
-            <button type="button" class="deck-mini-btn" data-inline-edit="1" title="編輯 3on3 陀螺陣容與台詞">⚙ 陣容</button>
-          </div>
         </div>
         <div class="score-display">
           <span id="score-p1" class="score-num">0</span>
@@ -200,7 +224,6 @@
             <button type="button" class="btn-score-adj" data-player="1" data-delta="1" title="加 1 分">+</button>
           </div>
         </div>
-        <div id="p1-stage-deck" class="stage-inline-deck" aria-label="紅方 3on3 陀螺陣容"></div>
         <div class="finish-buttons">
           <button class="btn-finish spin" data-player="1" data-type="spin" title="紅方殘存 +1 (1)">
             <span class="finish-icon">🌀</span>
@@ -239,35 +262,23 @@
           <span class="climax-score-colon">:</span>
           <span id="climax-score-p2">0</span>
         </div>
+        <div class="climax-tag-pill">3on3 BATTLE</div>
+        <button id="btn-open-stage-entrance" class="climax-entrance-cta" type="button" style="width:100%;justify-content:center" title="播放選手 3on3 進場動畫">🎬 播放選手入場</button>
         <div class="timer-block">
           <span id="launch-timer" class="launch-timer" hidden>Ready</span>
-          <button id="btn-launch" class="btn btn-launch" style="white-space:nowrap" title="進入鏡頭錄影 / Go Shoot 倒數 (L)">🚀 Go Shoot 錄影 <kbd class="key-hint">L</kbd></button>
+          <button id="btn-launch" class="stage-ctrl-btn is-accent" style="width:100%;justify-content:center;padding:11px 14px;white-space:nowrap" title="進入鏡頭錄影 / Go Shoot 倒數 (L)">🚀 進入計分錄影 <kbd class="key-hint">L</kbd></button>
         </div>
-        <button id="btn-open-stage-entrance" class="btn btn-ghost btn-sm nav-stage-btn" type="button" style="width:100%;justify-content:center" title="播放選手 3on3 進場動畫">🎬 選手進場</button>
         <audio id="go-shoot-audio" preload="auto" src="321goshoot.m4a"></audio>
         <audio id="finish-audio-spin" preload="auto" src="finish-spin.mp3"></audio>
         <audio id="finish-audio-burst" preload="auto" src="finish-burst.mp3"></audio>
         <audio id="finish-audio-over" preload="auto" src="finish-over.mp3"></audio>
         <audio id="finish-audio-extreme" preload="auto" src="finish-extreme.mp3"></audio>
         <audio id="arena-bgm" preload="none"></audio>
-        <div class="vs-actions-grid">
-          <button id="btn-manual-record" class="btn btn-ghost btn-sm btn-manual-record" type="button" aria-pressed="false" title="手動錄影 (V)">⏺ 開始錄影 <kbd class="key-hint">V</kbd></button>
-          <button id="btn-swap-scoreboard" class="btn btn-ghost btn-sm" type="button" title="換位 (S)">⇄ 換位 <kbd class="key-hint">S</kbd></button>
-          <button id="btn-next-battle" class="btn btn-ghost btn-sm" title="下一局 (N)">下一局 <kbd class="key-hint">N</kbd></button>
-          <button id="btn-argue-replay" class="btn btn-ghost btn-sm" type="button" title="重播 (R)">↺ 重播 <kbd class="key-hint">R</kbd></button>
-          <button id="btn-undo-finish" class="btn btn-ghost btn-sm" type="button" disabled title="撤銷 (Z)">↩ 撤銷 <kbd class="key-hint">Z</kbd></button>
-          <button type="button" class="btn btn-ghost btn-sm" data-inline-edit="1" title="編輯雙方 3on3 陣容與台詞">⚙ 陣容</button>
-        </div>
       </div>
 
       <article class="player-card player-blue" data-player="2">
         <div class="player-header">
           <input type="text" id="name-p2" class="player-name" value="Blader 2" maxlength="16" aria-label="Player 2 name">
-          <div class="stage-card-head-actions">
-            <span id="p2-room-sync-slot"></span>
-            <button type="button" class="deck-mini-btn" data-inline-entrance="2" title="播放藍方 3on3 選手進場動畫">🎬 進場</button>
-            <button type="button" class="deck-mini-btn" data-inline-edit="1" title="編輯 3on3 陀螺陣容與台詞">⚙ 陣容</button>
-          </div>
         </div>
         <div class="score-display">
           <span id="score-p2" class="score-num">0</span>
@@ -277,7 +288,6 @@
             <button type="button" class="btn-score-adj" data-player="2" data-delta="1" title="加 1 分">+</button>
           </div>
         </div>
-        <div id="p2-stage-deck" class="stage-inline-deck" aria-label="藍方 3on3 陀螺陣容"></div>
         <div class="finish-buttons">
           <button class="btn-finish spin" data-player="2" data-type="spin" title="藍方殘存 +1 (7)">
             <span class="finish-icon">🌀</span>
