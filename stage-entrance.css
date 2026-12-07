@@ -2506,3 +2506,10 @@ body.stage-theme-neon .climax-center {
     font-size: 10.5px !important;
   }
 }
+
+/* Prevent iOS Safari / WKWebView auto-zoom on input/select focus */
+@media (max-width: 900px), (pointer: coarse) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
