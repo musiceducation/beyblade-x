@@ -353,15 +353,18 @@
         const bitRaw = entry.bit || prod?.parts?.bit || '';
         const bitShort = String(bitRaw).split(' ')[0];
         const type = guessBladeType(prod, bitRaw);
-        const fullName = prod?.nameZh || prod?.nameEn || entry.code || '未命名陀螺';
+        const combo = [ratchet, bitShort].filter(Boolean).join(' ');
+        const rawName = String(prod?.nameZh || prod?.nameEn || entry.code || '未命名陀螺').trim();
+        const baseName = rawName.replace(/\s+\d-\d{2}[A-Za-z0-9\-]*.*$/, '').trim() || rawName;
+        const fullName = combo ? `${baseName} ${combo}` : baseName;
         return {
           empty: false,
           code: prod?.code || entry.code,
           fullName,
-          shortName: String(fullName).split(' ')[0],
+          shortName: baseName,
           ratchet,
           bit: bitRaw,
-          combo: [ratchet, bitShort].filter(Boolean).join(' '),
+          combo,
           img: resolveImgUrl(prod?.img || ''),
           type,
         };
@@ -386,15 +389,18 @@
         const bitRaw = entry.bit || prod?.parts?.bit || '';
         const bitShort = String(bitRaw).split(' ')[0];
         const type = guessBladeType(prod, bitRaw);
-        const fullName = prod?.nameZh || prod?.nameEn || entry.code || '未命名陀螺';
+        const combo = [ratchet, bitShort].filter(Boolean).join(' ');
+        const rawName = String(prod?.nameZh || prod?.nameEn || entry.code || '未命名陀螺').trim();
+        const baseName = rawName.replace(/\s+\d-\d{2}[A-Za-z0-9\-]*.*$/, '').trim() || rawName;
+        const fullName = combo ? `${baseName} ${combo}` : baseName;
         return {
           empty: false,
           code: prod?.code || entry.code,
           fullName,
-          shortName: String(fullName).split(' ')[0],
+          shortName: baseName,
           ratchet,
           bit: bitRaw,
-          combo: [ratchet, bitShort].filter(Boolean).join(' '),
+          combo,
           img: resolveImgUrl(prod?.img || ''),
           type,
         };
