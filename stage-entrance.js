@@ -5,21 +5,41 @@
   'use strict';
 
   const DECK_STORAGE_KEY = 'beyblade-x-stage-decks-v1';
+  const THEME_STORAGE_KEY = 'beyblade-x-stage-theme-v1';
+  const ORG_LOGO_STORAGE_KEY = 'beyblade-x-org-logo-v1';
+  const BGM_VOL_STORAGE_KEY = 'beyblade-x-stage-bgm-vol-v1';
   const STEP_DURATIONS = { 0: 2100, 1: 2200, 2: 2200, 3: 2200 }; // 0: Profile STANDBY -> 1..3: Blades 01..03 -> 4: Profile LOCKED
+
+  const ENTRANCE_BGM_PRESETS = [
+    { id: 'cyber-rush', label: '⚡ Cyber Rush（電競疾走）', bpm: 138, notes: [220, 261.63, 329.63, 392, 329.63, 293.66, 329.63, 440] },
+    { id: 'ignition', label: '🔥 Final Ignition（決賽烈焰）', bpm: 146, notes: [196, 233.08, 293.66, 349.23, 392, 349.23, 293.66, 261.63] },
+    { id: 'titanium', label: '🛡 Titanium Pulse（鋼鐵脈衝）', bpm: 128, notes: [164.81, 196, 246.94, 329.63, 293.66, 246.94, 196, 220] },
+    { id: 'champion', label: '🏆 Champion Anthem（王者凱歌）', bpm: 132, notes: [261.63, 329.63, 392, 523.25, 493.88, 392, 440, 523.25] },
+    { id: 'apex', label: '🌌 Apex Storm（極限風暴）', bpm: 152, notes: [246.94, 293.66, 369.99, 440, 493.88, 440, 369.99, 329.63] },
+    { id: 'none', label: '🔇 無進場音樂', bpm: 120, notes: [] },
+  ];
 
   let catalog = [];
   let catalogParts = { ratchets: [], bits: [] };
+  let catalogPartImages = { blade: {}, lockChip: {}, mainBlade: {}, overBlade: {}, assistBlade: {}, ratchet: {}, bit: {} };
   let assetPrefix = './';
   let catalogLoaded = false;
 
   const ui = {
     open: false,
-    mode: 'climax',      // 'climax' | 'entrance'
+    mode: 'climax',      // 'climax' | 'entrance' | 'roster'
     activePlayer: 1,     // 1 | 2
-    step: 0,             // 0..2: blade 1..3, 3: profile
+    step: 0,             // 0: profile standby, 1..3: blades, 4: profile locked
     activeBey: { 1: 0, 2: 0 }, // Which Beyblade (0..2) each player is currently fielding
     openPopoverSide: 0,  // 0 | 1 | 2
     sfxEnabled: true,
+    directScoreOpen: false,
+    roundLog: [],        // [{ r: 1, side: 1|2, label: '藍持久+1' }]
+    rosterSearch: '',
+    paradeQueue: [],
+    paradeIndex: -1,
+    bgmTimer: null,
+    bgmVol: Number(localStorage.getItem(BGM_VOL_STORAGE_KEY) || 35) || 35,
     timer: null,
     clockTimer: null,
     overlay: null,
@@ -97,6 +117,7 @@
             ratchets: Array.isArray(data?.parts?.ratchets) ? data.parts.ratchets : [],
             bits: Array.isArray(data?.parts?.bits) ? data.parts.bits : [],
           };
+          catalogPartImages = (data?.partImages && typeof data.partImages === 'object') ? data.partImages : catalogPartImages;
           assetPrefix = c.prefix;
           catalogLoaded = true;
           return catalog;
@@ -104,6 +125,111 @@
       } catch (_) {}
     }
     return catalog;
+  }
+
+  function resolvePartThumb(slot, rawVal) {
+    if (!rawVal) return '';
+    const map = catalogPartImages?.[slot];
+    if (!map || typeof map !== 'object') return '';
+    const v = String(rawVal).trim();
+    if (map[v]) return resolveImgUrl(map[v]);
+    const shortCode = v.split(/\s+/)[0].toUpperCase();
+    for (const [k, img] of Object.entries(map)) {
+      if (k.toUpperCase() === v.toUpperCase() || k.split(/\s+/)[0].toUpperCase() === shortCode) {
+        return resolveImgUrl(img);
+      }
+    }
+    return '';
+  }
+
+  function getOrganizerLogo() {
+    if (typeof window !== 'undefined' && window.__mmOrganizerLogo) return window.__mmOrganizerLogo;
+    try { return localStorage.getItem(ORG_LOGO_STORAGE_KEY) || ''; } catch (_) { return ''; }
+  }
+
+  function applyStageTheme(theme) {
+    const t = ['flame', 'energy', 'neon'].includes(theme) ? theme : 'flame';
+    document.body.classList.remove('stage-theme-energy', 'stage-theme-neon');
+    if (t === 'energy') document.body.classList.add('stage-theme-energy');
+    if (t === 'neon') document.body.classList.add('stage-theme-neon');
+    try { localStorage.setItem(THEME_STORAGE_KEY, t); } catch (_) {}
+    const sel = document.getElementById('stage-theme-select');
+    if (sel && sel.value !== t) sel.value = t;
+  }
+
+  function stopEntranceBgm() {
+    if (ui.bgmTimer) {
+      clearInterval(ui.bgmTimer);
+      ui.bgmTimer = null;
+    }
+  }
+
+  function playEntranceBgm(bgmId) {
+    stopEntranceBgm();
+    if (!bgmId || bgmId === 'none' || ui.bgmVol <= 0) return;
+    const preset = ENTRANCE_BGM_PRESETS.find((p) => p.id === bgmId) || ENTRANCE_BGM_PRESETS[0];
+    if (!preset || !preset.notes.length) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ui.audioCtx) ui.audioCtx = new AC();
+      if (ui.audioCtx.state === 'suspended') ui.audioCtx.resume().catch(() => {});
+      let stepIdx = 0;
+      const intervalMs = Math.round((60 / preset.bpm) * 500);
+      const tick = () => {
+        if (!ui.audioCtx || ui.bgmVol <= 0) return;
+        const now = ui.audioCtx.currentTime;
+        const vol = Math.max(0.01, Math.min(0.22, (ui.bgmVol / 100) * 0.22));
+        const freq = preset.notes[stepIdx % preset.notes.length];
+        const osc = ui.audioCtx.createOscillator();
+        const sub = ui.audioCtx.createOscillator();
+        const gain = ui.audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+        sub.type = 'triangle';
+        sub.frequency.setValueAtTime(freq / 2, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + (intervalMs / 1000) * 0.9);
+        osc.connect(gain);
+        sub.connect(gain);
+        gain.connect(ui.audioCtx.destination);
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + (intervalMs / 1000) * 0.95);
+        sub.stop(now + (intervalMs / 1000) * 0.95);
+        stepIdx++;
+      };
+      tick();
+      ui.bgmTimer = setInterval(tick, intervalMs);
+    } catch (_) {}
+  }
+
+  function reorderPlayerBlade(side, idx, dir) {
+    const s = Number(side) === 2 ? 2 : 1;
+    const from = Number(idx);
+    const to = from + Number(dir);
+    if (to < 0 || to > 2) return;
+    const p = getPlayerInfo(s);
+    const beys = p.blades.map((b) => ({ code: b.code, ratchet: b.ratchet || '', bit: b.bit || '' }));
+    const tmp = beys[from];
+    beys[from] = beys[to];
+    beys[to] = tmp;
+    const saved = loadSavedDecks()[p.name] || {};
+    savePlayerDeck(p.name, {
+      ...saved,
+      beys,
+      codes: beys.map((x) => x.code),
+      quote: p.quote,
+      avatar: p.avatar,
+      bgm: p.bgm || saved.bgm || (s === 1 ? 'cyber-rush' : 'ignition'),
+      manualOverride: true,
+    });
+    if (ui.activeBey[s] === from) ui.activeBey[s] = to;
+    else if (ui.activeBey[s] === to) ui.activeBey[s] = from;
+    renderInlineScoreboardDecks();
+    renderLiveActiveBeyHuds();
+    if (ui.open) renderStage();
   }
 
   function loadSavedDecks() {
@@ -334,6 +460,7 @@
     const activeIdx = Math.max(0, Math.min(2, Number(ui.activeBey[side]) || 0));
     const roomQuote = roomMeta?.quote || roomMeta?.parts?.quote || '';
     const roomAvatar = roomMeta?.avatar || roomMeta?.parts?.avatar || '';
+    const roomBgm = roomMeta?.bgm || roomMeta?.parts?.bgm || '';
     return {
       side,
       name,
@@ -343,6 +470,7 @@
       activeBlade: blades[activeIdx] || blades[0],
       quote: saved.quote || roomQuote || (side === 1 ? '「全力出擊！」' : '「決勝一擊！」'),
       avatar: saved.avatar || roomAvatar || '',
+      bgm: saved.bgm || roomBgm || (side === 1 ? 'cyber-rush' : 'ignition'),
       codes: blades.map((b) => (b.empty ? '' : b.code)),
       blades,
     };
@@ -468,6 +596,20 @@
       ui.timer = setTimeout(() => {
         ui.step += 1;
         renderStage();
+        if (ui.step === 4 && ui.paradeQueue.length && ui.paradeIndex >= 0 && ui.paradeIndex < ui.paradeQueue.length - 1) {
+          ui.timer = setTimeout(() => {
+            ui.paradeIndex += 1;
+            const nextName = ui.paradeQueue[ui.paradeIndex];
+            const n1 = document.getElementById('name-p1');
+            if (n1 && nextName) {
+              n1.value = nextName.slice(0, 16);
+              n1.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            ui.activePlayer = 1;
+            ui.step = 0;
+            renderStage();
+          }, 2800);
+        }
       }, wait);
     }
   }
@@ -543,7 +685,20 @@
 
   function renderClimaxBoard(p1, p2) {
     const target = typeof window.getMatchTarget === 'function' ? window.getMatchTarget() : 4;
+    const orgLogo = getOrganizerLogo();
+    const renderPartsStrip = (b) => {
+      const rImg = resolvePartThumb('ratchet', b.ratchet);
+      const bImg = resolvePartThumb('bit', b.bit);
+      const bShort = String(b.bit || '').split(/\s+/)[0];
+      if (!rImg && !bImg) return '';
+      return `
+        <div class="climax-parts-strip">
+          ${b.ratchet ? `<div class="climax-part-chip">${rImg ? `<img src="${escapeHtml(rImg)}" alt="${escapeHtml(b.ratchet)}">` : ''}<span>${escapeHtml(b.ratchet)}</span></div>` : ''}
+          ${bShort ? `<div class="climax-part-chip">${bImg ? `<img src="${escapeHtml(bImg)}" alt="${escapeHtml(bShort)}">` : ''}<span>${escapeHtml(bShort)}</span></div>` : ''}
+        </div>`;
+    };
     const renderSide = (p, isRight) => {
+      const bgmObj = ENTRANCE_BGM_PRESETS.find((x) => x.id === p.bgm);
       const cards = p.blades.map((b, idx) => {
         const isSelected = idx === p.activeIdx;
         if (b.empty) {
@@ -555,7 +710,7 @@
             </div>`;
         }
         return `
-          <div class="climax-blade-card ${isSelected ? 'is-selected-bey' : ''}" data-pick-active-side="${p.side}" data-pick-active-idx="${idx}" title="點擊設為本局出戰陀螺">
+          <div class="climax-blade-card ${isSelected ? 'is-selected-bey' : ''}" data-pick-active-side="${p.side}" data-pick-active-idx="${idx}" title="點擊放大編輯配件或設為出戰陀螺">
             <div class="climax-card-top">
               <span>#${idx + 1} BLADE</span>
               ${isSelected ? '<span class="active-bey-badge">⚡ 出戰中</span>' : `<span class="type-badge ${b.type.key}">${b.type.short}</span>`}
@@ -563,12 +718,17 @@
             <div class="climax-blade-img-wrap">
               ${b.img ? `<img src="${escapeHtml(b.img)}" alt="${escapeHtml(b.fullName)}">` : '<span style="font-size:48px">🌀</span>'}
             </div>
-            <div style="text-align:center">
+            <div style="text-align:center;width:100%">
               <div class="climax-blade-name">${escapeHtml(b.fullName)}</div>
               ${b.combo ? `<div class="combo-parts-pill">${escapeHtml(b.combo)}</div>` : ''}
               <div class="climax-blade-meta" style="justify-content:center">
                 <span>${escapeHtml(b.code)}</span>
                 <span class="type-badge ${b.type.key}">${b.type.short}</span>
+              </div>
+              ${renderPartsStrip(b)}
+              <div class="climax-reorder-row">
+                <button type="button" class="climax-reorder-btn" data-reorder-side="${p.side}" data-reorder-idx="${idx}" data-reorder-dir="-1" ${idx === 0 ? 'disabled' : ''}>◀ 前移</button>
+                <button type="button" class="climax-reorder-btn" data-reorder-side="${p.side}" data-reorder-idx="${idx}" data-reorder-dir="1" ${idx === 2 ? 'disabled' : ''}>後移 ▶</button>
               </div>
             </div>
           </div>`;
@@ -583,18 +743,49 @@
                 ${sourceBadgeHtml(p)}
               </div>
               <div class="climax-player-name" data-inline-rename="${p.side}" title="點擊直接更改選手名稱">${escapeHtml(p.name)}</div>
+              ${bgmObj && bgmObj.id !== 'none' ? `<div class="climax-player-bgm-chip">🎵 ${escapeHtml(bgmObj.label.replace(/^[^\s]+\s/, '').split('（')[0])}</div>` : ''}
             </div>
           </div>
           <div class="climax-deck-row">${cards}</div>
         </div>`;
     };
 
+    const roundPillsHtml = ui.roundLog.length
+      ? `<div class="climax-round-pills">${ui.roundLog.slice(-6).map((item) => `<span class="climax-round-pill is-p${item.side}">R${item.r} ${escapeHtml(item.label)}</span>`).join('')}</div>`
+      : '';
+
+    const directScoreHtml = ui.directScoreOpen ? `
+      <div class="climax-direct-score-panel">
+        <div class="climax-direct-score-cols">
+          <div class="climax-direct-col is-p1">
+            <div class="climax-direct-col-head">P1 得分</div>
+            <button type="button" class="climax-score-btn" data-direct-score="1:spin"><span>🌀 持久</span><strong>+1</strong></button>
+            <button type="button" class="climax-score-btn" data-direct-score="1:over"><span>⬆ 擊飛</span><strong>+2</strong></button>
+            <button type="button" class="climax-score-btn" data-direct-score="1:burst"><span>💥 爆裂</span><strong>+2</strong></button>
+            <button type="button" class="climax-score-btn" data-direct-score="1:extreme"><span>⚡ 極限</span><strong>+3</strong></button>
+          </div>
+          <div class="climax-direct-col is-p2">
+            <div class="climax-direct-col-head">P2 得分</div>
+            <button type="button" class="climax-score-btn" data-direct-score="2:spin"><span>🌀 持久</span><strong>+1</strong></button>
+            <button type="button" class="climax-score-btn" data-direct-score="2:over"><span>⬆ 擊飛</span><strong>+2</strong></button>
+            <button type="button" class="climax-score-btn" data-direct-score="2:burst"><span>💥 爆裂</span><strong>+2</strong></button>
+            <button type="button" class="climax-score-btn" data-direct-score="2:extreme"><span>⚡ 極限</span><strong>+3</strong></button>
+          </div>
+        </div>
+        <div class="climax-direct-util-row">
+          <button type="button" class="climax-direct-util-btn" data-direct-undo="1">↩ 撤銷</button>
+          <button type="button" class="climax-direct-util-btn" data-direct-reset="1">↺ 0:0</button>
+        </div>
+        ${roundPillsHtml}
+      </div>` : roundPillsHtml;
+
     return `
       <div class="climax-board">
         <div class="climax-header-row">
           <div class="climax-pills">
+            ${orgLogo ? `<img class="climax-org-logo" src="${escapeHtml(orgLogo)}" alt="主辦標誌">` : ''}
             <span class="climax-pill-hot">🔥 焦點對戰 LIVE</span>
-            <span class="climax-pill-sub">點擊陀螺即可指定本局出戰（無需固定順序）</span>
+            <span class="climax-pill-sub climax-pill-hint">點擊陀螺可放大改配件或設為出戰</span>
           </div>
           <span class="climax-pill-sub">⚡ 先達 ${target} 分勝</span>
         </div>
@@ -604,6 +795,8 @@
             <div class="climax-center-label">🔥 MATCHUP 🔥</div>
             <div class="climax-score-num">${p1.score} : ${p2.score}</div>
             <div class="climax-tag-pill">3on3 BATTLE</div>
+            <button type="button" class="climax-direct-score-toggle ${ui.directScoreOpen ? 'is-open' : ''}" data-toggle-direct-score="1">${ui.directScoreOpen ? '▲ 收起直接計分' : '⚡ 直接計分'}</button>
+            ${directScoreHtml}
             <button type="button" class="climax-entrance-cta" data-launch-entrance="1">🎬 播放選手入場</button>
             <button type="button" class="stage-ctrl-btn is-accent" style="width:100%;justify-content:center;padding:10px 14px" data-start-battle-rec="1">🚀 進入計分錄影</button>
           </div>
@@ -619,6 +812,7 @@
     // STEP 0: Challenger Profile STANDBY Intro (matches t_01-t_03 in reference video!)
     if (ui.step === 0) {
       playProfileIntroSfx();
+      if (active.bgm && active.bgm !== 'none') playEntranceBgm(active.bgm);
       scheduleNextStep();
       const standbyCards = [1, 2, 3].map((n) => `
         <div class="profile-standby-card">
@@ -765,6 +959,73 @@
     renderStage();
   }
 
+  function collectAllStagePlayers() {
+    const p1 = getPlayerInfo(1);
+    const p2 = getPlayerInfo(2);
+    const map = new Map();
+    const addOne = (name, meta = {}) => {
+      const n = String(name || '').trim();
+      if (!n) return;
+      const key = normKey(n);
+      if (map.has(key)) return;
+      const saved = loadSavedDecks()[n] || {};
+      const roomMeta = getRoomLoadoutMetaForPlayer(n) || {};
+      const hasDeck = Boolean((saved.beys && saved.beys.length) || (roomMeta.beys && roomMeta.beys.length) || roomMeta.product_code);
+      const bgmId = saved.bgm || roomMeta.bgm || roomMeta.parts?.bgm || 'cyber-rush';
+      const bgmLabel = (ENTRANCE_BGM_PRESETS.find((x) => x.id === bgmId)?.label || 'Cyber Rush').replace(/^[^\s]+\s/, '').split('（')[0];
+      map.set(key, {
+        name: n,
+        avatar: meta.avatar || saved.avatar || roomMeta.avatar || roomMeta.parts?.avatar || '',
+        quote: meta.quote || saved.quote || roomMeta.quote || roomMeta.parts?.quote || '',
+        hasDeck,
+        bgmId,
+        bgmLabel,
+      });
+    };
+    addOne(p1.name, { avatar: p1.avatar, quote: p1.quote });
+    addOne(p2.name, { avatar: p2.avatar, quote: p2.quote });
+    const roomMap = (typeof window !== 'undefined' && window.__mmRoomLoadouts) || {};
+    Object.values(roomMap).forEach((item) => addOne(item?.player_name || item?.name, item));
+    const savedAll = loadSavedDecks();
+    Object.keys(savedAll).forEach((k) => addOne(k, savedAll[k]));
+    return Array.from(map.values());
+  }
+
+  function renderRosterStageView() {
+    const all = collectAllStagePlayers();
+    const q = normKey(ui.rosterSearch);
+    const list = q ? all.filter((p) => normKey(p.name).includes(q)) : all;
+    const cards = list.map((p, idx) => {
+      const av = p.avatar ? `<img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}">` : escapeHtml(p.name.slice(0, 1).toUpperCase());
+      const num = String(idx + 1).padStart(2, '0');
+      return `
+        <button type="button" class="roster-player-card" data-roster-play="${escapeHtml(p.name)}">
+          <span class="roster-player-num">${num}</span>
+          <div class="roster-player-av">${av}</div>
+          <div class="roster-player-meta">
+            <div class="roster-player-name">${escapeHtml(p.name)}</div>
+            <div class="roster-player-tags">${p.hasDeck ? '🌀 3on3 配置' : '⚔ 參賽選手'} · 🎵 ${escapeHtml(p.bgmLabel)}</div>
+          </div>
+        </button>`;
+    }).join('');
+
+    return `
+      <div class="roster-stage-wall">
+        <div class="roster-stage-top">
+          <div>
+            <div class="roster-stage-title">🏟 選手入場介紹舞台（共 ${all.length} 位）</div>
+            <div class="roster-stage-sub">點擊任何選手即時播放個人 3on3 入場動畫，或按「依序入場秀」全場輪播</div>
+          </div>
+          <div class="roster-stage-actions">
+            <input type="text" id="roster-stage-search" class="roster-stage-search" value="${escapeHtml(ui.rosterSearch)}" placeholder="🔍 搜尋選手名稱…">
+            <button type="button" class="climax-entrance-cta" style="margin:0;padding:9px 20px;font-size:14px" data-start-parade="1">🚀 依序入場秀</button>
+            <button type="button" class="stage-ctrl-btn" data-stage-mode="climax">⚔ 返回焦點對戰</button>
+          </div>
+        </div>
+        <div class="roster-stage-grid">${cards || '<div style="color:#94a3b8;padding:24px">找不到相符的選手</div>'}</div>
+      </div>`;
+  }
+
   function renderStage() {
     if (!ui.overlay) return;
     const p1 = getPlayerInfo(1);
@@ -779,6 +1040,7 @@
           <span class="stage-badge-live">🔥 BATTLE STAGE</span>
           <button type="button" class="stage-tab-btn ${ui.mode === 'climax' ? 'active' : ''}" data-stage-mode="climax">焦點對戰</button>
           <button type="button" class="stage-tab-btn ${ui.mode === 'entrance' ? 'active' : ''}" data-stage-mode="entrance">選手入場</button>
+          <button type="button" class="stage-tab-btn ${ui.mode === 'roster' ? 'active' : ''}" data-stage-mode="roster">🏟 選手舞台</button>
         </div>
         <div class="stage-topbar-right">
           ${ui.mode === 'entrance' ? `<button type="button" class="stage-ctrl-btn is-accent" data-launch-entrance="${other.side}">⇄ 切換：${escapeHtml(other.name)} (←/→)</button>` : ''}
@@ -792,7 +1054,7 @@
         </div>
       </div>
       <div class="stage-body">
-        ${ui.mode === 'climax' ? renderClimaxBoard(p1, p2) : renderEntranceView(p1, p2)}
+        ${ui.mode === 'climax' ? renderClimaxBoard(p1, p2) : (ui.mode === 'roster' ? renderRosterStageView() : renderEntranceView(p1, p2))}
       </div>`;
   }
 
@@ -975,6 +1237,9 @@
                 <button type="button" class="deck-mini-btn" id="stage-ed-av-clear-${p.side}">清除頭像</button>
               </div>
               <input type="text" id="stage-edit-quote-${p.side}" value="${escapeHtml(p.quote)}" maxlength="40" placeholder="登場台詞（例如：全力出擊！）" style="width:100%;box-sizing:border-box;padding:6px 9px;border-radius:9px;border:1px solid rgba(255,255,255,0.2);background:#070b16;color:#f8fafc;font-size:12.5px">
+              <select id="stage-edit-bgm-${p.side}" style="width:100%;box-sizing:border-box;padding:5px 8px;border-radius:9px;border:1px solid rgba(255,255,255,0.2);background:#070b16;color:#bae6fd;font-size:12px">
+                ${ENTRANCE_BGM_PRESETS.map((m) => `<option value="${escapeHtml(m.id)}"${m.id === p.bgm ? ' selected' : ''}>${escapeHtml(m.label)}</option>`).join('')}
+              </select>
             </div>
           </div>
           ${slots}
@@ -1042,6 +1307,7 @@
     ui.editor.querySelector('#stage-editor-save')?.addEventListener('click', () => {
       [p1, p2].forEach((p) => {
         const quote = ui.editor.querySelector(`#stage-edit-quote-${p.side}`)?.value?.trim() || p.quote;
+        const bgm = ui.editor.querySelector(`#stage-edit-bgm-${p.side}`)?.value || p.bgm || 'cyber-rush';
         const beys = [0, 1, 2].map((i) => ({
           code: ui.editor.querySelector(`#stage-edit-b-${p.side}-${i}`)?.value || p.codes[i],
           ratchet: ui.editor.querySelector(`#stage-edit-r-${p.side}-${i}`)?.value || '',
@@ -1049,6 +1315,7 @@
         }));
         savePlayerDeck(p.name, {
           quote,
+          bgm,
           avatar: draftAvatars[p.side] || '',
           beys,
           codes: beys.map((x) => x.code),
@@ -1136,7 +1403,10 @@
 
   function closeStageOverlay() {
     ui.open = false;
+    ui.paradeQueue = [];
+    ui.paradeIndex = -1;
     clearStepTimer();
+    stopEntranceBgm();
     if (ui.clockTimer) {
       clearInterval(ui.clockTimer);
       ui.clockTimer = null;
@@ -1178,7 +1448,82 @@
       }
     }
 
-    // Handle clicks inside the inline Climax Board (#inline-climax-mount)
+    // Handle clicks inside the inline Climax Board (#inline-climax-mount) OR inside the stage overlay
+    const reorderBtn = e.target.closest('[data-reorder-side]');
+    if (reorderBtn) {
+      e.stopPropagation();
+      reorderPlayerBlade(reorderBtn.dataset.reorderSide, reorderBtn.dataset.reorderIdx, reorderBtn.dataset.reorderDir);
+      return;
+    }
+
+    if (e.target.closest('[data-toggle-direct-score]')) {
+      ui.directScoreOpen = !ui.directScoreOpen;
+      renderInlineScoreboardDecks();
+      if (ui.open) renderStage();
+      return;
+    }
+
+    const directScoreBtn = e.target.closest('[data-direct-score]');
+    if (directScoreBtn) {
+      const [sideStr, finishType] = String(directScoreBtn.dataset.directScore || '').split(':');
+      const sideNum = Number(sideStr) === 2 ? 2 : 1;
+      const realBtn = document.querySelector(`#view-battle .btn-finish[data-player="${sideNum}"][data-type="${finishType}"]`);
+      if (realBtn) realBtn.click();
+      const labelMap = { spin: '持久+1', over: '擊飛+2', burst: '爆裂+2', extreme: '極限+3' };
+      const prefix = sideNum === 1 ? 'P1' : 'P2';
+      ui.roundLog.push({ r: ui.roundLog.length + 1, side: sideNum, label: `${prefix} ${labelMap[finishType] || finishType}` });
+      setTimeout(() => { renderInlineScoreboardDecks(); if (ui.open) renderStage(); }, 50);
+      return;
+    }
+
+    if (e.target.closest('[data-direct-undo]')) {
+      document.getElementById('btn-undo-finish')?.click();
+      if (ui.roundLog.length) ui.roundLog.pop();
+      setTimeout(() => { renderInlineScoreboardDecks(); if (ui.open) renderStage(); }, 50);
+      return;
+    }
+
+    if (e.target.closest('[data-direct-reset]')) {
+      document.getElementById('btn-reset-match')?.click();
+      ui.roundLog = [];
+      setTimeout(() => { renderInlineScoreboardDecks(); if (ui.open) renderStage(); }, 50);
+      return;
+    }
+
+    const rosterPlayBtn = e.target.closest('[data-roster-play]');
+    if (rosterPlayBtn) {
+      const targetName = rosterPlayBtn.dataset.rosterPlay;
+      const n1 = document.getElementById('name-p1');
+      if (n1 && targetName) {
+        n1.value = targetName.slice(0, 16);
+        n1.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      ui.paradeQueue = [];
+      ui.paradeIndex = -1;
+      ui.mode = 'entrance';
+      ui.activePlayer = 1;
+      ui.step = 0;
+      renderStage();
+      return;
+    }
+
+    if (e.target.closest('[data-start-parade]')) {
+      const all = collectAllStagePlayers();
+      if (!all.length) return;
+      ui.paradeQueue = all.map((x) => x.name);
+      ui.paradeIndex = 0;
+      const n1 = document.getElementById('name-p1');
+      if (n1) {
+        n1.value = ui.paradeQueue[0].slice(0, 16);
+        n1.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      ui.mode = 'entrance';
+      ui.activePlayer = 1;
+      ui.step = 0;
+      renderStage();
+      return;
+    }
+
     if (e.target.closest('#inline-climax-mount')) {
       const renameEl = e.target.closest('[data-inline-rename]');
       if (renameEl) {
@@ -1257,6 +1602,31 @@
     }
   });
 
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'roster-stage-search') {
+      ui.rosterSearch = e.target.value || '';
+      const grid = ui.overlay?.querySelector('.roster-stage-grid');
+      if (grid) {
+        const all = collectAllStagePlayers();
+        const q = normKey(ui.rosterSearch);
+        const list = q ? all.filter((p) => normKey(p.name).includes(q)) : all;
+        grid.innerHTML = list.map((p, idx) => {
+          const av = p.avatar ? `<img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}">` : escapeHtml(p.name.slice(0, 1).toUpperCase());
+          const num = String(idx + 1).padStart(2, '0');
+          return `
+            <button type="button" class="roster-player-card" data-roster-play="${escapeHtml(p.name)}">
+              <span class="roster-player-num">${num}</span>
+              <div class="roster-player-av">${av}</div>
+              <div class="roster-player-meta">
+                <div class="roster-player-name">${escapeHtml(p.name)}</div>
+                <div class="roster-player-tags">${p.hasDeck ? '🌀 3on3 配置' : '⚔ 參賽選手'} · 🎵 ${escapeHtml(p.bgmLabel)}</div>
+              </div>
+            </button>`;
+        }).join('') || '<div style="color:#94a3b8;padding:24px">找不到相符的選手</div>';
+      }
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       const moreMenu = document.getElementById('header-more-menu');
@@ -1264,6 +1634,12 @@
         moreMenu.open = false;
         return;
       }
+    }
+    if ((e.key === 'h' || e.key === 'H') && !ui.open && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
+      const collapsed = document.body.classList.toggle('header-collapsed');
+      const expBtn = document.getElementById('btn-expand-header');
+      if (expBtn) expBtn.hidden = !collapsed && !document.body.classList.contains('tv-display-mode');
+      return;
     }
     if (!ui.open) return;
     if (ui.editor && !ui.editor.hidden) {
@@ -1302,8 +1678,70 @@
   document.addEventListener('DOMContentLoaded', async () => {
     preloadStageSfx();
     await ensureCatalog();
+    applyStageTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'flame');
     renderInlineScoreboardDecks();
     renderLiveActiveBeyHuds();
+
+    // #3 All-Player Roster Stage Wall
+    document.getElementById('btn-open-roster-stage')?.addEventListener('click', () => {
+      openStageOverlay('roster');
+    });
+
+    // #2 Header Collapse, TV Pure Display Mode & Theme Switcher
+    const expBtn = document.getElementById('btn-expand-header');
+    document.getElementById('btn-collapse-header')?.addEventListener('click', () => {
+      document.body.classList.add('header-collapsed');
+      if (expBtn) expBtn.hidden = false;
+    });
+    expBtn?.addEventListener('click', () => {
+      document.body.classList.remove('header-collapsed', 'tv-display-mode');
+      expBtn.hidden = true;
+    });
+    document.getElementById('stage-theme-select')?.addEventListener('change', (ev) => {
+      applyStageTheme(ev.target.value);
+    });
+    document.getElementById('btn-tv-display-mode')?.addEventListener('click', () => {
+      const on = document.body.classList.toggle('tv-display-mode');
+      if (expBtn) expBtn.hidden = !on && !document.body.classList.contains('header-collapsed');
+    });
+
+    // #4 Entrance BGM Volume Slider & Stop
+    const bgmVolEl = document.getElementById('stage-bgm-vol');
+    const bgmVolVal = document.getElementById('stage-bgm-vol-val');
+    if (bgmVolEl) {
+      bgmVolEl.value = String(ui.bgmVol);
+      if (bgmVolVal) bgmVolVal.textContent = `${ui.bgmVol}%`;
+      bgmVolEl.addEventListener('input', () => {
+        ui.bgmVol = Number(bgmVolEl.value) || 0;
+        if (bgmVolVal) bgmVolVal.textContent = `${ui.bgmVol}%`;
+        try { localStorage.setItem(BGM_VOL_STORAGE_KEY, String(ui.bgmVol)); } catch (_) {}
+        if (ui.bgmVol <= 0) stopEntranceBgm();
+      });
+    }
+    document.getElementById('btn-stage-bgm-stop')?.addEventListener('click', () => stopEntranceBgm());
+
+    // #6 Custom Organizer Logo Upload & Clear
+    const orgLogoInput = document.getElementById('org-logo-file-input');
+    document.getElementById('btn-upload-org-logo')?.addEventListener('click', () => orgLogoInput?.click());
+    orgLogoInput?.addEventListener('change', async () => {
+      const file = orgLogoInput.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await resizeImageToDataUrl(file, 160);
+        try { localStorage.setItem(ORG_LOGO_STORAGE_KEY, dataUrl); } catch (_) {}
+        renderInlineScoreboardDecks();
+        if (ui.open) renderStage();
+      } catch (err) {
+        alert(err?.message || '主辦標誌讀取失敗');
+      }
+      orgLogoInput.value = '';
+    });
+    document.getElementById('btn-clear-org-logo')?.addEventListener('click', () => {
+      try { localStorage.removeItem(ORG_LOGO_STORAGE_KEY); } catch (_) {}
+      renderInlineScoreboardDecks();
+      if (ui.open) renderStage();
+    });
+
     document.getElementById('btn-open-stage-entrance')?.addEventListener('click', () => {
       openStageOverlay('entrance');
     });

@@ -101,15 +101,43 @@
         <option value="final">決賽</option>
       </select>
 
-      <button type="button" class="header-action-pill" data-inline-edit="1" title="編輯雙方 3on3 陣容、頭像與台詞">⚙ 陣容</button>
+      <button type="button" class="header-action-pill" id="btn-open-roster-stage" title="全場選手入場舞台與依序入場秀">🏟 舞台</button>
+      <button type="button" class="header-action-pill" data-inline-edit="1" title="編輯雙方 3on3 陣容、頭像、台詞與進場音樂">⚙ 陣容</button>
       <button id="btn-swap-scoreboard" class="header-action-pill" type="button" title="紅藍換位並同步 MatchMaster (S)">⇄ 換位</button>
       <button id="btn-next-battle" class="header-action-pill" type="button" title="進入下一局 (N)">下一局</button>
       <button id="btn-fullscreen" class="header-action-pill header-icon-pill" title="全螢幕 (F)">⛶</button>
+      <button id="btn-collapse-header" class="header-action-pill header-icon-pill" type="button" title="收起頂部控制列 (H)">▲</button>
       <span id="platform-room-badge" class="platform-room-badge" hidden></span>
 
       <details class="header-more-menu" id="header-more-menu">
-        <summary class="header-action-pill" title="更多工具、音效開關與設定">⋯ 更多</summary>
+        <summary class="header-action-pill" title="更多工具、主題、音效開關與設定">⋯ 更多</summary>
         <div class="header-more-popover">
+          <div class="header-more-section">
+            <span class="header-more-label">舞台主題與投影顯示</span>
+            <div class="header-more-row">
+              <select id="stage-theme-select" class="session-select session-select--compact" aria-label="舞台主題">
+                <option value="flame">🔥 決賽烈焰</option>
+                <option value="energy">⚡ X 能量競技場</option>
+                <option value="neon">🌌 霓虹電競</option>
+              </select>
+              <button id="btn-tv-display-mode" class="header-action-pill" type="button" title="隱藏編輯按鈕，適合電視／投影大屏">📺 電視純顯</button>
+            </div>
+            <div class="header-more-row">
+              <button id="btn-upload-org-logo" class="header-action-pill" type="button" title="上傳自訂主辦單位標誌">🏷 主辦標誌</button>
+              <button id="btn-clear-org-logo" class="header-action-pill" type="button" title="清除主辦標誌">清除標誌</button>
+              <input id="org-logo-file-input" type="file" accept="image/*" hidden>
+            </div>
+          </div>
+
+          <div class="header-more-section">
+            <span class="header-more-label">進場 BGM 音量</span>
+            <div class="header-more-bgm-row">
+              <input id="stage-bgm-vol" type="range" min="0" max="100" value="35" aria-label="進場音樂音量">
+              <span id="stage-bgm-vol-val" class="header-more-vol-val">35%</span>
+              <button id="btn-stage-bgm-stop" class="header-action-pill" type="button" title="停止進場音樂">⏹</button>
+            </div>
+          </div>
+
           <div class="header-more-section">
             <span class="header-more-label">快捷控制</span>
             <div class="header-more-grid">
@@ -170,6 +198,7 @@
       </details>
     </div>
   </header>
+  <button id="btn-expand-header" class="floating-expand-header" type="button" hidden title="展開頂部控制列 (H)">▼ 控制列</button>
 
   <button type="button" id="arena-sync-banner" class="arena-sync-banner" hidden aria-live="polite"></button>
 

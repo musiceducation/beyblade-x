@@ -2041,3 +2041,466 @@ body.ui-mode-hdmi-4k .deck-mini-sub {
     font-size: 11.5px;
   }
 }
+
+
+/* ==========================================================================
+   #1–#6 Upgrades: Parts Strip + Reorder, Themes/TV/Collapse, Roster Wall,
+   Per-Player BGM, Direct Scoring & Custom Organizer Logo
+   ========================================================================== */
+
+/* #1 Real Ratchet + Bit Part Thumbnail Strip & Reorder Row on Climax Cards */
+.climax-parts-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(4, 8, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.climax-part-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.climax-part-chip img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+.climax-part-chip span {
+  font-size: 10px;
+  font-weight: 800;
+  color: #cbd5e1;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.climax-reorder-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.climax-reorder-btn {
+  flex: 1;
+  padding: 3px 4px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.climax-reorder-btn:hover:not(:disabled) {
+  background: rgba(251, 146, 60, 0.22);
+  border-color: rgba(251, 146, 60, 0.55);
+  color: #fef08a;
+}
+
+.climax-reorder-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+/* #2 Collapse Header, TV Pure Display Mode & 3 Stage Themes */
+body.header-collapsed .arena-header,
+body.tv-display-mode .arena-header {
+  display: none !important;
+}
+
+body.header-collapsed:not(.launch-live):has(#view-battle.active) .arena-layout,
+body.tv-display-mode:not(.launch-live):has(#view-battle.active) .arena-layout {
+  min-height: 100dvh !important;
+}
+
+.floating-expand-header {
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  z-index: 1150;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.72);
+  border: 1px solid rgba(251, 146, 60, 0.42);
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0.45;
+  transition: opacity 0.18s, transform 0.15s;
+}
+
+.floating-expand-header:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+body.tv-display-mode .climax-reorder-row,
+body.tv-display-mode .climax-direct-score-toggle,
+body.tv-display-mode .climax-direct-score-panel,
+body.tv-display-mode .climax-pill-hint {
+  display: none !important;
+}
+
+/* Theme: ⚡ X 能量競技場 */
+body.stage-theme-energy {
+  background-color: #030916 !important;
+  background-image:
+    radial-gradient(65% 50% at 50% 100%, rgba(14, 165, 233, 0.34), transparent 72%),
+    radial-gradient(50% 42% at 15% 18%, rgba(34, 211, 238, 0.24), transparent 65%),
+    radial-gradient(50% 42% at 85% 18%, rgba(59, 130, 246, 0.26), transparent 65%) !important;
+}
+
+body.stage-theme-energy .climax-grid,
+body.stage-theme-energy .climax-center {
+  border-color: rgba(56, 189, 248, 0.5) !important;
+}
+
+body.stage-theme-energy .climax-center {
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.38) 0%, rgba(7, 14, 28, 0.94) 52%, rgba(30, 64, 175, 0.36) 100%) !important;
+}
+
+/* Theme: 🌌 霓虹電競 */
+body.stage-theme-neon {
+  background-color: #080414 !important;
+  background-image:
+    radial-gradient(65% 50% at 50% 100%, rgba(168, 85, 247, 0.36), transparent 72%),
+    radial-gradient(50% 42% at 15% 18%, rgba(236, 72, 153, 0.24), transparent 65%),
+    radial-gradient(50% 42% at 85% 18%, rgba(56, 189, 248, 0.24), transparent 65%) !important;
+}
+
+body.stage-theme-neon .climax-grid,
+body.stage-theme-neon .climax-center {
+  border-color: rgba(192, 132, 252, 0.52) !important;
+}
+
+body.stage-theme-neon .climax-center {
+  background: linear-gradient(180deg, rgba(126, 34, 206, 0.38) 0%, rgba(15, 8, 28, 0.94) 52%, rgba(190, 24, 93, 0.32) 100%) !important;
+}
+
+/* #4 BGM Volume Slider & Player BGM Badge */
+.header-more-bgm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-more-bgm-row input[type="range"] {
+  flex: 1;
+  accent-color: #f97316;
+  cursor: pointer;
+}
+
+.header-more-vol-val {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fde68a;
+  min-width: 34px;
+  text-align: right;
+}
+
+.climax-player-bgm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* #5 Direct Inline Scoring Panel & Per-Round Log Pills in Climax Center */
+.climax-direct-score-toggle {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.climax-direct-score-toggle:hover,
+.climax-direct-score-toggle.is-open {
+  background: rgba(251, 146, 60, 0.22);
+  border-color: rgba(251, 146, 60, 0.55);
+  color: #fef08a;
+}
+
+.climax-direct-score-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.climax-direct-score-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.climax-direct-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.climax-direct-col-head {
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.06em;
+  color: #7dd3fc;
+}
+
+.climax-direct-col.is-p2 .climax-direct-col-head {
+  color: #fde047;
+}
+
+.climax-score-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 7px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(14, 165, 233, 0.14);
+  color: #f0f9ff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.14s;
+}
+
+.climax-direct-col.is-p2 .climax-score-btn {
+  border-color: rgba(250, 204, 21, 0.38);
+  background: rgba(234, 179, 8, 0.14);
+  color: #fefce8;
+}
+
+.climax-score-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.18);
+}
+
+.climax-direct-util-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.climax-direct-util-btn {
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.climax-direct-util-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.climax-round-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.climax-round-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+}
+
+.climax-round-pill.is-p1 {
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #7dd3fc;
+}
+
+.climax-round-pill.is-p2 {
+  border-color: rgba(250, 204, 21, 0.5);
+  color: #fde047;
+}
+
+/* #6 Custom Organizer Logo in Climax Header */
+.climax-org-logo {
+  height: 30px;
+  max-width: 120px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* #3 Full-Screen All-Player Roster Stage Wall */
+.roster-stage-wall {
+  width: min(1480px, 95vw);
+  max-height: calc(100dvh - 80px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: stageFadeIn 0.3s ease both;
+}
+
+.roster-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.roster-stage-title {
+  font-size: clamp(22px, 2.5vw, 34px);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.roster-stage-sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.roster-stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.roster-stage-search {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 13px;
+  min-width: 190px;
+}
+
+.roster-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.roster-player-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(16, 24, 44, 0.9), rgba(9, 14, 28, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.roster-player-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(251, 146, 60, 0.65);
+  box-shadow: 0 10px 26px rgba(249, 115, 22, 0.22);
+}
+
+.roster-player-num {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 11px;
+  font-weight: 900;
+  color: rgba(250, 204, 21, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.roster-player-av {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border: 2px solid rgba(125, 211, 252, 0.65);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  overflow: hidden;
+}
+
+.roster-player-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.roster-player-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.roster-player-name {
+  font-size: 15px;
+  font-weight: 900;
+  color: #f8fafc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 22px;
+}
+
+.roster-player-tags {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
