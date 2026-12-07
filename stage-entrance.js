@@ -191,13 +191,15 @@
     const bitRaw = entry.parts?.bit || prod?.parts?.bit || '';
     const bitShort = String(bitRaw).split(' ')[0];
     const comboStr = [ratchet, bitShort].filter(Boolean).join(' ');
-    const displayName = entry.product_name || prod?.nameZh || bladePart || code || '未命名陀螺';
+    const rawName = String(entry.product_name || prod?.nameZh || bladePart || code || '未命名陀螺').trim();
+    const baseName = rawName.replace(/\s+\d-\d{2}[A-Za-z0-9\-]*.*$/, '').trim() || rawName;
+    const displayName = comboStr ? `${baseName} ${comboStr}` : baseName;
     const type = guessBladeType(prod, bitRaw);
     return {
       empty: false,
       code: code || prod?.code || 'CUSTOM',
       fullName: displayName,
-      shortName: String(displayName).split(' ')[0],
+      shortName: baseName,
       combo: comboStr,
       img: resolveImgUrl(prod?.img || ''),
       type,
