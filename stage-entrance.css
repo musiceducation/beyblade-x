@@ -2120,7 +2120,9 @@ body.ui-mode-hdmi-4k .deck-mini-sub {
 
 /* #2 Collapse Header, TV Pure Display Mode & 3 Stage Themes */
 body.header-collapsed .arena-header,
-body.tv-display-mode .arena-header {
+body.tv-display-mode .arena-header,
+body.header-collapsed #platform-room-panel,
+body.tv-display-mode #platform-room-panel {
   display: none !important;
 }
 
@@ -2503,4 +2505,39 @@ body.stage-theme-neon .climax-center {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Mobile (< 600px) Climax Direct Score & Slim Header Fit Polish */
+@media (max-width: 600px) {
+  .arena-header .header-controls {
+    gap: 4px !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  .arena-header .header-action-pill {
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+  }
+  .inline-climax-mount .climax-board {
+    width: 96vw;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .climax-grid,
+  .climax-side,
+  .climax-center,
+  .climax-direct-score-panel,
+  .climax-direct-score-cols,
+  .climax-direct-col {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .climax-center {
+    padding: 14px 10px !important;
+  }
+  .climax-score-btn {
+    padding: 5px 6px !important;
+    font-size: 10.5px !important;
+  }
 }
