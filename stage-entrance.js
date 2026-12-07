@@ -7,17 +7,7 @@
   const DECK_STORAGE_KEY = 'beyblade-x-stage-decks-v1';
   const THEME_STORAGE_KEY = 'beyblade-x-stage-theme-v1';
   const ORG_LOGO_STORAGE_KEY = 'beyblade-x-org-logo-v1';
-  const BGM_VOL_STORAGE_KEY = 'beyblade-x-stage-bgm-vol-v1';
   const STEP_DURATIONS = { 0: 2100, 1: 2200, 2: 2200, 3: 2200 }; // 0: Profile STANDBY -> 1..3: Blades 01..03 -> 4: Profile LOCKED
-
-  const ENTRANCE_BGM_PRESETS = [
-    { id: 'cyber-rush', label: '⚡ Cyber Rush（電競疾走）', bpm: 138, notes: [220, 261.63, 329.63, 392, 329.63, 293.66, 329.63, 440] },
-    { id: 'ignition', label: '🔥 Final Ignition（決賽烈焰）', bpm: 146, notes: [196, 233.08, 293.66, 349.23, 392, 349.23, 293.66, 261.63] },
-    { id: 'titanium', label: '🛡 Titanium Pulse（鋼鐵脈衝）', bpm: 128, notes: [164.81, 196, 246.94, 329.63, 293.66, 246.94, 196, 220] },
-    { id: 'champion', label: '🏆 Champion Anthem（王者凱歌）', bpm: 132, notes: [261.63, 329.63, 392, 523.25, 493.88, 392, 440, 523.25] },
-    { id: 'apex', label: '🌌 Apex Storm（極限風暴）', bpm: 152, notes: [246.94, 293.66, 369.99, 440, 493.88, 440, 369.99, 329.63] },
-    { id: 'none', label: '🔇 無進場音樂', bpm: 120, notes: [] },
-  ];
 
   let catalog = [];
   let catalogParts = { ratchets: [], bits: [] };
@@ -38,8 +28,6 @@
     rosterSearch: '',
     paradeQueue: [],
     paradeIndex: -1,
-    bgmTimer: null,
-    bgmVol: Number(localStorage.getItem(BGM_VOL_STORAGE_KEY) || 35) || 35,
     timer: null,
     clockTimer: null,
     overlay: null,
@@ -157,54 +145,6 @@
     if (sel && sel.value !== t) sel.value = t;
   }
 
-  function stopEntranceBgm() {
-    if (ui.bgmTimer) {
-      clearInterval(ui.bgmTimer);
-      ui.bgmTimer = null;
-    }
-  }
-
-  function playEntranceBgm(bgmId) {
-    stopEntranceBgm();
-    if (!bgmId || bgmId === 'none' || ui.bgmVol <= 0) return;
-    const preset = ENTRANCE_BGM_PRESETS.find((p) => p.id === bgmId) || ENTRANCE_BGM_PRESETS[0];
-    if (!preset || !preset.notes.length) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!ui.audioCtx) ui.audioCtx = new AC();
-      if (ui.audioCtx.state === 'suspended') ui.audioCtx.resume().catch(() => {});
-      let stepIdx = 0;
-      const intervalMs = Math.round((60 / preset.bpm) * 500);
-      const tick = () => {
-        if (!ui.audioCtx || ui.bgmVol <= 0) return;
-        const now = ui.audioCtx.currentTime;
-        const vol = Math.max(0.01, Math.min(0.22, (ui.bgmVol / 100) * 0.22));
-        const freq = preset.notes[stepIdx % preset.notes.length];
-        const osc = ui.audioCtx.createOscillator();
-        const sub = ui.audioCtx.createOscillator();
-        const gain = ui.audioCtx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(freq, now);
-        sub.type = 'triangle';
-        sub.frequency.setValueAtTime(freq / 2, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + (intervalMs / 1000) * 0.9);
-        osc.connect(gain);
-        sub.connect(gain);
-        gain.connect(ui.audioCtx.destination);
-        osc.start(now);
-        sub.start(now);
-        osc.stop(now + (intervalMs / 1000) * 0.95);
-        sub.stop(now + (intervalMs / 1000) * 0.95);
-        stepIdx++;
-      };
-      tick();
-      ui.bgmTimer = setInterval(tick, intervalMs);
-    } catch (_) {}
-  }
-
   function reorderPlayerBlade(side, idx, dir) {
     const s = Number(side) === 2 ? 2 : 1;
     const from = Number(idx);
@@ -222,7 +162,6 @@
       codes: beys.map((x) => x.code),
       quote: p.quote,
       avatar: p.avatar,
-      bgm: p.bgm || saved.bgm || (s === 1 ? 'cyber-rush' : 'ignition'),
       manualOverride: true,
     });
     if (ui.activeBey[s] === from) ui.activeBey[s] = to;
@@ -466,7 +405,6 @@
     const activeIdx = Math.max(0, Math.min(2, Number(ui.activeBey[side]) || 0));
     const roomQuote = roomMeta?.quote || roomMeta?.parts?.quote || '';
     const roomAvatar = roomMeta?.avatar || roomMeta?.parts?.avatar || '';
-    const roomBgm = roomMeta?.bgm || roomMeta?.parts?.bgm || '';
     return {
       side,
       name,
@@ -476,7 +414,6 @@
       activeBlade: blades[activeIdx] || blades[0],
       quote: saved.quote || roomQuote || (side === 1 ? '「全力出擊！」' : '「決勝一擊！」'),
       avatar: saved.avatar || roomAvatar || '',
-      bgm: saved.bgm || roomBgm || (side === 1 ? 'cyber-rush' : 'ignition'),
       codes: blades.map((b) => (b.empty ? '' : b.code)),
       blades,
     };
@@ -704,7 +641,6 @@
         </div>`;
     };
     const renderSide = (p, isRight) => {
-      const bgmObj = ENTRANCE_BGM_PRESETS.find((x) => x.id === p.bgm);
       const cards = p.blades.map((b, idx) => {
         const isSelected = idx === p.activeIdx;
         if (b.empty) {
@@ -749,7 +685,6 @@
                 ${sourceBadgeHtml(p)}
               </div>
               <div class="climax-player-name" data-inline-rename="${p.side}" title="點擊直接更改選手名稱">${escapeHtml(p.name)}</div>
-              ${bgmObj && bgmObj.id !== 'none' ? `<div class="climax-player-bgm-chip">🎵 ${escapeHtml(bgmObj.label.replace(/^[^\s]+\s/, '').split('（')[0])}</div>` : ''}
             </div>
           </div>
           <div class="climax-deck-row">${cards}</div>
@@ -818,7 +753,6 @@
     // STEP 0: Challenger Profile STANDBY Intro (matches t_01-t_03 in reference video!)
     if (ui.step === 0) {
       playProfileIntroSfx();
-      if (active.bgm && active.bgm !== 'none') playEntranceBgm(active.bgm);
       scheduleNextStep();
       const standbyCards = [1, 2, 3].map((n) => `
         <div class="profile-standby-card">
@@ -977,15 +911,11 @@
       const saved = loadSavedDecks()[n] || {};
       const roomMeta = getRoomLoadoutMetaForPlayer(n) || {};
       const hasDeck = Boolean((saved.beys && saved.beys.length) || (roomMeta.beys && roomMeta.beys.length) || roomMeta.product_code);
-      const bgmId = saved.bgm || roomMeta.bgm || roomMeta.parts?.bgm || 'cyber-rush';
-      const bgmLabel = (ENTRANCE_BGM_PRESETS.find((x) => x.id === bgmId)?.label || 'Cyber Rush').replace(/^[^\s]+\s/, '').split('（')[0];
       map.set(key, {
         name: n,
         avatar: meta.avatar || saved.avatar || roomMeta.avatar || roomMeta.parts?.avatar || '',
         quote: meta.quote || saved.quote || roomMeta.quote || roomMeta.parts?.quote || '',
         hasDeck,
-        bgmId,
-        bgmLabel,
       });
     };
     addOne(p1.name, { avatar: p1.avatar, quote: p1.quote });
@@ -1010,7 +940,7 @@
           <div class="roster-player-av">${av}</div>
           <div class="roster-player-meta">
             <div class="roster-player-name">${escapeHtml(p.name)}</div>
-            <div class="roster-player-tags">${p.hasDeck ? '🌀 3on3 配置' : '⚔ 參賽選手'} · 🎵 ${escapeHtml(p.bgmLabel)}</div>
+            <div class="roster-player-tags">${p.hasDeck ? '🌀 3on3 配置' : '⚔ 參賽選手'}</div>
           </div>
         </button>`;
     }).join('');
@@ -1243,9 +1173,6 @@
                 <button type="button" class="deck-mini-btn" id="stage-ed-av-clear-${p.side}">清除頭像</button>
               </div>
               <input type="text" id="stage-edit-quote-${p.side}" value="${escapeHtml(p.quote)}" maxlength="40" placeholder="登場台詞（例如：全力出擊！）" style="width:100%;box-sizing:border-box;padding:6px 9px;border-radius:9px;border:1px solid rgba(255,255,255,0.2);background:#070b16;color:#f8fafc;font-size:12.5px">
-              <select id="stage-edit-bgm-${p.side}" style="width:100%;box-sizing:border-box;padding:5px 8px;border-radius:9px;border:1px solid rgba(255,255,255,0.2);background:#070b16;color:#bae6fd;font-size:12px">
-                ${ENTRANCE_BGM_PRESETS.map((m) => `<option value="${escapeHtml(m.id)}"${m.id === p.bgm ? ' selected' : ''}>${escapeHtml(m.label)}</option>`).join('')}
-              </select>
             </div>
           </div>
           ${slots}
@@ -1313,7 +1240,6 @@
     ui.editor.querySelector('#stage-editor-save')?.addEventListener('click', () => {
       [p1, p2].forEach((p) => {
         const quote = ui.editor.querySelector(`#stage-edit-quote-${p.side}`)?.value?.trim() || p.quote;
-        const bgm = ui.editor.querySelector(`#stage-edit-bgm-${p.side}`)?.value || p.bgm || 'cyber-rush';
         const beys = [0, 1, 2].map((i) => ({
           code: ui.editor.querySelector(`#stage-edit-b-${p.side}-${i}`)?.value || p.codes[i],
           ratchet: ui.editor.querySelector(`#stage-edit-r-${p.side}-${i}`)?.value || '',
@@ -1321,7 +1247,6 @@
         }));
         savePlayerDeck(p.name, {
           quote,
-          bgm,
           avatar: draftAvatars[p.side] || '',
           beys,
           codes: beys.map((x) => x.code),
@@ -1412,7 +1337,6 @@
     ui.paradeQueue = [];
     ui.paradeIndex = -1;
     clearStepTimer();
-    stopEntranceBgm();
     if (ui.clockTimer) {
       clearInterval(ui.clockTimer);
       ui.clockTimer = null;
@@ -1625,7 +1549,7 @@
               <div class="roster-player-av">${av}</div>
               <div class="roster-player-meta">
                 <div class="roster-player-name">${escapeHtml(p.name)}</div>
-                <div class="roster-player-tags">${p.hasDeck ? '🌀 3on3 配置' : '⚔ 參賽選手'} · 🎵 ${escapeHtml(p.bgmLabel)}</div>
+                <div class="roster-player-tags">${p.hasDeck ? '🌀 3on3 配置' : '⚔ 參賽選手'}</div>
               </div>
             </button>`;
         }).join('') || '<div style="color:#94a3b8;padding:24px">找不到相符的選手</div>';
@@ -1710,21 +1634,6 @@
       const on = document.body.classList.toggle('tv-display-mode');
       if (expBtn) expBtn.hidden = !on && !document.body.classList.contains('header-collapsed');
     });
-
-    // #4 Entrance BGM Volume Slider & Stop
-    const bgmVolEl = document.getElementById('stage-bgm-vol');
-    const bgmVolVal = document.getElementById('stage-bgm-vol-val');
-    if (bgmVolEl) {
-      bgmVolEl.value = String(ui.bgmVol);
-      if (bgmVolVal) bgmVolVal.textContent = `${ui.bgmVol}%`;
-      bgmVolEl.addEventListener('input', () => {
-        ui.bgmVol = Number(bgmVolEl.value) || 0;
-        if (bgmVolVal) bgmVolVal.textContent = `${ui.bgmVol}%`;
-        try { localStorage.setItem(BGM_VOL_STORAGE_KEY, String(ui.bgmVol)); } catch (_) {}
-        if (ui.bgmVol <= 0) stopEntranceBgm();
-      });
-    }
-    document.getElementById('btn-stage-bgm-stop')?.addEventListener('click', () => stopEntranceBgm());
 
     // #6 Custom Organizer Logo Upload & Clear
     const orgLogoInput = document.getElementById('org-logo-file-input');
