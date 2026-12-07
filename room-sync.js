@@ -369,7 +369,7 @@
 
     rounds.forEach((round, ri) => {
       const roundName = String(round?.name || round?.title || round?.label || `第 ${ri + 1} 輪`);
-      const isKnockout = round?.kind === 'ko' || round?.kind === 'de';
+      const isKnockout = ['ko', 'de', 'wb', 'lb', 'gf', 'bronze', 'consol', 'po', 'cut', 'gsl', 'page', 'chain'].includes(round?.kind);
       const roundMatchIds = [];
       const rawMatches = Array.isArray(round?.matches) ? round.matches : [];
       rawMatches.forEach((m, mi) => {
@@ -1087,6 +1087,17 @@
       }
       if (roomSync.provider === 'matchmaster') {
         if (warnReadOnlyIfNeeded()) return;
+        const parsed = parseMmMatchId(matchId);
+        if (parsed) {
+          postToMatchMasterParent({
+            type: 'mm-score-update',
+            matchId: parsed.matchId,
+            roundIndex: parsed.roundIndex,
+            matchIndex: parsed.matchIndex,
+            scores: [Number(scores?.[0]) || 0, Number(scores?.[1]) || 0],
+            battles: battles != null ? Number(battles) : undefined,
+          });
+        }
         patchMatchMasterScore(matchId, scores, null, 'in_progress').catch((e) =>
           setStatus(e.message || 'MatchMaster 推送比分失敗', false),
         );
