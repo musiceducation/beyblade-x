@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-08T15:45:53.929Z",
   "products": [
     {
       "code": "BX-01",
@@ -107,19 +107,6 @@
       "img": "./beyblade-img/combos/BX-26.webp"
     },
     {
-      "code": "BX-31",
-      "series": "BX",
-      "nameZh": "暴龍咆哮 1-80Q",
-      "nameJa": "ティラノビート 1-80Q",
-      "parts": {
-        "blade": "暴龍咆哮 (TyrannoBeat)",
-        "ratchet": "1-80",
-        "bit": "Q (Quake)"
-      },
-      "nameEn": "Random Booster Vol.3",
-      "img": "./beyblade-img/blades-db/TyBt.webp"
-    },
-    {
       "code": "BX-34",
       "series": "BX",
       "nameZh": "鈷藍飛龍 2-60C",
@@ -211,16 +198,16 @@
       "img": "./beyblade-img/blades-db/SmSb.webp"
     },
     {
-      "code": "UX-10",
+      "code": "UX-10-01",
       "series": "UX",
-      "nameZh": "騎士長槍 3-85BS",
+      "nameZh": "騎士圓甲 3-85BS",
       "nameJa": "ナイトメイル 3-85BS",
       "parts": {
         "blade": "騎士長槍 (KnightMail)",
         "ratchet": "3-85",
         "bit": "BS (Bound Spike)"
       },
-      "nameEn": "Customize Set U",
+      "nameEn": "Knight Mail 3-85BS",
       "img": "./beyblade-img/blades-db/KnMl.webp"
     },
     {
@@ -300,17 +287,17 @@
     {
       "code": "CX-07",
       "series": "CX",
-      "nameZh": "冥犬烈焰 W5-80WB",
-      "nameJa": "ケルベロスフレイム W5-80WB",
+      "nameZh": "天馬爆擊 ATr",
+      "nameJa": "ペガサスブラスト ATr",
       "parts": {
-        "lockChip": "冥犬 (Cerberus)",
-        "mainBlade": "烈焰 (Flame)",
+        "lockChip": "天馬 (Pegasus)",
+        "mainBlade": "爆裂 (Blast)",
         "overBlade": "",
-        "assistBlade": "W (Wheel)",
-        "ratchet": "5-80",
-        "bit": "WB (Wall Ball)"
+        "assistBlade": "A (Assault)",
+        "ratchet": "3-60",
+        "bit": "Tr (Turbo)"
       },
-      "nameEn": "Pegasus Blast",
+      "nameEn": "Pegasus Blast ATr",
       "img": "./beyblade-img/combos/CX07.webp"
     },
     {
@@ -363,7 +350,7 @@
         "lockChip": "雄獅 (Leon)",
         "mainBlade": "獠牙 (Fang)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "T (Turn)",
         "ratchet": "9-65",
         "bit": "HT (High Taper)"
       }
@@ -379,7 +366,7 @@
         "lockChip": "妖狐 (Fox)",
         "mainBlade": "爆裂 (Blast)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "R (Round)",
         "ratchet": "6-70",
         "bit": "A (Accel)"
       }
@@ -600,7 +587,7 @@
         "lockChip": "銀狼 (Wolf)",
         "mainBlade": "烈焰 (Flame)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "D (Dual)",
         "ratchet": "9-65",
         "bit": "L (Level)"
       }
@@ -616,7 +603,7 @@
         "lockChip": "冥犬 (Cerberus)",
         "mainBlade": "死神 (Reaper)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "B (Bumper)",
         "ratchet": "0-80",
         "bit": "WB (Wall Ball)"
       }
@@ -1693,12 +1680,15 @@
     },
     {
       "code": "UX-15-03",
-      "series": "UX",
+      "series": "CX",
       "nameZh": "惡魔勇氣 J 3-60GF",
       "nameJa": "ヘルズブレイブJ 3-60GF",
       "img": "./beyblade-img/combos/UX15-hlbr.webp",
       "parts": {
-        "blade": "惡魔勇氣",
+        "lockChip": "紅蓮 (Hells)",
+        "mainBlade": "勇氣 (Brave)",
+        "overBlade": "",
+        "assistBlade": "J (Jaggy)",
         "ratchet": "3-60",
         "bit": "GF (Gear Flat)"
       }
@@ -1792,7 +1782,7 @@
         "lockChip": "天馬 (Pegasus)",
         "mainBlade": "筆觸 (Brush)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "M (Massive)",
         "ratchet": "3-85",
         "bit": "W (Wedge)"
       }
@@ -1808,7 +1798,7 @@
         "lockChip": "焰神 (Sol)",
         "mainBlade": "勇氣 (Brave)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "C (Charge)",
         "ratchet": "9-70",
         "bit": "TP (Taper Point)"
       }
@@ -1853,17 +1843,17 @@
       }
     },
     {
-      "code": "cx-00-tiga",
+      "code": "CX-00-tiga",
       "series": "CX",
-      "nameZh": "迪卡狂怒 3-60T",
+      "nameZh": "迪卡狂怒 FT3-60T",
       "nameJa": "CX-00 スターター ティガレイジFT3-60T",
       "nameEn": "Tigarage",
       "img": "./beyblade-img/combos/cx-00-tiga-top.webp",
       "parts": {
-        "lockChip": "腕龍 (Brachio)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "lockChip": "迪卡 (Tiga)",
+        "mainBlade": "狂怒 (Rage)",
+        "overBlade": "F F流速 (Flow)",
+        "assistBlade": "T (Turn)",
         "ratchet": "3-60",
         "bit": "T (Taper)"
       }
@@ -1875,10 +1865,10 @@
       "nameJa": "エヴァブレイブA1-70V 初号機Ver.",
       "img": "./beyblade-img/combos/CX00-eva-unit01.webp",
       "parts": {
-        "lockChip": "蒼龍 (Dran)",
+        "lockChip": "EVA 初號機 (EVAUnit-01)",
         "mainBlade": "勇氣 (Brave)",
         "overBlade": "",
-        "assistBlade": "S (Slash)",
+        "assistBlade": "A (Assault)",
         "ratchet": "1-70",
         "bit": "V (Vortex)"
       }
@@ -1890,10 +1880,10 @@
       "nameJa": "エヴァアークB0-70E 零号機Ver.",
       "img": "./beyblade-img/combos/CX00-eva-unit00.webp",
       "parts": {
-        "lockChip": "蒼龍 (Dran)",
-        "mainBlade": "勇氣 (Brave)",
+        "lockChip": "EVA 零號機 (EVAUnit-00)",
+        "mainBlade": "弧光 (Arc)",
         "overBlade": "",
-        "assistBlade": "S (Slash)",
+        "assistBlade": "B (Bumper)",
         "ratchet": "0-70",
         "bit": "E (Elevate)"
       }
@@ -1905,10 +1895,10 @@
       "nameJa": "エヴァブラッシュT2-70A 2号機Ver.",
       "img": "./beyblade-img/combos/CX00-eva-unit02.webp",
       "parts": {
-        "lockChip": "蒼龍 (Dran)",
-        "mainBlade": "勇氣 (Brave)",
+        "lockChip": "EVA 2 號機 (EVAUnit-02)",
+        "mainBlade": "筆觸 (Brush)",
         "overBlade": "",
-        "assistBlade": "S (Slash)",
+        "assistBlade": "T (Turn)",
         "ratchet": "2-70",
         "bit": "A (Accel)"
       }
@@ -1935,10 +1925,10 @@
       "nameJa": "ペルセウスダークB6-80W スペシャルVer.",
       "img": "./beyblade-img/combos/CX04-prdr.webp",
       "parts": {
-        "lockChip": "蒼龍 (Dran)",
-        "mainBlade": "勇氣 (Brave)",
+        "lockChip": "珀爾修斯 (Perseus)",
+        "mainBlade": "暗影 (Dark)",
         "overBlade": "",
-        "assistBlade": "S (Slash)",
+        "assistBlade": "B (Bumper)",
         "ratchet": "6-80",
         "bit": "W (Wedge)"
       }
@@ -1946,7 +1936,7 @@
     {
       "code": "CX-05-01",
       "series": "CX",
-      "nameZh": "惡魔獵魂 T4-70K",
+      "nameZh": "紅蓮死神 T4-70K",
       "nameJa": "ヘルズリーパーT4-70K",
       "nameEn": "Hells Reaper T4-70K",
       "img": "./beyblade-img/combos/CX05-v01.webp",
@@ -1954,7 +1944,7 @@
         "lockChip": "紅蓮 (Hells)",
         "mainBlade": "死神 (Reaper)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "T (Turn)",
         "ratchet": "4-70",
         "bit": "K (Kick)"
       }
@@ -1970,7 +1960,7 @@
         "lockChip": "戰犀 (Rhino)",
         "mainBlade": "死神 (Reaper)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "C (Charge)",
         "ratchet": "4-55",
         "bit": "D (Dot)"
       }
@@ -1986,55 +1976,46 @@
         "lockChip": "紅蓮 (Hells)",
         "mainBlade": "弧光 (Arc)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "T (Turn)",
         "ratchet": "3-85",
         "bit": "O (Orb)"
       }
     },
     {
       "code": "CX-05-04",
-      "series": "CX",
+      "series": "UX",
       "nameZh": "雄獅巔峰 9-80K",
       "nameJa": "レオンクレスト9-80K",
       "nameEn": "LeonCrest 9-80K",
       "img": "./beyblade-img/combos/CX05-v04.webp",
       "parts": {
-        "lockChip": "雄獅 (Leon)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "雄獅冠冕 (LeonCrest)",
         "ratchet": "9-80",
         "bit": "K (Kick)"
       }
     },
     {
       "code": "CX-05-05",
-      "series": "CX",
+      "series": "UX",
       "nameZh": "鳳凰尾翼 4-70LF",
       "nameJa": "フェニックスラダー4-70LF",
       "nameEn": "PhoenixRudder 4-70LF",
       "img": "./beyblade-img/combos/CX05-v05.webp",
       "parts": {
-        "lockChip": "鳳凰 (Phoenix)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "鳳凰舵輪 (PhoenixRudder)",
         "ratchet": "4-70",
         "bit": "LF (Low Flat)"
       }
     },
     {
       "code": "CX-05-06",
-      "series": "CX",
+      "series": "BX",
       "nameZh": "巨鯨怒濤 7-60K",
       "nameJa": "ホエールウェーブ7-60K",
       "nameEn": "WhaleWave 7-60K",
       "img": "./beyblade-img/combos/CX05-v06.webp",
       "parts": {
-        "lockChip": "巨鯨 (Whale)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "巨鯨怒濤 (WhaleWave)",
         "ratchet": "7-60",
         "bit": "K (Kick)"
       }
@@ -2050,7 +2031,7 @@
         "lockChip": "妖狐 (Fox)",
         "mainBlade": "筆觸 (Brush)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "J (Jaggy)",
         "ratchet": "9-70",
         "bit": "GR (Gear Rush)"
       }
@@ -2066,7 +2047,7 @@
         "lockChip": "妖狐 (Fox)",
         "mainBlade": "筆觸 (Brush)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "J (Jaggy)",
         "ratchet": "0-80",
         "bit": "DB (Disc Ball)"
       }
@@ -2082,7 +2063,7 @@
         "lockChip": "妖狐 (Fox)",
         "mainBlade": "筆觸 (Brush)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "J (Jaggy)",
         "ratchet": "2-60",
         "bit": "U (Unite)"
       }
@@ -2098,7 +2079,7 @@
         "lockChip": "冥犬 (Cerberus)",
         "mainBlade": "烈焰 (Flame)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "W (Wheel)",
         "ratchet": "5-80",
         "bit": "WB (Wall Ball)"
       }
@@ -2114,7 +2095,7 @@
         "lockChip": "巨鯨 (Whale)",
         "mainBlade": "烈焰 (Flame)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "M (Massive)",
         "ratchet": "3-85",
         "bit": "HT (High Taper)"
       }
@@ -2130,55 +2111,46 @@
         "lockChip": "冥犬 (Cerberus)",
         "mainBlade": "暗影 (Dark)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "W (Wheel)",
         "ratchet": "1-60",
         "bit": "F (Flat)"
       }
     },
     {
       "code": "CX-08-04",
-      "series": "CX",
+      "series": "UX",
       "nameZh": "蒼龍爆刃 5-80MN",
       "nameJa": "ドランバスター5-80MN",
       "nameEn": "DranBuster 5-80MN",
       "img": "./beyblade-img/combos/CX08-v04.webp",
       "parts": {
-        "lockChip": "蒼龍 (Dran)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "蒼龍爆裂 (DranBuster)",
         "ratchet": "5-80",
         "bit": "MN (Metal Needle)"
       }
     },
     {
       "code": "CX-08-05",
-      "series": "CX",
+      "series": "BX",
       "nameZh": "玄冥戰甲 7-70WB",
       "nameJa": "ブラックシェル7-70WB",
       "nameEn": "BlackShell 7-70WB",
       "img": "./beyblade-img/combos/CX08-v05.webp",
       "parts": {
-        "lockChip": "腕龍 (Brachio)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "黑殼 (BlackShell)",
         "ratchet": "7-70",
         "bit": "WB (Wall Ball)"
       }
     },
     {
       "code": "CX-08-06",
-      "series": "CX",
+      "series": "BX",
       "nameZh": "蒼穹龍騎士 4-55WB",
       "nameJa": "コバルトドラグーン4-55WB",
       "nameEn": "Cobalt Dragoon 4-55WB",
       "img": "./beyblade-img/combos/CX08-v06.webp",
       "parts": {
-        "lockChip": "騎士 (Knight)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "鈷藍飛龍 (CobaltDragoon)",
         "ratchet": "4-55",
         "bit": "WB (Wall Ball)"
       }
@@ -2222,12 +2194,12 @@
       "nameJa": "エンペラーマイトH HOp",
       "img": "./beyblade-img/combos/CX11-emperor.webp",
       "parts": {
-        "lockChip": "蒼龍 (Dran)",
-        "mainBlade": "勇氣 (Brave)",
+        "lockChip": "帝王 (Emperor)",
+        "mainBlade": "威能 (Might)",
         "overBlade": "",
-        "assistBlade": "S (Slash)",
-        "ratchet": "Op",
-        "bit": "F (Flat)"
+        "assistBlade": "H (Heavy)",
+        "ratchet": "3-60",
+        "bit": "Op (Operate)"
       }
     },
     {
@@ -2313,20 +2285,20 @@
       "nameJa": "バハムートブリッツBK1-50I スペシャルVer.",
       "img": "./beyblade-img/combos/CX16-bhbl.webp",
       "parts": {
-        "lockChip": "蒼龍 (Dran)",
-        "mainBlade": "勇氣 (Brave)",
-        "overBlade": "",
-        "assistBlade": "S (Slash)",
+        "lockChip": "龍王 (Bahamut)",
+        "mainBlade": "閃擊 (Blitz)",
+        "overBlade": "B B破裂 (Break)",
+        "assistBlade": "K (Knuckle)",
         "ratchet": "1-50",
         "bit": "I (Ignition)"
       }
     },
     {
-      "code": "CX-20",
+      "code": "CX-20-01",
       "series": "CX",
-      "nameZh": "CX-20 鳳凰武力改造組 M-65MT",
-      "nameJa": "CX-20 セット カスタマイズセットC",
-      "nameEn": "Customize Set C",
+      "nameZh": "鳳凰武力 WH M-65MT",
+      "nameJa": "フェニックスフォースWH M-65MT",
+      "nameEn": "Phoenix Force WH M-65MT",
       "img": "./beyblade-img/combos/CX20-phoenixforce.webp",
       "parts": {
         "lockChip": "鳳凰 (Phoenix)",
@@ -2347,8 +2319,8 @@
       "parts": {
         "lockChip": "鱷魚 (Croco)",
         "mainBlade": "裂甲 (Tread)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "overBlade": "T T堅韌 (Tough)",
+        "assistBlade": "Q (Quell)",
         "ratchet": "5-50",
         "bit": "GN (Gear Needle)"
       }
@@ -2363,8 +2335,8 @@
       "parts": {
         "lockChip": "鱷魚 (Croco)",
         "mainBlade": "裂甲 (Tread)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "overBlade": "T T堅韌 (Tough)",
+        "assistBlade": "Q (Quell)",
         "ratchet": "5-50",
         "bit": "GN (Gear Needle)"
       }
@@ -2379,8 +2351,8 @@
       "parts": {
         "lockChip": "鱷魚 (Croco)",
         "mainBlade": "裂甲 (Tread)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "overBlade": "T T堅韌 (Tough)",
+        "assistBlade": "Q (Quell)",
         "ratchet": "5-50",
         "bit": "GN (Gear Needle)"
       }
@@ -2395,8 +2367,8 @@
       "parts": {
         "lockChip": "腕龍 (Brachio)",
         "mainBlade": "鞭打 (Whip)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "overBlade": "O O (O)",
+        "assistBlade": "W (Wheel)",
         "ratchet": "5-70",
         "bit": "Nr (Narrow)"
       }
@@ -2411,8 +2383,8 @@
       "parts": {
         "lockChip": "腕龍 (Brachio)",
         "mainBlade": "鞭打 (Whip)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "overBlade": "O O (O)",
+        "assistBlade": "W (Wheel)",
         "ratchet": "5-70",
         "bit": "Nr (Narrow)"
       }
@@ -2427,8 +2399,8 @@
       "parts": {
         "lockChip": "腕龍 (Brachio)",
         "mainBlade": "鞭打 (Whip)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "overBlade": "O O (O)",
+        "assistBlade": "W (Wheel)",
         "ratchet": "5-70",
         "bit": "Nr (Narrow)"
       }
@@ -2443,7 +2415,7 @@
       "parts": {
         "lockChip": "獨角 (Unicorn)",
         "mainBlade": "極變 (Delta)",
-        "overBlade": "",
+        "overBlade": "P P巔峰 (Peak)",
         "assistBlade": "O (Odd)",
         "ratchet": "3-60",
         "bit": "GU (Glide Unite)"
@@ -2459,7 +2431,7 @@
       "parts": {
         "lockChip": "獨角 (Unicorn)",
         "mainBlade": "極變 (Delta)",
-        "overBlade": "",
+        "overBlade": "P P巔峰 (Peak)",
         "assistBlade": "O (Odd)",
         "ratchet": "1-80",
         "bit": "GR (Gear Rush)"
@@ -2467,64 +2439,52 @@
     },
     {
       "code": "CX-17-03",
-      "series": "CX",
+      "series": "UX",
       "nameZh": "武士星劍 9-65LO",
       "nameJa": "サムライセイバー9-65LO",
       "nameEn": "SamuraiSaber 9-65LO",
       "img": "./beyblade-img/combos/CX17-v03.webp",
       "parts": {
-        "lockChip": "腕龍 (Brachio)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "武士軍刀 (SamuraiSaber)",
         "ratchet": "9-65",
         "bit": "LO (Low Orb)"
       }
     },
     {
       "code": "CX-17-04",
-      "series": "CX",
+      "series": "UX",
       "nameZh": "惡魔戰鎚 3-85GU",
       "nameJa": "ヘルズハンマー3-85GU",
       "nameEn": "HellsHammer 3-85GU",
       "img": "./beyblade-img/combos/CX17-v04.webp",
       "parts": {
-        "lockChip": "紅蓮 (Hells)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "紅蓮鐵鎚 (HellsHammer)",
         "ratchet": "3-85",
         "bit": "GU (Glide Unite)"
       }
     },
     {
       "code": "CX-17-05",
-      "series": "CX",
+      "series": "BX",
       "nameZh": "暴龍霸擊 3-60N",
       "nameJa": "ティラノビート3-60N",
       "nameEn": "TyrannoBeat 3-60N",
       "img": "./beyblade-img/combos/CX17-v05.webp",
       "parts": {
-        "lockChip": "腕龍 (Brachio)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "暴龍咆哮 (TyrannoBeat)",
         "ratchet": "3-60",
         "bit": "N (Needle)"
       }
     },
     {
       "code": "CX-17-06",
-      "series": "CX",
+      "series": "BX",
       "nameZh": "赫燃天鳳 7-80GU",
       "nameJa": "クリムゾンガルーダ7-80GU",
       "nameEn": "CrimsonGaruda 7-80GU",
       "img": "./beyblade-img/combos/CX17-v06.webp",
       "parts": {
-        "lockChip": "腕龍 (Brachio)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "blade": "赫燃天鳳 (CrimsonGaruda)",
         "ratchet": "7-80",
         "bit": "GU (Glide Unite)"
       }
@@ -2757,32 +2717,6 @@
       }
     },
     {
-      "code": "UX-00-bxg19",
-      "series": "UX",
-      "nameZh": "蒼龍爆裂 3-70H FC 巴塞隆納 Ver.",
-      "nameJa": "UX-00 【B4ストア限定】 セット ベイキックオフセット FCバルセロナVer.",
-      "nameEn": "Bey Kick-Off Set FC Barcelona Ver.",
-      "img": "./beyblade-img/combos/BXG19_wnw.webp",
-      "parts": {
-        "blade": "蒼龍爆裂 (DranBuster)",
-        "ratchet": "3-70",
-        "bit": "H (Hexa)"
-      }
-    },
-    {
-      "code": "UX-00-bxg31",
-      "series": "UX",
-      "nameZh": "蒼龍爆刃 1-60A 選色強化組",
-      "nameJa": "UX-00 【イベント限定】ドランバスター1-60A カラーチョイスブースター",
-      "nameEn": "DranBuster 1-60A Color Choice Booster",
-      "img": "./beyblade-img/combos/BXG31_e6p.webp",
-      "parts": {
-        "blade": "蒼龍爆裂 (DranBuster)",
-        "ratchet": "1-60",
-        "bit": "A (Accel)"
-      }
-    },
-    {
       "code": "UX-00-bxa02-01",
       "series": "UX",
       "nameZh": "蒼龍爆刃 3-70N 金屬塗裝:白",
@@ -2894,8 +2828,8 @@
       "nameEn": "Drake Brave G4-70I Metal Coat: Blue",
       "img": "./beyblade-img/combos/BXH23-top.webp",
       "parts": {
-        "lockChip": "腕龍 (Brachio)",
-        "mainBlade": "閃焰 (Flare)",
+        "lockChip": "龍王 (Bahamut)",
+        "mainBlade": "勇氣 (Brave)",
         "overBlade": "",
         "assistBlade": "G (G)",
         "ratchet": "4-70",
@@ -2910,10 +2844,10 @@
       "nameEn": "Hornet Fort R7-60T Metal Coat: Yellow",
       "img": "./beyblade-img/combos/BXG79-top.webp",
       "parts": {
-        "lockChip": "腕龍 (Brachio)",
-        "mainBlade": "閃焰 (Flare)",
+        "lockChip": "騎士 (Knight)",
+        "mainBlade": "堡壘 (Fortress)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "R (Round)",
         "ratchet": "7-60",
         "bit": "T (Taper)"
       }
@@ -2926,10 +2860,10 @@
       "nameEn": "Kraken Rigur S3-70O Metal Coat: Blue",
       "img": "./beyblade-img/combos/BXG80-top.webp",
       "parts": {
-        "lockChip": "腕龍 (Brachio)",
+        "lockChip": "巨鯨 (Whale)",
         "mainBlade": "閃焰 (Flare)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "S (Slash)",
         "ratchet": "3-70",
         "bit": "O (Orb)"
       }
@@ -2942,10 +2876,10 @@
       "nameEn": "Backus Antlers B2-60D Metal Coat: Orange",
       "img": "./beyblade-img/combos/BXG81-top.webp",
       "parts": {
-        "lockChip": "腕龍 (Brachio)",
+        "lockChip": "戰犀 (Rhino)",
         "mainBlade": "閃焰 (Flare)",
         "overBlade": "",
-        "assistBlade": "O (Odd)",
+        "assistBlade": "B (Bumper)",
         "ratchet": "2-60",
         "bit": "D (Dot)"
       }
@@ -3541,131 +3475,6 @@
         "ratchet": "3-60",
         "bit": "DB (Disc Ball)"
       }
-    },
-    {
-      "code": "CX-00-assist-j-corocoro",
-      "series": "CX",
-      "nameZh": "輔助戰刃 J（Jaggy）CoroCoro 限定色",
-      "nameJa": "合体コロコロ ふろく アシストブレードJ（ジャギー）コロコロ限定カラー",
-      "nameEn": "Assist Blade J (Jaggy) CoroCoro Limited Color",
-      "img": "./beyblade-img/combos/CX-00-assist-j-corocoro_977.webp",
-      "parts": {
-        "lockChip": "腕龍 (Brachio)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "J (Jaggy)",
-        "ratchet": "3-60",
-        "bit": "F (Flat)"
-      }
-    },
-    {
-      "code": "CX-04",
-      "series": "CX",
-      "nameZh": "紅蓮死神 T4-70K",
-      "nameJa": "ヘルズリーパー T4-70K",
-      "parts": {
-        "lockChip": "紅蓮 (Hells)",
-        "mainBlade": "死神 (Reaper)",
-        "overBlade": "",
-        "assistBlade": "T (Turn)",
-        "ratchet": "4-70",
-        "bit": "K (Kick)"
-      },
-      "nameEn": "Battle Entry Set C",
-      "img": "./beyblade-img/combos/CX-04.webp"
-    },
-    {
-      "code": "CX-05",
-      "series": "CX",
-      "nameZh": "妖狐筆觸 J9-70GR",
-      "nameJa": "フォックスブラッシュ J9-70GR",
-      "parts": {
-        "lockChip": "妖狐 (Fox)",
-        "mainBlade": "筆觸 (Brush)",
-        "overBlade": "",
-        "assistBlade": "J (Jaggy)",
-        "ratchet": "9-70",
-        "bit": "GR (Gear Rush)"
-      },
-      "nameEn": "Random Booster Vol.6",
-      "img": "./beyblade-img/combos/CX05.webp"
-    },
-    {
-      "code": "CX-06",
-      "series": "CX",
-      "nameZh": "天馬爆裂 A5-60T",
-      "nameJa": "ペガサスブラスト A5-60T",
-      "parts": {
-        "lockChip": "天馬 (Pegasus)",
-        "mainBlade": "爆裂 (Blast)",
-        "overBlade": "",
-        "assistBlade": "A (Assault)",
-        "ratchet": "5-60",
-        "bit": "T (Taper)"
-      },
-      "nameEn": "Fox Brush Select",
-      "img": "./beyblade-img/combos/CX06.webp"
-    },
-    {
-      "code": "CX-11",
-      "series": "CX",
-      "nameZh": "帝王威能改造組",
-      "nameJa": "CX-11 エンペラーマイトデッキセット",
-      "nameEn": "Emperor Might Deck Set",
-      "img": "./beyblade-img/combos/CX11.webp",
-      "parts": {
-        "lockChip": "帝王 (Emperor)",
-        "mainBlade": "威能 (Might)",
-        "overBlade": "",
-        "assistBlade": "H (Heavy)",
-        "ratchet": "3-60",
-        "bit": "F (Flat)"
-      }
-    },
-    {
-      "code": "CX-16",
-      "series": "CX",
-      "nameZh": "CX-16 極限衝擊對戰組C",
-      "nameJa": "CX-16 スタートダッシュセットC",
-      "nameEn": "Start Dash Set C",
-      "img": "./beyblade-img/combos/CX-16.webp",
-      "parts": {
-        "lockChip": "龍王 (Bahamut)",
-        "mainBlade": "閃擊 (Blitz)",
-        "overBlade": "B B破裂 (Break)",
-        "assistBlade": "K (Knuckle)",
-        "ratchet": "3-60",
-        "bit": "F (Flat)"
-      }
-    },
-    {
-      "code": "CX-00-eva",
-      "series": "CX",
-      "nameZh": "CX-00 福音戰士改造組",
-      "nameJa": "CX-00 セット エヴァンゲリオンデッキセット",
-      "nameEn": "Evangelion Deck Set",
-      "img": "./beyblade-img/combos/CX00-eva-unit01-top.webp",
-      "parts": {
-        "lockChip": "EVA 初號機 (EVAUnit-01)",
-        "mainBlade": "閃焰 (Flare)",
-        "overBlade": "",
-        "assistBlade": "O (Odd)",
-        "ratchet": "3-60",
-        "bit": "F (Flat)"
-      }
-    },
-    {
-      "code": "BXG-07",
-      "series": "BX",
-      "nameZh": "BXG-07 隨機強化組 雷霆天龍 1-60F",
-      "nameJa": "BX-00 ランダムブースター ライトニングエルドラゴ1-60F",
-      "nameEn": "Random Booster Lightning L-Drago 1-60F",
-      "img": "./beyblade-img/combos/BXG07-v2.webp",
-      "parts": {
-        "blade": "雷霆天龍（上撃型） (LightningL-Drago(Upper))",
-        "ratchet": "1-60",
-        "bit": "F (Flat)"
-      }
     }
   ],
   "parts": {
@@ -3777,9 +3586,7 @@
       "暴龍 (T-Rex)",
       "滄龍 (Mosasaurus)",
       "棘龍 (Spinosaurus)",
-      "風神翼龍 (Quetzalcoatlus)",
-      "惡魔勇氣",
-      "雷霆天龍"
+      "風神翼龍 (Quetzalcoatlus)"
     ],
     "lockChips": [
       "蒼龍 (Dran)",
@@ -3833,9 +3640,6 @@
     ],
     "overBlades": [
       "無 (標準 CX)",
-      "極限超越 (Over-X)",
-      "重裝超越 (Over-Heavy)",
-      "斬擊超越 (Over-Slash)",
       "P P巔峰 (Peak)",
       "T T堅韌 (Tough)",
       "B B破裂 (Break)",

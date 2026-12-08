@@ -2701,3 +2701,157 @@ body.hud-profile-ipad-13.launch-active.launch-live .live-bey-pill {
     font-size: 16px !important;
   }
 }
+
+/* ==========================================================================
+   CX Assist Blade Visuals (Blade Zoom Modal, 3on3 Cards, Reveal & Live HUD)
+   ========================================================================== */
+.blade-zoom-card {
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+.cx-series-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #fef3c7;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(217, 119, 6, 0.55));
+  border: 1px solid rgba(251, 191, 36, 0.7);
+}
+
+.blade-zoom-parts-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.blade-zoom-parts-strip.is-cx {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.blade-zoom-part-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  min-width: 0;
+}
+
+.blade-zoom-part-tile.is-assist {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.85));
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.16);
+}
+
+.blade-zoom-part-img-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.14), rgba(15, 23, 42, 0.6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.blade-zoom-part-img-box img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+
+.blade-zoom-part-kicker {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.blade-zoom-part-tile.is-assist .blade-zoom-part-kicker {
+  color: #fbbf24;
+}
+
+.blade-zoom-part-val {
+  font-size: 11px;
+  font-weight: 800;
+  color: #f8fafc;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.climax-part-chip.is-assist {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+}
+
+.climax-parts-strip.is-reveal {
+  margin-top: 8px;
+  justify-content: center;
+  gap: 8px;
+}
+
+.climax-parts-strip.is-reveal .climax-part-chip {
+  padding: 4px 10px 4px 6px;
+  font-size: 12px;
+}
+
+.climax-parts-strip.is-reveal .climax-part-chip img {
+  width: 26px;
+  height: 26px;
+}
+
+.live-bey-thumb-stack {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.live-bey-assist-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: contain;
+  padding: 1px;
+  background: #0f172a;
+  border: 1.5px solid #fbbf24;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.live-bey-assist-mini {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50%;
+  object-fit: contain;
+  padding: 1px;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  flex-shrink: 0;
+}
+
+@media (orientation: landscape) {
+  body.hud-profile-iphone-std.launch-active.launch-live .live-bey-assist-badge,
+  body.hud-profile-iphone-max.launch-active.launch-live .live-bey-assist-badge {
+    width: 15px;
+    height: 15px;
+    right: -4px;
+    bottom: -3px;
+  }
+}

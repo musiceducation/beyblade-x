@@ -10,7 +10,7 @@
   const STEP_DURATIONS = { 0: 2100, 1: 2200, 2: 2200, 3: 2200 }; // 0: Profile STANDBY -> 1..3: Blades 01..03 -> 4: Profile LOCKED
 
   let catalog = [];
-  let catalogParts = { ratchets: [], bits: [] };
+  let catalogParts = { assistBlades: [], ratchets: [], bits: [] };
   let catalogPartImages = { blade: {}, lockChip: {}, mainBlade: {}, overBlade: {}, assistBlade: {}, ratchet: {}, bit: {} };
   let assetPrefix = './';
   let catalogLoaded = false;
@@ -89,19 +89,21 @@
 
   async function ensureCatalog() {
     if (catalogLoaded && catalog.length) return catalog;
+    const ver = '20261208b';
     const candidates = [
-      { url: '../beyblade-x-catalog.json', prefix: '../' },
-      { url: './beyblade-x-catalog.json', prefix: './' },
+      { url: `../beyblade-x-catalog.json?v=${ver}`, prefix: '../' },
+      { url: `./beyblade-x-catalog.json?v=${ver}`, prefix: './' },
     ];
     for (const c of candidates) {
       try {
-        const res = await fetch(c.url, { cache: 'force-cache' });
+        const res = await fetch(c.url, { cache: 'no-cache' });
         if (!res.ok) continue;
         const data = await res.json();
         const products = Array.isArray(data?.products) ? data.products : [];
         if (products.length) {
           catalog = products.filter((p) => p && p.code && p.img);
           catalogParts = {
+            assistBlades: Array.isArray(data?.parts?.assistBlades) ? data.parts.assistBlades : [],
             ratchets: Array.isArray(data?.parts?.ratchets) ? data.parts.ratchets : [],
             bits: Array.isArray(data?.parts?.bits) ? data.parts.bits : [],
           };
@@ -113,6 +115,40 @@
       } catch (_) {}
     }
     return catalog;
+  }
+
+  function isCxBlade(prod, entry) {
+    if (String(prod?.series || '').toUpperCase() === 'CX') return true;
+    if (String(entry?.series || '').toUpperCase() === 'CX') return true;
+    if (entry?.assistBlade || entry?.parts?.assistBlade || prod?.parts?.assistBlade) return true;
+    return false;
+  }
+
+  function shortAssistCode(val) {
+    return String(val || '').trim().split(/\s+/)[0] || '';
+  }
+
+  function formatComboText(assistBlade, ratchet, bitRaw) {
+    const assistShort = shortAssistCode(assistBlade);
+    const bitShort = String(bitRaw || '').trim().split(/\s+/)[0];
+    return [assistShort, ratchet, bitShort].filter(Boolean).join(' ');
+  }
+
+  function renderPartsStripHtml(b, extraClass = '') {
+    if (!b || b.empty) return '';
+    const isCx = b.series === 'CX' || Boolean(b.assistBlade);
+    const aShort = shortAssistCode(b.assistBlade);
+    const aImg = isCx ? resolvePartThumb('assistBlade', b.assistBlade) : '';
+    const rImg = resolvePartThumb('ratchet', b.ratchet);
+    const bImg = resolvePartThumb('bit', b.bit);
+    const bShort = String(b.bit || '').trim().split(/\s+/)[0];
+    if (!aImg && !rImg && !bImg) return '';
+    return `
+      <div class="climax-parts-strip ${extraClass}">
+        ${isCx && (aShort || aImg) ? `<div class="climax-part-chip is-assist" title="輔助戰刃：${escapeHtml(b.assistBlade || aShort)}">${aImg ? `<img src="${escapeHtml(aImg)}" alt="${escapeHtml(b.assistBlade || aShort)}">` : ''}<span>輔助 ${escapeHtml(aShort)}</span></div>` : ''}
+        ${b.ratchet ? `<div class="climax-part-chip" title="棘輪：${escapeHtml(b.ratchet)}">${rImg ? `<img src="${escapeHtml(rImg)}" alt="${escapeHtml(b.ratchet)}">` : ''}<span>${escapeHtml(b.ratchet)}</span></div>` : ''}
+        ${bShort ? `<div class="climax-part-chip" title="軸心：${escapeHtml(b.bit || bShort)}">${bImg ? `<img src="${escapeHtml(bImg)}" alt="${escapeHtml(bShort)}">` : ''}<span>${escapeHtml(bShort)}</span></div>` : ''}
+      </div>`;
   }
 
   function resolvePartThumb(slot, rawVal) {
@@ -151,7 +187,7 @@
     const to = from + Number(dir);
     if (to < 0 || to > 2) return;
     const p = getPlayerInfo(s);
-    const beys = p.blades.map((b) => ({ code: b.code, ratchet: b.ratchet || '', bit: b.bit || '' }));
+    const beys = p.blades.map((b) => ({ code: b.code, assistBlade: b.assistBlade || '', ratchet: b.ratchet || '', bit: b.bit || '' }));
     const tmp = beys[from];
     beys[from] = beys[to];
     beys[to] = tmp;
@@ -252,19 +288,25 @@
     const code = entry.product_code || entry.productCode || entry.code || '';
     const bladePart = entry.parts?.mainBlade || entry.parts?.blade || entry.product_name || entry.nameZh || '';
     const prod = findBladeByCodeOrName(code, bladePart);
+    const isCx = isCxBlade(prod, entry);
+    const series = isCx ? 'CX' : String(entry.series || prod?.series || 'BX').toUpperCase();
+    const assistBlade = isCx ? (entry.parts?.assistBlade || entry.assistBlade || prod?.parts?.assistBlade || '') : '';
     const ratchet = entry.parts?.ratchet || prod?.parts?.ratchet || '';
     const bitRaw = entry.parts?.bit || prod?.parts?.bit || '';
-    const bitShort = String(bitRaw).split(' ')[0];
-    const comboStr = [ratchet, bitShort].filter(Boolean).join(' ');
+    const comboStr = formatComboText(assistBlade, ratchet, bitRaw);
     const rawName = String(entry.product_name || prod?.nameZh || bladePart || code || '未命名陀螺').trim();
-    const baseName = rawName.replace(/\s+\d-\d{2}[A-Za-z0-9\-]*.*$/, '').trim() || rawName;
+    const baseName = rawName.replace(/\s+(?:[A-Z]{1,2})?\d-\d{2}[A-Za-z0-9\-]*.*$/, '').replace(/\s+[A-Z]\s*$/, '').trim() || rawName;
     const displayName = comboStr ? `${baseName} ${comboStr}` : baseName;
     const type = guessBladeType(prod, bitRaw);
     return {
       empty: false,
+      series,
       code: code || prod?.code || 'CUSTOM',
       fullName: displayName,
       shortName: baseName,
+      assistBlade,
+      ratchet,
+      bit: bitRaw,
       combo: comboStr,
       img: resolveImgUrl(prod?.img || ''),
       type,
@@ -281,97 +323,64 @@
     const roomBeys = getRoomLoadoutForPlayer(name);
     const inRoom = Boolean(typeof window !== 'undefined' && window.__mmRoomConnected);
 
+    const buildFromSavedEntry = (entry, idx) => {
+      const codeVal = typeof entry === 'string' ? entry : entry.code;
+      const prod = findBladeByCodeOrName(codeVal, '', idx + (side === 1 ? 0 : 5));
+      const isCx = isCxBlade(prod, typeof entry === 'object' ? entry : null);
+      const series = isCx ? 'CX' : String(prod?.series || 'BX').toUpperCase();
+      const assistBlade = isCx ? ((typeof entry === 'object' ? (entry.assistBlade || entry.parts?.assistBlade) : '') || prod?.parts?.assistBlade || '') : '';
+      const ratchet = (typeof entry === 'object' ? entry.ratchet : '') || prod?.parts?.ratchet || '';
+      const bitRaw = (typeof entry === 'object' ? entry.bit : '') || prod?.parts?.bit || '';
+      const type = guessBladeType(prod, bitRaw);
+      const combo = formatComboText(assistBlade, ratchet, bitRaw);
+      const rawName = String(prod?.nameZh || prod?.nameEn || codeVal || '未命名陀螺').trim();
+      const baseName = rawName.replace(/\s+(?:[A-Z]{1,2})?\d-\d{2}[A-Za-z0-9\-]*.*$/, '').replace(/\s+[A-Z]\s*$/, '').trim() || rawName;
+      const fullName = combo ? `${baseName} ${combo}` : baseName;
+      return {
+        empty: false,
+        series,
+        code: prod?.code || codeVal,
+        fullName,
+        shortName: baseName,
+        assistBlade,
+        ratchet,
+        bit: bitRaw,
+        combo,
+        img: resolveImgUrl(prod?.img || ''),
+        type,
+      };
+    };
+
     let blades = [];
     let source = 'demo';
 
     if (Array.isArray(saved.beys) && saved.beys.length === 3 && saved.manualOverride) {
       source = 'manual';
-      blades = saved.beys.map((entry, idx) => {
-        const prod = findBladeByCodeOrName(entry.code, '', idx + (side === 1 ? 0 : 5));
-        const ratchet = entry.ratchet || prod?.parts?.ratchet || '';
-        const bitRaw = entry.bit || prod?.parts?.bit || '';
-        const bitShort = String(bitRaw).split(' ')[0];
-        const type = guessBladeType(prod, bitRaw);
-        const combo = [ratchet, bitShort].filter(Boolean).join(' ');
-        const rawName = String(prod?.nameZh || prod?.nameEn || entry.code || '未命名陀螺').trim();
-        const baseName = rawName.replace(/\s+\d-\d{2}[A-Za-z0-9\-]*.*$/, '').trim() || rawName;
-        const fullName = combo ? `${baseName} ${combo}` : baseName;
-        return {
-          empty: false,
-          code: prod?.code || entry.code,
-          fullName,
-          shortName: baseName,
-          ratchet,
-          bit: bitRaw,
-          combo,
-          img: resolveImgUrl(prod?.img || ''),
-          type,
-        };
-      });
+      blades = saved.beys.map((entry, idx) => buildFromSavedEntry(entry, idx));
     } else if (roomBeys && roomBeys.length) {
       source = 'room';
       for (let i = 0; i < 3; i++) {
         if (roomBeys[i]) {
-          const v = buildBladeViewFromRoomEntry(roomBeys[i]);
-          v.ratchet = roomBeys[i].parts?.ratchet || '';
-          v.bit = roomBeys[i].parts?.bit || '';
-          blades.push(v);
+          blades.push(buildBladeViewFromRoomEntry(roomBeys[i]));
         } else {
-          blades.push({ empty: true, code: `SLOT ${i + 1}`, fullName: '未配置', shortName: '未配置', ratchet: '', bit: '', combo: '', img: '', type: { key: 'atk', label: '待定', short: '--' } });
+          blades.push({ empty: true, series: 'BX', code: `SLOT ${i + 1}`, fullName: '未配置', shortName: '未配置', assistBlade: '', ratchet: '', bit: '', combo: '', img: '', type: { key: 'atk', label: '待定', short: '--' } });
         }
       }
     } else if (Array.isArray(saved.beys) && saved.beys.length === 3) {
       source = 'manual';
-      blades = saved.beys.map((entry, idx) => {
-        const prod = findBladeByCodeOrName(entry.code, '', idx + (side === 1 ? 0 : 5));
-        const ratchet = entry.ratchet || prod?.parts?.ratchet || '';
-        const bitRaw = entry.bit || prod?.parts?.bit || '';
-        const bitShort = String(bitRaw).split(' ')[0];
-        const type = guessBladeType(prod, bitRaw);
-        const combo = [ratchet, bitShort].filter(Boolean).join(' ');
-        const rawName = String(prod?.nameZh || prod?.nameEn || entry.code || '未命名陀螺').trim();
-        const baseName = rawName.replace(/\s+\d-\d{2}[A-Za-z0-9\-]*.*$/, '').trim() || rawName;
-        const fullName = combo ? `${baseName} ${combo}` : baseName;
-        return {
-          empty: false,
-          code: prod?.code || entry.code,
-          fullName,
-          shortName: baseName,
-          ratchet,
-          bit: bitRaw,
-          combo,
-          img: resolveImgUrl(prod?.img || ''),
-          type,
-        };
-      });
+      blades = saved.beys.map((entry, idx) => buildFromSavedEntry(entry, idx));
     } else if (Array.isArray(saved.codes) && saved.codes.length === 3) {
       source = 'manual';
-      blades = saved.codes.map((c, idx) => {
-        const prod = findBladeByCodeOrName(c, '', idx + (side === 1 ? 0 : 5));
-        const type = guessBladeType(prod);
-        const ratchet = prod?.parts?.ratchet || '';
-        const bitRaw = prod?.parts?.bit || '';
-        const bitShort = String(bitRaw).split(' ')[0];
-        const fullName = prod?.nameZh || prod?.nameEn || c;
-        return {
-          empty: false,
-          code: prod?.code || c,
-          fullName,
-          shortName: String(fullName).split(' ')[0],
-          ratchet,
-          bit: bitRaw,
-          combo: [ratchet, bitShort].filter(Boolean).join(' '),
-          img: resolveImgUrl(prod?.img || ''),
-          type,
-        };
-      });
+      blades = saved.codes.map((c, idx) => buildFromSavedEntry(c, idx));
     } else if (inRoom) {
       source = 'pending';
       blades = [0, 1, 2].map((i) => ({
         empty: true,
+        series: 'BX',
         code: `SLOT ${i + 1}`,
         fullName: '待選手於房間選陀螺',
         shortName: '待選陀螺',
+        assistBlade: '',
         ratchet: '',
         bit: '',
         combo: '',
@@ -381,25 +390,7 @@
     } else {
       source = 'demo';
       const defaults = side === 1 ? DEFAULT_P1_CODES : DEFAULT_P2_CODES;
-      blades = defaults.map((c, idx) => {
-        const prod = findBladeByCodeOrName(c, '', idx + (side === 1 ? 0 : 5));
-        const type = guessBladeType(prod);
-        const ratchet = prod?.parts?.ratchet || '';
-        const bitRaw = prod?.parts?.bit || '';
-        const bitShort = String(bitRaw).split(' ')[0];
-        const fullName = prod?.nameZh || prod?.nameEn || c;
-        return {
-          empty: false,
-          code: prod?.code || c,
-          fullName,
-          shortName: String(fullName).split(' ')[0],
-          ratchet,
-          bit: bitRaw,
-          combo: [ratchet, bitShort].filter(Boolean).join(' '),
-          img: resolveImgUrl(prod?.img || ''),
-          type,
-        };
-      });
+      blades = defaults.map((c, idx) => buildFromSavedEntry(c, idx));
     }
 
     const activeIdx = Math.max(0, Math.min(2, Number(ui.activeBey[side]) || 0));
@@ -603,9 +594,11 @@
       const isPopOpen = ui.openPopoverSide === side;
       const optsHtml = p.blades.map((b, idx) => {
         const isSel = idx === p.activeIdx;
+        const optAssistImg = (b.series === 'CX' || b.assistBlade) ? resolvePartThumb('assistBlade', b.assistBlade) : '';
         return `
           <button type="button" class="live-bey-opt ${isSel ? 'is-selected' : ''}" data-live-pick-side="${side}" data-live-pick-idx="${idx}">
             ${b.img ? `<img src="${escapeHtml(b.img)}" alt="${escapeHtml(b.shortName)}">` : '<span style="font-size:22px;width:34px;text-align:center">🌀</span>'}
+            ${optAssistImg ? `<img class="live-bey-assist-mini" src="${escapeHtml(optAssistImg)}" alt="輔助 ${escapeHtml(shortAssistCode(b.assistBlade))}" title="輔助戰刃 ${escapeHtml(b.assistBlade)}">` : ''}
             <div style="min-width:0;flex:1">
               <div style="font-size:12.5px;font-weight:800;color:#fff">#${idx + 1} · ${escapeHtml(b.shortName)}</div>
               <div style="font-size:10.5px;color:#fde047">${escapeHtml(b.combo || b.code)}</div>
@@ -614,9 +607,13 @@
           </button>`;
       }).join('');
 
+      const curAssistImg = cur && (cur.series === 'CX' || cur.assistBlade) ? resolvePartThumb('assistBlade', cur.assistBlade) : '';
       const nextHtml = `
         <button type="button" class="live-bey-pill" data-live-toggle-pop="${side}" title="點擊切換${side === 1 ? '紅方' : '藍方'}出戰陀螺">
-          ${cur?.img ? `<img class="live-bey-thumb" src="${escapeHtml(cur.img)}" alt="${escapeHtml(cur.shortName)}">` : '<span style="font-size:26px">🌀</span>'}
+          <span class="live-bey-thumb-stack">
+            ${cur?.img ? `<img class="live-bey-thumb" src="${escapeHtml(cur.img)}" alt="${escapeHtml(cur.shortName)}">` : '<span style="font-size:26px">🌀</span>'}
+            ${curAssistImg ? `<img class="live-bey-assist-badge" src="${escapeHtml(curAssistImg)}" alt="輔助 ${escapeHtml(shortAssistCode(cur.assistBlade))}" title="輔助戰刃 ${escapeHtml(cur.assistBlade)}">` : ''}
+          </span>
           <div class="live-bey-meta">
             <span class="live-bey-kicker">ON DECK · #${p.activeIdx + 1} ▾</span>
             <span class="live-bey-name">${escapeHtml(cur?.shortName || '未選擇')}</span>
@@ -637,17 +634,7 @@
   function renderClimaxBoard(p1, p2) {
     const target = typeof window.getMatchTarget === 'function' ? window.getMatchTarget() : 4;
     const orgLogo = getOrganizerLogo();
-    const renderPartsStrip = (b) => {
-      const rImg = resolvePartThumb('ratchet', b.ratchet);
-      const bImg = resolvePartThumb('bit', b.bit);
-      const bShort = String(b.bit || '').split(/\s+/)[0];
-      if (!rImg && !bImg) return '';
-      return `
-        <div class="climax-parts-strip">
-          ${b.ratchet ? `<div class="climax-part-chip">${rImg ? `<img src="${escapeHtml(rImg)}" alt="${escapeHtml(b.ratchet)}">` : ''}<span>${escapeHtml(b.ratchet)}</span></div>` : ''}
-          ${bShort ? `<div class="climax-part-chip">${bImg ? `<img src="${escapeHtml(bImg)}" alt="${escapeHtml(bShort)}">` : ''}<span>${escapeHtml(bShort)}</span></div>` : ''}
-        </div>`;
-    };
+    const renderPartsStrip = (b) => renderPartsStripHtml(b);
     const renderSide = (p, isRight) => {
       const cards = p.blades.map((b, idx) => {
         const isSelected = idx === p.activeIdx;
@@ -828,6 +815,7 @@
               ${b.combo ? `<span class="reveal-code-pill" style="color:#7dd3fc">${escapeHtml(b.combo)}</span>` : ''}
             </div>
             <div class="reveal-blade-title">${escapeHtml(b.fullName)}</div>
+            ${renderPartsStripHtml(b, 'is-reveal')}
             <div class="reveal-step-bar">
               <button type="button" class="reveal-step-pill ${idx === 0 ? 'active' : ''}" data-jump-step="1">01 BLADE</button>
               <button type="button" class="reveal-step-pill ${idx === 1 ? 'active' : ''}" data-jump-step="2">02 BLADE</button>
@@ -854,6 +842,7 @@
             <div class="climax-blade-name" style="font-size:1.15rem">${escapeHtml(b.fullName)}</div>
             ${b.combo ? `<div class="combo-parts-pill">${escapeHtml(b.combo)}</div>` : ''}
             <div class="climax-blade-meta" style="justify-content:center"><span>${escapeHtml(b.code)}</span></div>
+            ${renderPartsStripHtml(b)}
           </div>
         </div>`;
     }).join('');
@@ -1013,6 +1002,7 @@
     const fallbackCode = (cleanSide === 1 ? DEFAULT_P1_CODES : DEFAULT_P2_CODES)[cleanIdx];
     let selCode = curBlade.empty ? fallbackCode : (curBlade.code || fallbackCode);
     const initProd = findBladeByCodeOrName(selCode) || catalog[0];
+    let selAssist = isCxBlade(initProd, curBlade) ? (curBlade.assistBlade || initProd?.parts?.assistBlade || catalogParts.assistBlades[0] || '') : '';
     let selRatchet = curBlade.ratchet || initProd?.parts?.ratchet || catalogParts.ratchets[0] || '';
     let selBit = curBlade.bit || initProd?.parts?.bit || catalogParts.bits[0] || '';
 
@@ -1030,16 +1020,48 @@
       const prod = findBladeByCodeOrName(selCode) || catalog[0];
       const imgUrl = resolveImgUrl(prod?.img || '');
       const fullName = prod?.nameZh || prod?.nameEn || selCode;
-      const bitShort = String(selBit).split(' ')[0];
-      const combo = [selRatchet, bitShort].filter(Boolean).join(' ');
+      const isCx = isCxBlade(prod, { assistBlade: selAssist });
+      const activeAssist = isCx ? (selAssist || prod?.parts?.assistBlade || catalogParts.assistBlades[0] || '') : '';
+      const combo = formatComboText(activeAssist, selRatchet, selBit);
       const type = guessBladeType(prod, selBit);
       const isActive = cleanIdx === p.activeIdx;
+      const assistImg = isCx ? resolvePartThumb('assistBlade', activeAssist) : '';
+      const ratchetImg = resolvePartThumb('ratchet', selRatchet);
+      const bitImg = resolvePartThumb('bit', selBit);
+      const bitShort = String(selBit).trim().split(/\s+/)[0];
+
+      const partTilesHtml = `
+        <div class="blade-zoom-parts-strip${isCx ? ' is-cx' : ''}">
+          ${isCx ? `
+            <div class="blade-zoom-part-tile is-assist">
+              <div class="blade-zoom-part-img-box">
+                ${assistImg ? `<img src="${escapeHtml(assistImg)}" alt="${escapeHtml(activeAssist)}">` : '<span>⚙</span>'}
+              </div>
+              <span class="blade-zoom-part-kicker">輔助戰刃</span>
+              <span class="blade-zoom-part-val">${escapeHtml(activeAssist || '--')}</span>
+            </div>` : ''}
+          <div class="blade-zoom-part-tile">
+            <div class="blade-zoom-part-img-box">
+              ${ratchetImg ? `<img src="${escapeHtml(ratchetImg)}" alt="${escapeHtml(selRatchet)}">` : '<span>◎</span>'}
+            </div>
+            <span class="blade-zoom-part-kicker">棘輪</span>
+            <span class="blade-zoom-part-val">${escapeHtml(selRatchet || '--')}</span>
+          </div>
+          <div class="blade-zoom-part-tile">
+            <div class="blade-zoom-part-img-box">
+              ${bitImg ? `<img src="${escapeHtml(bitImg)}" alt="${escapeHtml(bitShort)}">` : '<span>▼</span>'}
+            </div>
+            <span class="blade-zoom-part-kicker">軸心</span>
+            <span class="blade-zoom-part-val">${escapeHtml(bitShort || '--')}</span>
+          </div>
+        </div>`;
 
       ui.editor.innerHTML = `
         <div class="blade-zoom-card">
           <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px">
             <div style="display:flex;align-items:center;gap:8px">
               <span style="font-size:13px;font-weight:900;color:${cleanSide === 1 ? '#7dd3fc' : '#fde047'}">${escapeHtml(p.name)} · #${cleanIdx + 1} BLADE</span>
+              ${isCx ? '<span class="cx-series-pill">CX</span>' : ''}
               ${isActive ? '<span class="active-bey-badge">⚡ 出戰中</span>' : ''}
             </div>
             <button type="button" class="stage-ctrl-btn" id="bz-close">✕</button>
@@ -1049,17 +1071,23 @@
           </div>
           <div style="text-align:center">
             <div style="font-size:1.35rem;font-weight:900;color:#fff">${escapeHtml(String(fullName).split(' ')[0])}</div>
-            <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px">
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;flex-wrap:wrap">
               <span class="reveal-code-pill">${escapeHtml(prod?.code || selCode)}</span>
               <span class="combo-parts-pill" style="margin:0;font-size:13px">${escapeHtml(combo)}</span>
               <span class="type-badge ${type.key}">${type.label}</span>
             </div>
           </div>
+          ${partTilesHtml}
           <div class="blade-zoom-form">
             <label class="stage-editor-field">
               <span>上蓋（Blade）</span>
               <select id="bz-blade">${bladeOptsHtml(selCode)}</select>
             </label>
+            ${isCx ? `
+            <label class="stage-editor-field">
+              <span>輔助戰刃（Assist Blade · CX 專用）</span>
+              <select id="bz-assist">${partOptsHtml(catalogParts.assistBlades, activeAssist)}</select>
+            </label>` : ''}
             <div class="blade-zoom-subrow">
               <label class="stage-editor-field">
                 <span>棘輪（Ratchet）</span>
@@ -1079,12 +1107,19 @@
 
       const commitSlot = (makeActive) => {
         const nextBeys = [0, 1, 2].map((i) => {
-          if (i === cleanIdx) return { code: selCode, ratchet: selRatchet, bit: selBit };
+          if (i === cleanIdx) {
+            return { code: selCode, assistBlade: isCx ? activeAssist : '', ratchet: selRatchet, bit: selBit };
+          }
           const b = p.blades[i] || {};
           const fb = (cleanSide === 1 ? DEFAULT_P1_CODES : DEFAULT_P2_CODES)[i];
           const c = b.empty ? fb : (b.code || fb);
           const pr = findBladeByCodeOrName(c);
-          return { code: c, ratchet: b.ratchet || pr?.parts?.ratchet || '', bit: b.bit || pr?.parts?.bit || '' };
+          return {
+            code: c,
+            assistBlade: isCxBlade(pr, b) ? (b.assistBlade || pr?.parts?.assistBlade || '') : '',
+            ratchet: b.ratchet || pr?.parts?.ratchet || '',
+            bit: b.bit || pr?.parts?.bit || '',
+          };
         });
         savePlayerDeck(p.name, {
           quote: p.quote,
@@ -1109,10 +1144,15 @@
       ui.editor.querySelector('#bz-blade')?.addEventListener('change', (ev) => {
         selCode = ev.target.value;
         const np = findBladeByCodeOrName(selCode);
+        selAssist = isCxBlade(np) ? (np?.parts?.assistBlade || catalogParts.assistBlades[0] || '') : '';
         if (np?.parts) {
           if (np.parts.ratchet) selRatchet = np.parts.ratchet;
           if (np.parts.bit) selBit = np.parts.bit;
         }
+        renderZoomBody();
+      });
+      ui.editor.querySelector('#bz-assist')?.addEventListener('change', (ev) => {
+        selAssist = ev.target.value;
         renderZoomBody();
       });
       ui.editor.querySelector('#bz-ratchet')?.addEventListener('change', (ev) => {
@@ -1157,13 +1197,16 @@
         const fallbackCode = (p.side === 1 ? DEFAULT_P1_CODES : DEFAULT_P2_CODES)[i];
         const code = b.empty ? fallbackCode : (b.code || fallbackCode);
         const prod = findBladeByCodeOrName(code);
+        const slotIsCx = isCxBlade(prod, b);
+        const curAssist = slotIsCx ? (b.assistBlade || prod?.parts?.assistBlade || catalogParts.assistBlades[0] || '') : '';
         const curRatchet = b.ratchet || prod?.parts?.ratchet || catalogParts.ratchets[0] || '';
         const curBit = b.bit || prod?.parts?.bit || catalogParts.bits[0] || '';
         return `
           <div class="stage-editor-field">
-            <span>#${i + 1} 陀螺（上蓋 / 棘輪 / 軸心）</span>
+            <span>#${i + 1} 陀螺（上蓋 / ${slotIsCx ? '輔助戰刃 / ' : ''}棘輪 / 軸心）</span>
             <div class="stage-editor-parts-row">
               <select id="stage-edit-b-${p.side}-${i}" data-ed-blade-side="${p.side}" data-ed-blade-idx="${i}">${bladeOptsHtml(code)}</select>
+              <select id="stage-edit-a-${p.side}-${i}" style="${slotIsCx ? '' : 'display:none'}" title="CX 輔助戰刃">${partOptsHtml(catalogParts.assistBlades, curAssist || catalogParts.assistBlades[0] || '')}</select>
               <select id="stage-edit-r-${p.side}-${i}">${partOptsHtml(catalogParts.ratchets, curRatchet)}</select>
               <select id="stage-edit-t-${p.side}-${i}">${partOptsHtml(catalogParts.bits, curBit)}</select>
             </div>
@@ -1204,15 +1247,21 @@
       </div>`;
     ui.editor.hidden = false;
 
-    // Auto-update Ratchet & Bit when changing Blade (user can still customize Ratchet/Bit freely after!)
+    // Auto-update Assist Blade, Ratchet & Bit when changing Blade
     ui.editor.querySelectorAll('[data-ed-blade-side]').forEach((sel) => {
       sel.addEventListener('change', () => {
         const s = sel.dataset.edBladeSide;
         const idx = sel.dataset.edBladeIdx;
         const prod = findBladeByCodeOrName(sel.value);
+        const aEl = ui.editor.querySelector(`#stage-edit-a-${s}-${idx}`);
+        const rEl = ui.editor.querySelector(`#stage-edit-r-${s}-${idx}`);
+        const tEl = ui.editor.querySelector(`#stage-edit-t-${s}-${idx}`);
+        const cx = isCxBlade(prod);
+        if (aEl) {
+          aEl.style.display = cx ? '' : 'none';
+          if (cx && prod?.parts?.assistBlade) aEl.value = prod.parts.assistBlade;
+        }
         if (prod?.parts) {
-          const rEl = ui.editor.querySelector(`#stage-edit-r-${s}-${idx}`);
-          const tEl = ui.editor.querySelector(`#stage-edit-t-${s}-${idx}`);
           if (rEl && prod.parts.ratchet) rEl.value = prod.parts.ratchet;
           if (tEl && prod.parts.bit) tEl.value = prod.parts.bit;
         }
@@ -1248,11 +1297,17 @@
     ui.editor.querySelector('#stage-editor-save')?.addEventListener('click', () => {
       [p1, p2].forEach((p) => {
         const quote = ui.editor.querySelector(`#stage-edit-quote-${p.side}`)?.value?.trim() || p.quote;
-        const beys = [0, 1, 2].map((i) => ({
-          code: ui.editor.querySelector(`#stage-edit-b-${p.side}-${i}`)?.value || p.codes[i],
-          ratchet: ui.editor.querySelector(`#stage-edit-r-${p.side}-${i}`)?.value || '',
-          bit: ui.editor.querySelector(`#stage-edit-t-${p.side}-${i}`)?.value || '',
-        }));
+        const beys = [0, 1, 2].map((i) => {
+          const code = ui.editor.querySelector(`#stage-edit-b-${p.side}-${i}`)?.value || p.codes[i];
+          const prod = findBladeByCodeOrName(code);
+          const assistBlade = isCxBlade(prod) ? (ui.editor.querySelector(`#stage-edit-a-${p.side}-${i}`)?.value || prod?.parts?.assistBlade || '') : '';
+          return {
+            code,
+            assistBlade,
+            ratchet: ui.editor.querySelector(`#stage-edit-r-${p.side}-${i}`)?.value || '',
+            bit: ui.editor.querySelector(`#stage-edit-t-${p.side}-${i}`)?.value || '',
+          };
+        });
         savePlayerDeck(p.name, {
           quote,
           avatar: draftAvatars[p.side] || '',
