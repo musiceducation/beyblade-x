@@ -6108,13 +6108,36 @@ body.launch-active #camera-feed-img.mirrored {
   body.launch-active.launch-live .scoreboard {
     --hud-name-top: max(3.05rem, calc(env(safe-area-inset-top) + 2.65rem));
     --hud-score-top: max(6.35rem, calc(env(safe-area-inset-top) + 5.75rem));
-    --hud-rail-top: max(10.8rem, calc(env(safe-area-inset-top) + 10rem));
-    --hud-rail-bottom: max(6.4rem, calc(env(safe-area-inset-bottom) + 5.6rem));
-    --hud-btn-bottom: max(3.6rem, calc(env(safe-area-inset-bottom) + 3.2rem));
+    --hud-rail-top: max(13.8rem, calc(env(safe-area-inset-top) + 13rem));
+    --hud-rail-bottom: max(10.8rem, calc(env(safe-area-inset-bottom) + 10.2rem));
+    --hud-btn-bottom: max(4rem, calc(env(safe-area-inset-bottom) + 3.6rem));
     --hud-panel-w: calc((100vw - 4.4rem - env(safe-area-inset-left) - env(safe-area-inset-right)) / 2);
     --hud-inset-l: max(2.4rem, calc(env(safe-area-inset-left) + 2rem));
     --hud-inset-r: max(2.4rem, calc(env(safe-area-inset-right) + 2rem));
     --hud-rail-w: 32px;
+  }
+
+  body.launch-active.launch-live .btn-start-countdown {
+    bottom: max(11.1rem, calc(env(safe-area-inset-bottom) + 10.5rem));
+    padding: 0.65rem 1.25rem;
+    min-height: 44px;
+    font-size: 0.88rem;
+  }
+
+  body.launch-active.launch-live .launch-camera-hint {
+    bottom: max(14.5rem, calc(env(safe-area-inset-bottom) + 13.9rem));
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+
+  body.launch-active.launch-live .btn-relaunch {
+    bottom: max(11.1rem, calc(env(safe-area-inset-bottom) + 10.5rem));
+    padding: 0.48rem 0.9rem;
+    font-size: 0.74rem;
+  }
+
+  .live-action-dock .key-hint {
+    display: none !important;
   }
 
   body.launch-active.launch-live .btn-exit-launch {
@@ -6200,6 +6223,29 @@ body.launch-active #camera-feed-img.mirrored {
   }
 }
 
+/* iPad Portrait Live Camera Mode (740px–1024px) */
+@media (min-width: 740px) and (max-width: 1024px) and (orientation: portrait) {
+  body.launch-active.launch-live .scoreboard {
+    --hud-panel-w: min(40vw, 320px);
+    --hud-btn-bottom: max(4.4rem, calc(env(safe-area-inset-bottom) + 3.9rem));
+    --hud-rail-bottom: max(12.6rem, calc(env(safe-area-inset-bottom) + 12rem));
+  }
+  body.launch-active.launch-live .finish-buttons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.35rem;
+  }
+  body.launch-active.launch-live .btn-finish {
+    min-height: 52px;
+  }
+  body.launch-active.launch-live .btn-start-countdown,
+  body.launch-active.launch-live .btn-relaunch {
+    bottom: max(12.5rem, calc(env(safe-area-inset-bottom) + 11.9rem));
+  }
+  body.launch-active.launch-live .launch-camera-hint {
+    bottom: max(16.1rem, calc(env(safe-area-inset-bottom) + 15.5rem));
+  }
+}
+
 /* Phone Landscape Only (excludes iPad & Desktop) */
 @media (max-height: 500px) and (max-width: 950px) and (orientation: landscape) and (pointer: coarse) {
   .key-hint {
@@ -6209,13 +6255,31 @@ body.launch-active #camera-feed-img.mirrored {
   body.launch-active.launch-live .scoreboard {
     --hud-name-top: max(2.2rem, calc(env(safe-area-inset-top) + 1.85rem));
     --hud-score-top: max(5.2rem, calc(env(safe-area-inset-top) + 4.7rem));
-    --hud-rail-top: max(8.6rem, calc(env(safe-area-inset-top) + 8rem));
-    --hud-rail-bottom: max(4.6rem, calc(env(safe-area-inset-bottom) + 4rem));
-    --hud-btn-bottom: max(2.85rem, calc(env(safe-area-inset-bottom) + 2.55rem));
-    --hud-panel-w: calc((100vw - 5.2rem - env(safe-area-inset-left) - env(safe-area-inset-right)) / 2);
+    --hud-rail-top: max(11.6rem, calc(env(safe-area-inset-top) + 11rem));
+    --hud-rail-bottom: max(6.8rem, calc(env(safe-area-inset-bottom) + 6.3rem));
+    --hud-btn-bottom: max(3.25rem, calc(env(safe-area-inset-bottom) + 2.9rem));
+    --hud-panel-w: min(35vw, 300px);
     --hud-inset-l: max(2.7rem, calc(env(safe-area-inset-left) + 2.25rem));
     --hud-inset-r: max(2.7rem, calc(env(safe-area-inset-right) + 2.25rem));
     --hud-rail-w: 30px;
+  }
+
+  body.launch-active.launch-live .finish-buttons {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0.28rem;
+    gap: 0.2rem;
+  }
+
+  body.launch-active.launch-live .btn-start-countdown {
+    bottom: max(3.35rem, calc(env(safe-area-inset-bottom) + 3rem));
+    padding: 0.45rem 1rem;
+    min-height: 38px;
+    font-size: 0.78rem;
+  }
+
+  body.launch-active.launch-live .launch-camera-hint {
+    bottom: max(6.4rem, calc(env(safe-area-inset-bottom) + 6rem));
+    font-size: 0.64rem;
   }
 
   body.launch-active.launch-live .btn-exit-launch {
