@@ -2612,6 +2612,74 @@ body.stage-theme-neon .climax-center {
   }
 }
 
+/* Per-Device Calibrated Live Active-Bey HUD Pill (matches styles.css hud-profile-*) */
+@media (orientation: landscape) {
+  body.hud-profile-iphone-std.launch-active.launch-live .live-active-bey-hud {
+    top: 122px;
+  }
+  body.hud-profile-iphone-std.launch-active.launch-live .live-active-bey-hud.is-p1 {
+    left: max(3.4rem, calc(env(safe-area-inset-left) + 2.3rem));
+  }
+  body.hud-profile-iphone-std.launch-active.launch-live .live-active-bey-hud.is-p2 {
+    right: max(3.4rem, calc(env(safe-area-inset-right) + 2.3rem));
+  }
+  body.hud-profile-iphone-std.launch-active.launch-live .live-bey-pill {
+    width: 224px;
+    padding: 3px 8px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+  body.hud-profile-iphone-std.launch-active.launch-live .live-bey-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  body.hud-profile-iphone-std.launch-active.launch-live .live-bey-kicker {
+    display: none;
+  }
+  body.hud-profile-iphone-std.launch-active.launch-live .live-bey-name {
+    font-size: 11px;
+  }
+  body.hud-profile-iphone-std.launch-active.launch-live .live-bey-combo {
+    font-size: 9.5px;
+  }
+
+  body.hud-profile-iphone-max.launch-active.launch-live .live-active-bey-hud {
+    top: 130px;
+  }
+  body.hud-profile-iphone-max.launch-active.launch-live .live-active-bey-hud.is-p1 {
+    left: max(3.6rem, calc(env(safe-area-inset-left) + 2.4rem));
+  }
+  body.hud-profile-iphone-max.launch-active.launch-live .live-active-bey-hud.is-p2 {
+    right: max(3.6rem, calc(env(safe-area-inset-right) + 2.4rem));
+  }
+  body.hud-profile-iphone-max.launch-active.launch-live .live-bey-pill {
+    width: 256px;
+    padding: 4px 9px;
+    gap: 7px;
+    border-radius: 10px;
+  }
+  body.hud-profile-iphone-max.launch-active.launch-live .live-bey-thumb {
+    width: 26px;
+    height: 26px;
+  }
+  body.hud-profile-iphone-max.launch-active.launch-live .live-bey-kicker {
+    font-size: 8px;
+  }
+  body.hud-profile-iphone-max.launch-active.launch-live .live-bey-name {
+    font-size: 11.5px;
+  }
+  body.hud-profile-iphone-max.launch-active.launch-live .live-bey-combo {
+    font-size: 9.5px;
+  }
+}
+
+body.hud-profile-ipad-11.launch-active.launch-live .live-bey-pill {
+  width: min(33vw, 340px);
+}
+body.hud-profile-ipad-13.launch-active.launch-live .live-bey-pill {
+  width: min(31vw, 390px);
+}
+
 /* Eliminate GPU blur & continuous float animation lag over live camera video on touch devices */
 @media (pointer: coarse) {
   body.launch-active.launch-live .live-active-bey-hud {

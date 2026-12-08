@@ -4220,7 +4220,59 @@ function initLayoutModeSwitcher() {
     }
   };
 
+  const HUD_PROFILE_KEY = 'beyblade-x-hud-device-profile';
+  const VALID_HUD_PROFILES = ['iphone-std', 'iphone-max', 'ipad-11', 'ipad-13'];
+
+  const detectDefaultHudProfile = () => {
+    const shortSide = Math.min(window.screen?.width || window.innerWidth, window.screen?.height || window.innerHeight);
+    const longSide = Math.max(window.screen?.width || window.innerWidth, window.screen?.height || window.innerHeight);
+    const isIpad = /iPad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isPhone = /iPhone|Android.+Mobile/i.test(navigator.userAgent) || shortSide <= 460;
+    if (isPhone && !isIpad) {
+      return shortSide >= 412 || longSide >= 896 ? 'iphone-max' : 'iphone-std';
+    }
+    if (isIpad || (shortSide <= 900 && longSide <= 1280)) {
+      return longSide >= 1300 ? 'ipad-13' : 'ipad-11';
+    }
+    return 'ipad-13';
+  };
+
+  const applyHudDeviceProfile = (profile, persist = false) => {
+    const clean = VALID_HUD_PROFILES.includes(profile) ? profile : detectDefaultHudProfile();
+    VALID_HUD_PROFILES.forEach((p) => document.body.classList.remove(`hud-profile-${p}`));
+    document.body.classList.add(`hud-profile-${clean}`);
+    document.body.dataset.hudProfile = clean;
+    if (persist) {
+      try { localStorage.setItem(HUD_PROFILE_KEY, clean); } catch (_) {}
+    }
+    // Keep base layout mode aligned with device profile when user is on auto
+    if (getSavedPref() === 'auto') {
+      const mapped = (clean === 'iphone-std' || clean === 'iphone-max') ? 'compact' : (clean === 'ipad-11' ? 'ipad' : 'desktop');
+      MODE_CLASSES.forEach((cls) => document.body.classList.remove(cls));
+      document.body.classList.add(`ui-mode-${mapped}`);
+    }
+  };
+
   applyPref(getSavedPref(), false);
+
+  const queryDevice = new URLSearchParams(window.location.search).get('device');
+  let savedHudProfile = '';
+  try { savedHudProfile = localStorage.getItem(HUD_PROFILE_KEY) || ''; } catch (_) {}
+  if (VALID_HUD_PROFILES.includes(queryDevice)) {
+    applyHudDeviceProfile(queryDevice, true);
+  } else if (VALID_HUD_PROFILES.includes(savedHudProfile)) {
+    applyHudDeviceProfile(savedHudProfile, false);
+  } else {
+    applyHudDeviceProfile(detectDefaultHudProfile(), false);
+  }
+
+  window.addEventListener('message', (ev) => {
+    const data = ev?.data;
+    if (data && typeof data === 'object' && data.type === 'mm-device-profile' && VALID_HUD_PROFILES.includes(data.device)) {
+      applyHudDeviceProfile(data.device, true);
+    }
+  });
+  window.setBeybattleHudProfile = (p) => applyHudDeviceProfile(p, true);
 
   select?.addEventListener('change', (e) => {
     applyPref(e.target.value, true);
