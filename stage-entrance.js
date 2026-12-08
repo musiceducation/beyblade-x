@@ -1677,24 +1677,28 @@
       el?.addEventListener('input', () => { renderInlineScoreboardDecks(); renderLiveActiveBeyHuds(); });
       el?.addEventListener('change', () => { renderInlineScoreboardDecks(); renderLiveActiveBeyHuds(); });
     });
-    // Live-sync center 0:0 score and programmatic match name loads
+    // Live-sync center 0:0 score and programmatic match name loads (skip when hidden or in launch-live)
     let lastSig = '';
     setInterval(() => {
+      if (document.hidden) return;
+      const inLive = document.body.classList.contains('launch-live');
       const s1 = document.getElementById('score-p1')?.textContent || '0';
       const s2 = document.getElementById('score-p2')?.textContent || '0';
       const n1 = document.getElementById('name-p1')?.value || '';
       const n2 = document.getElementById('name-p2')?.value || '';
-      const cs1 = document.getElementById('climax-score-p1');
-      const cs2 = document.getElementById('climax-score-p2');
-      if (cs1 && cs1.textContent !== s1) cs1.textContent = s1;
-      if (cs2 && cs2.textContent !== s2) cs2.textContent = s2;
-      const sig = `${n1}|${n2}|${s1}|${s2}`;
+      if (!inLive) {
+        const cs1 = document.getElementById('climax-score-p1');
+        const cs2 = document.getElementById('climax-score-p2');
+        if (cs1 && cs1.textContent !== s1) cs1.textContent = s1;
+        if (cs2 && cs2.textContent !== s2) cs2.textContent = s2;
+      }
+      const sig = `${inLive ? '1' : '0'}|${n1}|${n2}|${s1}|${s2}`;
       if (sig !== lastSig) {
         lastSig = sig;
-        renderInlineScoreboardDecks();
+        if (!inLive) renderInlineScoreboardDecks();
         renderLiveActiveBeyHuds();
       }
-    }, 350);
+    }, 1000);
   });
 
   window.openBeybladeStageEntrance = openStageOverlay;
