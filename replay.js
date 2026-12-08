@@ -5,7 +5,7 @@
 const REPLAY_LIST_KEY = 'bex-battle-replays-v2';
 const REPLAY_DB_NAME = 'bex-replay-videos';
 const REPLAY_DB_VERSION = 1;
-const MAX_REPLAYS = 60;
+const MAX_REPLAYS = 500;
 const REPLAY_FINISH_FALLBACK_GAP_MS = 2200;
 const REPLAY_FINISH_MIN_GAP_MS = 2400;
 const REPLAY_ANNOUNCE_MS = 1800;
@@ -418,7 +418,11 @@ function loadReplayList() {
 }
 
 function saveReplayList() {
-  localStorage.setItem(REPLAY_LIST_KEY, JSON.stringify(replayState.replays.slice(0, MAX_REPLAYS)));
+  try {
+    localStorage.setItem(REPLAY_LIST_KEY, JSON.stringify(replayState.replays.slice(0, MAX_REPLAYS)));
+  } catch (err) {
+    console.warn('Could not persist replay list', err);
+  }
 }
 
 function queueReplayFinalize(task) {
@@ -1205,7 +1209,7 @@ function renderReplayList() {
       const active = replayState.playback?.replay?.id === r.id ? ' is-active' : '';
       const videoBadge = r.videoId ? '<span class="replay-item-video">影片</span>' : '';
       const thumb = replayHasVideo(r)
-        ? `<video class="replay-item-thumb" preload="metadata" muted playsinline src="${replayServerVideoUrl(r)}#t=0.3"></video>`
+        ? '<span class="replay-item-thumb replay-item-thumb-icon" aria-hidden="true">🎬</span>'
         : '';
       return `
         <li class="replay-round-item${active}" data-id="${r.id}">
