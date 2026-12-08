@@ -979,9 +979,9 @@ body.ui-mode-hdmi-4k .deck-mini-sub {
 
 .climax-grid {
   display: grid;
-  grid-template-columns: 1fr minmax(210px, 16vw) 1fr;
-  gap: 16px;
-  padding: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(185px, 15vw) minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px;
   border-radius: 24px;
   background: linear-gradient(180deg, rgba(14, 16, 28, 0.94), rgba(8, 10, 18, 0.98));
   border: 1.5px solid rgba(249, 115, 22, 0.62);
@@ -990,6 +990,9 @@ body.ui-mode-hdmi-4k .deck-mini-sub {
     0 24px 110px rgba(234, 88, 12, 0.28),
     inset 0 1px 0 rgba(254, 240, 138, 0.28);
   position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  max-width: 100%;
 }
 
 .climax-blade-card.is-empty {
@@ -1174,10 +1177,14 @@ body.ui-mode-hdmi-4k .deck-mini-sub {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 14px;
+  padding: 12px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .climax-player-head {
@@ -1246,8 +1253,10 @@ body.ui-mode-hdmi-4k .deck-mini-sub {
 
 .climax-deck-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
 }
 
 .climax-blade-card {
@@ -1256,13 +1265,17 @@ body.ui-mode-hdmi-4k .deck-mini-sub {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 10px 14px;
+  padding: 10px 6px 12px;
   border-radius: 16px;
   background: linear-gradient(180deg, rgba(16, 22, 38, 0.94), rgba(9, 13, 24, 0.98));
   border: 1px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s, box-shadow 0.18s;
   min-height: clamp(190px, 28vh, 290px);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .climax-blade-card:hover {
@@ -2493,6 +2506,33 @@ body.stage-theme-neon .climax-center {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* iPad landscape (901px–1280px) prevent 3-card deck overflow inside .climax-side */
+@media (max-width: 1280px) and (min-width: 901px) {
+  .climax-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 16vw) minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  .climax-side {
+    padding: 10px;
+    gap: 10px;
+  }
+  .climax-deck-row {
+    gap: 6px;
+  }
+  .climax-blade-card {
+    padding: 8px 4px 10px;
+  }
+  .climax-reorder-row {
+    gap: 3px;
+  }
+  .climax-order-btn {
+    padding: 3px 4px;
+    font-size: 10px;
+    min-width: 0;
+  }
 }
 
 /* Mobile (< 600px) Climax Direct Score & Slim Header Fit Polish */
