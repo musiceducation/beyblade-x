@@ -5560,14 +5560,16 @@ body.launch-active .cam-quality-bar {
 }
 
 body.launch-active.launch-live .scoreboard {
-  --hud-name-top: max(3.5rem, calc(env(safe-area-inset-top) + 3rem));
-  --hud-score-top: max(8.95rem, calc(env(safe-area-inset-top) + 8.2rem));
-  --hud-rail-top: max(14.5rem, calc(env(safe-area-inset-top) + 13.5rem));
-  --hud-rail-bottom: max(7.4rem, calc(env(safe-area-inset-bottom) + 6.4rem));
+  --hud-panel-w: min(35vw, 370px);
+  --hud-name-top: max(3.85rem, calc(env(safe-area-inset-top) + 3.25rem));
+  --hud-score-top: max(9.3rem, calc(env(safe-area-inset-top) + 8.45rem));
+  --hud-rail-top: max(14.85rem, calc(env(safe-area-inset-top) + 13.75rem));
+  --hud-rail-bottom: max(9.5rem, calc(env(safe-area-inset-bottom) + 8.75rem));
+  --hud-btn-bottom: max(4.35rem, calc(env(safe-area-inset-bottom) + 3.85rem));
 }
 
 body.launch-active.launch-live .btn-exit-launch {
-  top: max(0.65rem, env(safe-area-inset-top));
+  top: max(1.1rem, calc(env(safe-area-inset-top) + 0.55rem));
   right: max(0.75rem, env(safe-area-inset-right));
   left: auto;
   z-index: 1180;
@@ -5578,7 +5580,7 @@ body.launch-active.launch-live .btn-exit-launch {
 }
 
 body.launch-active.launch-live .btn-cam-mirror {
-  top: max(0.65rem, env(safe-area-inset-top));
+  top: max(1.1rem, calc(env(safe-area-inset-top) + 0.55rem));
   right: max(6.4rem, calc(env(safe-area-inset-right) + 5.9rem));
   left: auto;
   z-index: 1180;
@@ -5589,14 +5591,30 @@ body.launch-active.launch-live .btn-cam-mirror {
 }
 
 body.launch-active.launch-live .rec-badge {
-  top: max(0.65rem, env(safe-area-inset-top));
+  top: max(1.1rem, calc(env(safe-area-inset-top) + 0.55rem));
   left: max(0.75rem, env(safe-area-inset-left));
   z-index: 1180;
 }
 
+@media (pointer: coarse) {
+  body.launch-active.launch-live .rec-badge {
+    left: max(4.65rem, calc(env(safe-area-inset-left) + 4.15rem));
+  }
+}
+
+body.launch-active.launch-live .btn-start-countdown {
+  bottom: max(4.65rem, calc(env(safe-area-inset-bottom) + 4.15rem));
+  z-index: 1185;
+}
+
+body.launch-active.launch-live .launch-camera-hint {
+  bottom: max(8.5rem, calc(env(safe-area-inset-bottom) + 8rem));
+  z-index: 1180;
+}
+
 body.launch-active.launch-live .btn-relaunch {
-  bottom: max(4.6rem, calc(env(safe-area-inset-bottom) + 4.1rem));
-  z-index: 970;
+  bottom: max(4.75rem, calc(env(safe-area-inset-bottom) + 4.25rem));
+  z-index: 1185;
 }
 
 /* ─── Esports Cyber-Glass Live Player HUD Cards ──────────────────────────── */

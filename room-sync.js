@@ -443,26 +443,38 @@
   }
 
   let initialMatchAutoLoaded = false;
+  let lastMmPayloadSig = '';
+  let lastMmLoadoutsSig = '';
 
   function applyMatchMasterRoomPayload(room) {
     if (!room) return;
+    const prevRoomId = roomSync.roomId;
     roomSync.roomId = room.id || roomSync.roomId;
+    if (prevRoomId !== roomSync.roomId) {
+      lastMmPayloadSig = '';
+      lastMmLoadoutsSig = '';
+      roomSync.mmLoadoutsRaw = null;
+    }
     roomSync.code = String(room.share_code || roomSync.code || '').trim().toUpperCase();
     roomSync.stateVersion = Number(room.state_version) || roomSync.stateVersion || 1;
     roomSync.canEdit = Boolean(room.can_edit);
     roomSync.mmRoomTitle = String(room.title || '');
     roomSync.mmRawState = parseMmStateObject(room.state_json);
     roomSync.mmMatchScores = Array.isArray(room.match_scores) ? room.match_scores : [];
+    if (room.loadouts !== undefined) {
+      roomSync.mmLoadoutsRaw = room.loadouts;
+    }
+    const effectiveLoadouts = room.loadouts !== undefined ? room.loadouts : roomSync.mmLoadoutsRaw;
     const normLoadoutMap = {};
     const normKey = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
-    if (Array.isArray(room.loadouts)) {
-      room.loadouts.forEach((item) => {
+    if (Array.isArray(effectiveLoadouts)) {
+      effectiveLoadouts.forEach((item) => {
         if (!item || typeof item !== 'object') return;
         const k = normKey(item.player_key || item.player_name);
         if (k) normLoadoutMap[k] = item;
       });
-    } else if (room.loadouts && typeof room.loadouts === 'object') {
-      Object.entries(room.loadouts).forEach(([k, item]) => {
+    } else if (effectiveLoadouts && typeof effectiveLoadouts === 'object') {
+      Object.entries(effectiveLoadouts).forEach(([k, item]) => {
         const nk = normKey(item?.player_name || item?.player_key || k);
         if (nk && item) normLoadoutMap[nk] = item;
       });
@@ -475,35 +487,53 @@
         if (nk && item && !normLoadoutMap[nk]) normLoadoutMap[nk] = item;
       });
     }
+    const nextLoadoutsSig = JSON.stringify(normLoadoutMap);
+    const loadoutsChanged = nextLoadoutsSig !== lastMmLoadoutsSig;
     if (typeof window !== 'undefined') {
       window.__mmRoomLoadouts = normLoadoutMap;
       window.__mmRoomConnected = true;
-      try { window.dispatchEvent(new CustomEvent('mm-loadouts-updated', { detail: normLoadoutMap })); } catch (_) {}
+      if (loadoutsChanged) {
+        lastMmLoadoutsSig = nextLoadoutsSig;
+        try { window.dispatchEvent(new CustomEvent('mm-loadouts-updated', { detail: normLoadoutMap })); } catch (_) {}
+      }
     }
-    saveStored();
+    const nextPayloadSig = JSON.stringify({
+      id: roomSync.roomId,
+      sv: roomSync.stateVersion,
+      ce: roomSync.canEdit,
+      scores: roomSync.mmMatchScores,
+      loadouts: nextLoadoutsSig,
+    });
+    const payloadChanged = nextPayloadSig !== lastMmPayloadSig;
+    if (payloadChanged) {
+      lastMmPayloadSig = nextPayloadSig;
+      saveStored();
+    }
 
-    const sessionData = convertMatchMasterRoomToSession(room);
-    const recordObj = roomSync.mmRawState?.record || roomSync.mmRawState || {};
-    const mmRaceTo = Number(recordObj.raceTo ?? recordObj.gameState?.raceTo);
-    const mmBestOf = Number(recordObj.bestOf ?? recordObj.gameState?.bestOf);
-    const derivedTarget =
-      Number.isFinite(mmRaceTo) && mmRaceTo >= 1
-        ? mmRaceTo
-        : Number.isFinite(mmBestOf) && mmBestOf > 1
-          ? Math.ceil(mmBestOf / 2)
-          : 0;
-    if (
-      derivedTarget >= 1 &&
-      derivedTarget <= 99 &&
-      typeof setMatchTarget === 'function'
-    ) {
-      setMatchTarget(derivedTarget);
-      if (typeof updateMatchTargetUI === 'function') updateMatchTargetUI();
-    }
-    if (typeof applySessionData === 'function' && typeof persistSession === 'function') {
-      applySessionData(sessionData);
-      persistSession({ skipPush: true });
-      if (typeof renderTournamentUI === 'function') renderTournamentUI();
+    if (payloadChanged) {
+      const sessionData = convertMatchMasterRoomToSession(room);
+      const recordObj = roomSync.mmRawState?.record || roomSync.mmRawState || {};
+      const mmRaceTo = Number(recordObj.raceTo ?? recordObj.gameState?.raceTo);
+      const mmBestOf = Number(recordObj.bestOf ?? recordObj.gameState?.bestOf);
+      const derivedTarget =
+        Number.isFinite(mmRaceTo) && mmRaceTo >= 1
+          ? mmRaceTo
+          : Number.isFinite(mmBestOf) && mmBestOf > 1
+            ? Math.ceil(mmBestOf / 2)
+            : 0;
+      if (
+        derivedTarget >= 1 &&
+        derivedTarget <= 99 &&
+        typeof setMatchTarget === 'function'
+      ) {
+        setMatchTarget(derivedTarget);
+        if (typeof updateMatchTargetUI === 'function') updateMatchTargetUI();
+      }
+      if (typeof applySessionData === 'function' && typeof persistSession === 'function') {
+        applySessionData(sessionData);
+        persistSession({ skipPush: true });
+        if (typeof renderTournamentUI === 'function') renderTournamentUI();
+      }
     }
     if (Array.isArray(room.clips) && typeof syncMatchMasterClipsToReplays === 'function') {
       syncMatchMasterClipsToReplays(room.clips, roomSync.mmRawState);

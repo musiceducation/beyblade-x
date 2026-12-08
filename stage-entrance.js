@@ -502,14 +502,18 @@
     const p1 = getPlayerInfo(1);
     const p2 = getPlayerInfo(2);
     if (mount) {
-      mount.innerHTML = renderClimaxBoard(p1, p2);
+      const nextHtml = renderClimaxBoard(p1, p2);
+      if (mount.dataset.lastClimaxHtml !== nextHtml) {
+        mount.dataset.lastClimaxHtml = nextHtml;
+        mount.innerHTML = nextHtml;
+      }
     }
     const cs1 = document.getElementById('climax-score-p1');
     const cs2 = document.getElementById('climax-score-p2');
     const s1 = document.getElementById('score-p1');
     const s2 = document.getElementById('score-p2');
-    if (cs1 && s1) cs1.textContent = s1.textContent;
-    if (cs2 && s2) cs2.textContent = s2.textContent;
+    if (cs1 && s1 && cs1.textContent !== s1.textContent) cs1.textContent = s1.textContent;
+    if (cs2 && s2 && cs2.textContent !== s2.textContent) cs2.textContent = s2.textContent;
   }
 
   function selectActiveBey(side, idx, { playSfx = true } = {}) {
@@ -610,7 +614,7 @@
           </button>`;
       }).join('');
 
-      host.innerHTML = `
+      const nextHtml = `
         <button type="button" class="live-bey-pill" data-live-toggle-pop="${side}" title="點擊切換${side === 1 ? '紅方' : '藍方'}出戰陀螺">
           ${cur?.img ? `<img class="live-bey-thumb" src="${escapeHtml(cur.img)}" alt="${escapeHtml(cur.shortName)}">` : '<span style="font-size:26px">🌀</span>'}
           <div class="live-bey-meta">
@@ -623,6 +627,10 @@
           <div style="font-size:11px;font-weight:800;color:#94a3b8;padding:2px 4px">切換 ${escapeHtml(p.name)} 出戰陀螺</div>
           ${optsHtml}
         </div>`;
+      if (host.dataset.lastHudHtml !== nextHtml) {
+        host.dataset.lastHudHtml = nextHtml;
+        host.innerHTML = nextHtml;
+      }
     });
   }
 
