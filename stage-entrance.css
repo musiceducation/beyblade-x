@@ -121,6 +121,9 @@ body {
 }
 
 .arena-header .app-nav {
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
   margin: 0 !important;
   padding: 3px !important;
   gap: 4px !important;
@@ -1974,12 +1977,32 @@ body.ui-mode-hdmi-4k .deck-mini-sub {
   text-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
 }
 
-/* ─── Responsive (Phone / Narrow Screen) ─── */
+/* ─── Responsive (iPad Portrait / Phone / Narrow Screen) ─── */
+@media (max-width: 1280px) {
+  .climax-card-top {
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .climax-card-top span {
+    white-space: nowrap;
+    font-size: 10px;
+  }
+  .active-bey-badge {
+    white-space: nowrap !important;
+    padding: 2px 6px !important;
+    font-size: 10px !important;
+  }
+}
+
 @media (max-width: 900px) {
   .climax-grid {
     grid-template-columns: 1fr;
     overflow-y: auto;
     max-height: calc(100dvh - 110px);
+  }
+  .inline-climax-mount .climax-grid {
+    max-height: none;
+    overflow-y: visible;
   }
   .climax-center { order: -1; }
   .profile-deck-grid { grid-template-columns: 1fr; }
