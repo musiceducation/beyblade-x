@@ -144,14 +144,14 @@ export default function BattleScoreboard({ sessionData, onAction }: Props) {
             style={[styles.chip, active?.id === m.id && styles.chipOn]}
           >
             <Text style={styles.chipText}>
-              {m.label || m.id}
+              {m.label || PHASE_LABELS[m.phase] || '對戰'}
             </Text>
             <Text style={styles.chipSub}>
               {playerName(sessionData, m.p1Id)} vs {playerName(sessionData, m.p2Id)}
             </Text>
           </Pressable>
         ))}
-        {!matches.length && <Text style={styles.empty}>暫無可計分場次 — 先去「裁判」抽籤</Text>}
+        {!matches.length && <Text style={styles.empty}>暫無可計分場次，先去「裁判」抽籤</Text>}
       </ScrollView>
 
       <View style={styles.center}>

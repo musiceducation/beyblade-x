@@ -77,7 +77,7 @@ export default function ResultsTab({ sessionData, sessionLabel, search }: Props)
                 {m.label || PHASE_LABELS[m.phase] || ''}
                 {' · '}
                 {playerName(sessionData, m.p1Id)} vs {playerName(sessionData, m.p2Id)}
-                {m.scores ? ` — ${m.scores[0]}:${m.scores[1]}` : ''}
+                {m.scores ? ` · ${m.scores[0]}:${m.scores[1]}` : ''}
               </li>
             ))}
           </ul>

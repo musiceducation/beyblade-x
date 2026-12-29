@@ -2,7 +2,7 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Screen, Muted, ErrorText } from '@/components/ui';
 import { useRoom } from '@/lib/room-context';
 import { getAllMatches, playerName } from '@/lib/tournament';
-import { colors } from '@/lib/theme';
+import { PHASE_LABELS, colors } from '@/lib/theme';
 
 export default function ResultsScreen() {
   const { sessionData, error } = useRoom();
@@ -20,7 +20,7 @@ export default function ResultsScreen() {
           contentContainerStyle={{ gap: 8, paddingBottom: 40 }}
           renderItem={({ item }) => (
             <View style={styles.row}>
-              <Text style={styles.label}>{item.label || item.id}</Text>
+              <Text style={styles.label}>{item.label || PHASE_LABELS[item.phase] || '對戰'}</Text>
               <Text style={styles.names}>
                 {playerName(sessionData, item.p1Id)} vs {playerName(sessionData, item.p2Id)}
               </Text>

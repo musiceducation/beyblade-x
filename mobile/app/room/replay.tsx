@@ -135,7 +135,7 @@ export default function ReplayScreen() {
       ) : null}
 
       {!items.length ? (
-        <Muted>尚未有回放 — 裁判可在「鏡頭」錄製</Muted>
+        <Muted>尚未有回放。裁判可在「鏡頭」錄製</Muted>
       ) : (
         <FlatList
           data={items}
