@@ -74,7 +74,7 @@ export default function RoomReplayTab({ code, search }: Props) {
           </p>
         </div>
       ) : (
-        <p className="portal-empty">尚未有對戰回放 — 裁判可在 App「鏡頭」錄製</p>
+        <p className="portal-empty">尚未有對戰回放。裁判可在 App「鏡頭」錄製</p>
       )}
 
       {filtered.length > 0 && (

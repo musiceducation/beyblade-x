@@ -631,7 +631,7 @@ body.shake-go-shoot { animation: screenShakeGoShoot 1.1s cubic-bezier(0.22, 1, 0
 .btn-primary {
   background: linear-gradient(135deg, var(--red), #cc0033);
   color: #fff;
-  width: 100%;
+  width: auto;
 }
 
 .btn-launch {
@@ -655,7 +655,8 @@ body.shake-go-shoot { animation: screenShakeGoShoot 1.1s cubic-bezier(0.22, 1, 0
 
 .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.btn-sm { font-size: 0.8rem; padding: 0.35rem 0.7rem; }
+.btn-sm { font-size: 0.8rem; padding: 0.35rem 0.7rem; white-space: nowrap; }
+.btn-xs { white-space: nowrap; }
 
 /* Bottom panels — now separate views */
 .camera-panel-full,
@@ -2091,6 +2092,10 @@ body.launch-active #camera-feed-img.mirrored {
     rgba(0, 0, 0, 0.08) 4px
   );
   pointer-events: none;
+}
+
+.rec-badge[hidden] {
+  display: none !important;
 }
 
 .rec-badge {
@@ -3700,7 +3705,7 @@ body.replay-theater-active .finish-announce {
 }
 
 .tournament-tools-danger {
-  color: #f87171;
+  color: #d7a0a6;
 }
 
 .player-qr-actions {
@@ -3858,18 +3863,23 @@ body.replay-theater-active .finish-announce {
 
 .roster-add-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 
 .roster-add-row input {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 8rem;
+  min-width: 7.5rem;
   background: var(--bg-deep);
   border: 1px solid var(--border);
   color: var(--text);
   padding: 0.4rem 0.5rem;
   border-radius: 6px;
   font-family: var(--font-body);
+}
+
+.roster-add-row .btn {
+  flex: 0 0 auto;
 }
 
 .roster-list {
@@ -3989,15 +3999,17 @@ body.replay-theater-active .finish-announce {
 
 .bracket-summary-stats {
   display: flex;
-  gap: 1.25rem;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
   margin-bottom: 0.65rem;
 }
 
 .bracket-stat {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  min-width: 3.5rem;
+  align-items: flex-start;
+  min-width: 0;
 }
 
 .bracket-stat-num {
@@ -4013,6 +4025,14 @@ body.replay-theater-active .finish-announce {
   color: var(--text-muted);
   letter-spacing: 0.06em;
   margin-top: 0.2rem;
+}
+
+.bracket-summary-meta {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.4;
 }
 
 .bracket-progress-bar {
@@ -4341,6 +4361,15 @@ body.replay-theater-active .finish-announce {
   overflow: hidden;
   border: 1px solid var(--border);
   margin-bottom: 0.5rem;
+}
+
+.bracket-match {
+  display: flex;
+  flex-direction: column;
+}
+
+.bracket-match .bracket-adjust {
+  margin-top: auto;
 }
 
 .bracket-slots .slot {

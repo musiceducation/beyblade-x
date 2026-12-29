@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { SessionData } from '@/lib/constants';
+import { PHASE_LABELS, SessionData } from '@/lib/constants';
 import { getAllMatches } from '@/lib/tournament';
 
 type Props = {
@@ -113,7 +113,7 @@ export default function RefereePanel({
         <ul className="referee-ready-list">
           {readyMatches.slice(0, 8).map((m) => (
             <li key={m.id}>
-              <span>{m.label || m.id}</span>
+              <span>{m.label || PHASE_LABELS[m.phase] || '對戰'}</span>
               <span className="referee-ready-vs">
                 {playerLabel(m.p1Id)} vs {playerLabel(m.p2Id)}
               </span>

@@ -168,7 +168,7 @@ export default function LiveScreen() {
           </View>
         </View>
       ) : (
-        <Muted>等待對戰鏡頭 — 裁判請在「鏡頭」按「即時直播 / 分享畫面」</Muted>
+        <Muted>等待對戰鏡頭。裁判請在「鏡頭」按「即時直播 / 分享畫面」</Muted>
       )}
 
       <Modal
@@ -186,7 +186,7 @@ export default function LiveScreen() {
       </Modal>
 
       {!sessionData?.drawn ? (
-        <Muted>尚未抽籤 — 賽程建立後會顯示即時比分</Muted>
+        <Muted>尚未抽籤。賽程建立後會顯示即時比分</Muted>
       ) : (
         <>
           <View style={styles.summary}>

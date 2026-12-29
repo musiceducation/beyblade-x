@@ -311,8 +311,8 @@ function exportTournamentCsv() {
       const status = m.status === 'done' ? '完畢' : m.id === data.activeMatchId ? '進行中' : '待賽';
       rows.push([
         sessionLabel,
-        m.label || PHASE_LABELS[m.phase] || m.phase,
-        m.id,
+        PHASE_LABELS[m.phase] || m.phase,
+        m.label || PHASE_LABELS[m.phase] || '對戰',
         p1,
         p2,
         scoreText,
@@ -1577,7 +1577,7 @@ function adminSetMatchWinner(matchId, winnerSide, options = {}) {
   }
 
   const wName = playerName(winnerSide === 1 ? match.p1Id : match.p2Id);
-  addLog(`⚙ ${options.walkover ? '棄權' : '賽程'} — ${escapeHtml(match.label)} <strong>${escapeHtml(wName)}</strong> 勝`, 'system');
+  addLog(`⚙ ${options.walkover ? '棄權' : '賽程'} · ${escapeHtml(match.label)} <strong>${escapeHtml(wName)}</strong> 勝`, 'system');
   if (tournamentState.activeMatchId === matchId) {
     tournamentState.activeMatchId = null;
     if (typeof resetMatchScoresOnly === 'function') resetMatchScoresOnly();
@@ -1732,14 +1732,14 @@ function exportPrintableBracket() {
   win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>賽程表</title>
     <style>body{font-family:system-ui;padding:1.5rem}table{border-collapse:collapse;width:100%;margin-bottom:2rem}
     th,td{border:1px solid #ccc;padding:8px;text-align:left}h2{margin-top:1.5rem}</style></head><body>
-    <h1>BEYBATTLE — 賽程表</h1><p>${escapeHtml(getScheduleRules())}</p>${rows.join('')}
+    <h1>BEYBATTLE 賽程表</h1><p>${escapeHtml(getScheduleRules())}</p>${rows.join('')}
     <script>window.onload=function(){window.print()}<\/script></body></html>`);
   win.document.close();
 }
 
 function exportStatsReport() {
   const all = loadTournamentStorage();
-  const lines = ['BEYBATTLE — 賽後統計', ''];
+  const lines = ['BEYBATTLE 賽後統計', ''];
   ['junior', 'senior'].forEach((sk) => {
     const data = all[sk];
     if (!data?.players?.length) return;
@@ -1752,7 +1752,7 @@ function exportStatsReport() {
       if (lid && stats.has(lid)) stats.get(lid).l += 1;
     });
     [...stats.values()].sort((a, b) => b.w - a.w || a.l - b.l).forEach((s) => {
-      lines.push(`${s.name} — ${s.w} 勝 ${s.l} 負`);
+      lines.push(`${s.name} · ${s.w} 勝 ${s.l} 負`);
     });
     lines.push('');
   });
@@ -1761,7 +1761,7 @@ function exportStatsReport() {
 
 function exportAwardsList() {
   const all = loadTournamentStorage();
-  const lines = ['BEYBATTLE — 頒獎名單', ''];
+  const lines = ['BEYBATTLE 頒獎名單', ''];
   ['junior', 'senior'].forEach((sk) => {
     const data = all[sk];
     const fin = data?.matches?.final;
@@ -1883,7 +1883,7 @@ function runDraw() {
   advanceWinners();
   persistSession();
   renderTournamentUI();
-  addLog(`抽籤完成 — ${ids.length} 名選手，初賽打至 ${Math.min(ids.length, QUARTER_ENTRANTS)} 強`);
+  addLog(`抽籤完成 · ${ids.length} 名選手，初賽打至 ${Math.min(ids.length, QUARTER_ENTRANTS)} 強`);
   spawnConfetti(40);
 }
 
@@ -2072,7 +2072,7 @@ function onTournamentMatchWin(winnerSide, result) {
     const battles = result?.battles ?? match.battles;
     const battleHint = battles ? ` · ${battles} 局` : '';
     addLog(
-      `🏆 ${match.label} — <strong>${escapeHtml(wName)}</strong> 勝 <span class="log-score">${scores[0]} : ${scores[1]}</span>${battleHint}`,
+      `🏆 ${match.label} · <strong>${escapeHtml(wName)}</strong> 勝 <span class="log-score">${scores[0]} : ${scores[1]}</span>${battleHint}`,
       side,
       { type: 'log-result' }
     );
@@ -2375,7 +2375,7 @@ function renderBracketSummary() {
   const readyList = getReadyMatches();
   const next = readyList[0];
   if (next) {
-    nextHint = `<p class="bracket-next-hint">下一場：<button type="button" class="bracket-next-link" data-match-id="${next.id}"><strong>${escapeHtml(next.label)}</strong> — ${escapeHtml(playerName(next.p1Id))} vs ${escapeHtml(playerName(next.p2Id))}</button></p>`;
+    nextHint = `<p class="bracket-next-hint">下一場：<button type="button" class="bracket-next-link" data-match-id="${next.id}"><strong>${escapeHtml(next.label)}</strong> · ${escapeHtml(playerName(next.p1Id))} vs ${escapeHtml(playerName(next.p2Id))}</button></p>`;
   } else if (tournamentState.revivalWinnerId && isQuarterComplete() && !tournamentState.matches.challenge?.p2Id) {
     nextHint = '<p class="bracket-next-hint">🐑 復活小羊請抽籤挑戰四強其中一位</p>';
   } else if (done === all.length && all.length > 0) {
@@ -2386,9 +2386,8 @@ function renderBracketSummary() {
 
   return `<div class="bracket-summary">
     <div class="bracket-summary-stats">
-      <div class="bracket-stat"><span class="bracket-stat-num">${done}</span><span class="bracket-stat-label">已完成</span></div>
-      <div class="bracket-stat"><span class="bracket-stat-num">${ready}</span><span class="bracket-stat-label">可開賽</span></div>
-      <div class="bracket-stat"><span class="bracket-stat-num">${active}</span><span class="bracket-stat-label">進行中</span></div>
+      <div class="bracket-stat"><span class="bracket-stat-num">${done}/${all.length || 0}</span><span class="bracket-stat-label">已完成</span></div>
+      <p class="bracket-summary-meta">可開賽 ${ready} · 進行中 ${active}</p>
     </div>
     <div class="bracket-progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
       <div class="bracket-progress-fill" style="width:${pct}%"></div>

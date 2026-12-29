@@ -310,7 +310,7 @@ function renderPlayerStats() {
     else if (m.p1Id === player.id || m.p2Id === player.id) losses += 1;
   });
   el.hidden = false;
-  el.textContent = `${player.name} — ${wins} 勝 ${losses} 負`;
+  el.textContent = `${player.name} · ${wins} 勝 ${losses} 負`;
 }
 
 function updateNextMatchAlert() {

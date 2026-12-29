@@ -211,7 +211,7 @@ export default function PlayerPortal() {
       <main className="player-main">
         {nextForSearch && (
           <p className="player-next-alert">
-            📣 {search} — 下一場：
+            📣 {search} · 下一場：
             {nextForSearch.label || PHASE_LABELS[nextForSearch.phase] || ''}
             {' · '}
             {playerName(sessionData, nextForSearch.p1Id)} vs {playerName(sessionData, nextForSearch.p2Id)}

@@ -234,7 +234,7 @@ function shareScheduleText() {
   const session = tournamentState?.session || 'junior';
   const data = payload[session];
   if (!data?.drawn) return '賽程尚未抽籤';
-  const lines = [`BEYBATTLE — ${session === 'senior' ? 'B 組' : 'A 組'}`, ''];
+  const lines = [`BEYBATTLE ${session === 'senior' ? 'B 組' : 'A 組'}`, ''];
   const rules = typeof getScheduleRulesFromData === 'function'
     ? getScheduleRulesFromData(data)
     : (data.scheduleRules || '').trim();

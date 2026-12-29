@@ -94,7 +94,7 @@ const playerCards = [$('.player-red'), $('.player-blue')];
 function finishTooltip(type) {
   const f = FINISH_LABELS[type];
   const pts = FINISH_POINTS[type];
-  return `${f.zh} ${f.en} — ${FINISH_DESCRIPTIONS[type]} (+${pts})`;
+  return `${f.zh} ${f.en} · ${FINISH_DESCRIPTIONS[type]} (+${pts})`;
 }
 
 const FINISH_SHORT = {
@@ -338,7 +338,7 @@ function exportBattleLog() {
     if (line.includes('極致')) stats.extreme += 1;
   });
   const header = `BEYBATTLE 戰報\n\n`;
-  const summary = `統計 — 殘存:${stats.spin} 爆裂:${stats.burst} 擊飛:${stats.over} 極致:${stats.extreme}\n\n`;
+  const summary = `統計 · 殘存:${stats.spin} 爆裂:${stats.burst} 擊飛:${stats.over} 極致:${stats.extreme}\n\n`;
   downloadBlob(
     `beyblade-log-${Date.now()}.txt`,
     new Blob([header + summary + lines.join('\n')], { type: 'text/plain;charset=utf-8' }),
@@ -480,7 +480,7 @@ function awardFinish(player, type) {
 
   const label = finishLabel(type);
   const logEl = addLog(
-    `第 ${state.currentBattle} 局 · <strong>${escapeLogText(name)}</strong> — ${label} <span class="log-points">+${pts}</span> · 比分 <span class="log-score">${state.scores[0]} : ${state.scores[1]}</span>`,
+    `第 ${state.currentBattle} 局 · <strong>${escapeLogText(name)}</strong> · ${label} <span class="log-points">+${pts}</span> · 比分 <span class="log-score">${state.scores[0]} : ${state.scores[1]}</span>`,
     player
   );
   state.finishHistory.push({ player, type, pts, scoresBefore, matchOverBefore, logEl });
@@ -613,7 +613,7 @@ function nextBattle() {
     $('#victory-overlay').hidden = true;
     document.body.classList.remove('victory-open');
     updateScoreDisplay();
-    addLog('— 新 Match 開始（分數歸零）—');
+    addLog('新 Match 開始（分數歸零）');
     if (typeof onReplayNewMatch === 'function') onReplayNewMatch();
     if (typeof onReplayDiscard === 'function') onReplayDiscard();
     resetLaunchTimer();
@@ -629,7 +629,7 @@ function nextBattle() {
   state.readyForNextRound = false;
   state.currentBattle++;
   updateScoreDisplay();
-  addLog(`— 第 ${state.currentBattle} 局對戰開始（${state.scores[0]} : ${state.scores[1]}）—`);
+  addLog(`第 ${state.currentBattle} 局對戰開始（${state.scores[0]} : ${state.scores[1]}）`);
   resetLaunchTimer(false);
   showToast(`第 ${state.currentBattle} 局`);
 }
@@ -729,7 +729,7 @@ function resetMatch(silent = false) {
   document.body.classList.remove('victory-open');
   if (!silent) {
     $('#battle-log').innerHTML = '';
-    addLog('新 Match 開始 — 官方 4 分累積制');
+    addLog('新 Match 開始 · 官方 4 分累積制');
     showToast('已重置對戰');
   }
   if (typeof onReplayNewMatch === 'function') onReplayNewMatch();
@@ -1214,7 +1214,7 @@ async function prepareNextRound() {
   }
   state.currentBattle++;
   updateScoreDisplay();
-  addLog(`— 第 ${state.currentBattle} 局對戰準備（${state.scores[0]} : ${state.scores[1]}）—`);
+  addLog(`第 ${state.currentBattle} 局對戰準備（${state.scores[0]} : ${state.scores[1]}）`);
 }
 
 async function startQuickNextRoundCountdown() {
@@ -2680,7 +2680,7 @@ function attachRemoteStream(remoteStream) {
     setRemoteStatus('手機鏡頭已連線 ✓', true);
     if (!remoteFeedLogged) {
       remoteFeedLogged = true;
-      addLog('手機 / 平板鏡頭已連線 — 畫面已顯示');
+      addLog('手機 / 平板鏡頭已連線 · 畫面已顯示');
     }
     updateRemoteCamButtons();
   };
@@ -3372,7 +3372,7 @@ async function startRemoteCamera(retrySameRoom = false) {
   state.cameraPeer = createHostPeerConnection();
 
   setRemoteStatus(`等待手機掃 QR（房間 ${state.remoteRoomId}）`, true);
-  addLog(`手機鏡頭房間 ${state.remoteRoomId} 已就緒 — 本機信令等待手機`);
+  addLog(`手機鏡頭房間 ${state.remoteRoomId} 已就緒 · 本機信令等待手機`);
   pollForPhoneOffer();
 }
 
@@ -3393,7 +3393,7 @@ function arenaServerConnectHint() {
   if (port && port !== '8443') {
     return `你而家用緊 :${port}（Live Server 等），請改開 https://localhost:8443/`;
   }
-  return '無法連接伺服器 — 請在終端執行 ./start.sh';
+  return '無法連接伺服器，請在終端執行 ./start.sh';
 }
 
 async function loadDjiInfo() {
@@ -3428,7 +3428,7 @@ async function loadDjiInfo() {
       rtmpUrl: urls.rtmpUrl,
       rtmpServer: urls.rtmpServer,
       error: !ip
-        ? '無法取得本機 IP — 請用 https://電腦IP:8443/ 開啟'
+        ? '無法取得本機 IP，請用 https://電腦IP:8443/ 開啟'
         : arenaServerConnectHint(),
     };
   } else if (!info.rtmpUrl) {
@@ -4137,7 +4137,7 @@ function init() {
     $('#cam-source').value = camPref;
   }
 
-  addLog(`歡迎來到 BEYBATTLE — ${getSessionLabel()} · ${getPhaseLabel()}`);
+  addLog(`歡迎來到 BEYBATTLE · ${getSessionLabel()} · ${getPhaseLabel()}`);
   addLog(`官方規則：整場 Match 累積計分，先取 ${getMatchTarget()} 分者勝`);
   addLog('得分判定：極致收尾 +3 · 擊飛／爆裂結局 +2 · 殘存結局 +1');
   addLog('國際對決口令：Three, Two, One, Go Shoot!');

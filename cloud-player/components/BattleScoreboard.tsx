@@ -215,7 +215,7 @@ export default function BattleScoreboard({ sessionData, onAction, playerLabel }:
             <option value="">選擇對戰…</option>
             {readyMatches.map((m) => (
               <option key={m.id} value={m.id}>
-                {m.label || m.id} · {playerLabel(m.p1Id)} vs {playerLabel(m.p2Id)}
+                {m.label || PHASE_LABELS[m.phase] || '對戰'} · {playerLabel(m.p1Id)} vs {playerLabel(m.p2Id)}
               </option>
             ))}
           </select>
@@ -235,7 +235,7 @@ export default function BattleScoreboard({ sessionData, onAction, playerLabel }:
       </div>
 
       {!readyMatches.length && (
-        <p className="referee-empty">目前沒有可計分場次 — 請先在「裁判」分頁抽籤並確認配對</p>
+        <p className="referee-empty">目前沒有可計分場次。請先在「裁判」分頁抽籤並確認配對</p>
       )}
 
       <div className="battle-board-grid">
